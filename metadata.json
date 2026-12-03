@@ -1,0 +1,6 @@
+{
+  "name": "AYATI — Read. Understand. Reflect.",
+  "description": "Mobile-first Quran reading, study, and daily habit-building application with immersive vertical ayah scrolling, authentic Arabic typography, multilingual support, and private reflections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

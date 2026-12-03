@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-forest: #102C26;
+  --color-emerald-brand: #286652;
+  --color-gold-muted: #D6B981;
+  --color-ivory: #F7F4EB;
+  --color-ivory-surface: #EFECE1;
+  --color-ivory-border: #E2DCCB;
+  --color-midnight: #161A18;
+  --color-midnight-surface: #1E2421;
+  --color-midnight-border: #2B3430;
+
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-arabic: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
+}
+
+@layer base {
+  html {
+    background-color: #F7F4EB;
+    color: #102C26;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #161A18;
+    color: #F2EFE6;
+  }
+
+  body {
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    background-color: inherit;
+    color: inherit;
+    overflow-x: hidden;
+  }
+}
+
+/* Arabic Quranic script typography — always preserves RTL and generous line height */
+.quran-script {
+  font-family: var(--font-amiri), "Amiri", "Traditional Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Safe area utilities for mobile bottom bars and notched displays */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Calm custom scrollbar for vertical ayah feed */
+.ayati-scroll-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ayati-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

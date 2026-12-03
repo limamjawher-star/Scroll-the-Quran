@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#102C26"/>
+  <!-- Outer subtle eight-point geometric star (Rub el Hizb inspired contemporary minimal emblem) -->
+  <g transform="translate(256 256)" fill="none" stroke="#D6B981" stroke-width="14" stroke-linejoin="round">
+    <rect x="-102" y="-102" width="204" height="204" rx="20"/>
+    <rect x="-102" y="-102" width="204" height="204" rx="20" transform="rotate(45)"/>
+  </g>
+  <!-- Calm inner vertical verse rhythm lines -->
+  <g fill="#F7F4EB">
+    <rect x="206" y="214" width="100" height="14" rx="7"/>
+    <rect x="224" y="249" width="64" height="14" rx="7" fill="#D6B981"/>
+    <rect x="212" y="284" width="88" height="14" rx="7"/>
+  </g>
+</svg>

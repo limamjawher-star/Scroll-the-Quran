@@ -1,0 +1,115 @@
+'use client';
+
+import React, { useMemo, useState } from 'react';
+import { Search, Check } from 'lucide-react';
+import { Sheet } from '@/components/ui/Sheet';
+import { useAyati } from '@/components/providers/AyatiProvider';
+import { cn } from '@/lib/utils';
+
+interface SurahPickerSheetProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
+  const { adapter, activeSurahNumber, selectSurah, locale, t } = useAyati();
+  const [query, setQuery] = useState('');
+
+  const surahs = useMemo(() => {
+    const list = adapter.listSurahs();
+    const q = query.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((s) =>
+      `${s.number} ${s.transliteration} ${s.arabicName} ${s.localizedName[locale]}`
+        .toLowerCase()
+        .includes(q)
+    );
+  }, [adapter, query, locale]);
+
+  return (
+    <Sheet
+      open={open}
+      onClose={onClose}
+      title={t.reader.chooseSurah}
+      subtitle={`${adapter.listSurahs().length} Phase 1 structural surahs`}
+      closeLabel={t.settings.cancel}
+    >
+      <div className="space-y-4">
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7B75] dark:text-[#8E9D96]"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.discover.searchPlaceholder}
+            aria-label={t.reader.chooseSurah}
+            className="min-h-[44px] w-full rounded-xl border border-[#DDD6C3] bg-[#FBF9F4] py-2.5 ps-10 pe-4 text-sm text-[#102C26] placeholder:text-[#768680] focus:border-[#286652] focus:outline-none focus:ring-2 focus:ring-[#286652]/20 dark:border-[#2B3430] dark:bg-[#1E2421] dark:text-[#F2EFE6] dark:placeholder:text-[#7F8E88] dark:focus:border-[#D6B981]"
+          />
+        </div>
+
+        <ul className="divide-y divide-[#E7E2D4] dark:divide-[#262E2A]">
+          {surahs.map((surah) => {
+            const isSelected = surah.number === activeSurahNumber;
+            return (
+              <li key={surah.number}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    selectSurah(surah.number, 1);
+                    setQuery('');
+                    onClose();
+                  }}
+                  className={cn(
+                    'flex min-h-[60px] w-full items-center justify-between gap-4 px-2 py-3 text-start transition-colors hover:bg-[#EFECE1]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:hover:bg-[#1E2421]',
+                    isSelected && 'bg-[#EFECE1]/90 dark:bg-[#1E2421]'
+                  )}
+                >
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDD6C3] text-xs font-semibold tabular-nums text-[#286652] dark:border-[#2E3833] dark:text-[#D6B981]">
+                      {surah.number}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
+                        {surah.localizedName[locale]}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#5A6C65] dark:text-[#96A49E]">
+                        {surah.revelationPlace === 'meccan'
+                          ? t.reader.meccan
+                          : t.reader.medinan}
+                        <span aria-hidden="true"> · </span>
+                        <span className="tabular-nums">
+                          {surah.totalAyahCount} {t.reader.ayahCounter}
+                        </span>
+                        <span aria-hidden="true"> · </span>
+                        {t.reader.juzLabel} {surah.juzStart}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span
+                      dir="rtl"
+                      lang="ar"
+                      className="quran-script text-lg text-[#102C26] dark:text-[#E8DFC8]"
+                    >
+                      {surah.arabicName}
+                    </span>
+                    {isSelected && (
+                      <Check
+                        className="h-4 w-4 text-[#286652] dark:text-[#D6B981]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </Sheet>
+  );
+}

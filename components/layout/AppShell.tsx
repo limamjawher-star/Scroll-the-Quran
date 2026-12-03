@@ -1,0 +1,204 @@
+'use client';
+
+import React from 'react';
+import {
+  Bookmark,
+  BookOpen,
+  Compass,
+  Moon,
+  Route,
+  Settings,
+  Sun,
+} from 'lucide-react';
+import { useAyati, type AppSection } from '@/components/providers/AyatiProvider';
+import { BrandMark } from '@/components/ui/BrandMark';
+import { ImmersiveReader } from '@/components/reader/ImmersiveReader';
+import { DeepStudySheet } from '@/components/reader/DeepStudyPanel';
+import { DiscoverView } from '@/components/discover/DiscoverView';
+import { JourneyView } from '@/components/journey/JourneyView';
+import { SavedView } from '@/components/saved/SavedView';
+import { SettingsView } from '@/components/settings/SettingsView';
+import { OnboardingModal } from '@/components/onboarding/OnboardingModal';
+import { OfflineBanner } from '@/components/pwa/OfflineBanner';
+import { cn } from '@/lib/utils';
+
+interface NavDestination {
+  id: Exclude<AppSection, 'settings'>;
+  labelKey: 'read' | 'discover' | 'journey' | 'saved';
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const PRIMARY_DESTINATIONS: readonly NavDestination[] = [
+  { id: 'read', labelKey: 'read', icon: BookOpen },
+  { id: 'discover', labelKey: 'discover', icon: Compass },
+  { id: 'journey', labelKey: 'journey', icon: Route },
+  { id: 'saved', labelKey: 'saved', icon: Bookmark },
+] as const;
+
+export function AppShell() {
+  const {
+    activeSection,
+    setActiveSection,
+    t,
+    resolvedTheme,
+    setTheme,
+    todayReadCount,
+    snapshot,
+  } = useAyati();
+
+  const toggleQuickTheme = () => {
+    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+  };
+
+  return (
+    <div className="flex min-h-dvh w-full bg-[#F7F4EB] text-[#102C26] dark:bg-[#161A18] dark:text-[#F2EFE6]">
+      {/* Tablet Slim Rail (768px–1023px) & Desktop Editorial Sidebar (>=1024px) */}
+      <aside
+        aria-label="Primary navigation"
+        className="sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-e border-[#E4DEC9] bg-[#F3EFE4] py-6 dark:border-[#242C28] dark:bg-[#191E1C] md:flex md:w-[76px] md:items-center lg:w-[256px] lg:items-stretch lg:px-4"
+      >
+        <div className="flex flex-col gap-7">
+          {/* Brand Lockup */}
+          <button
+            type="button"
+            onClick={() => setActiveSection('read')}
+            className="flex items-center justify-center gap-3 rounded-xl px-2 py-1 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] lg:justify-start"
+          >
+            <BrandMark size="md" />
+            <div className="hidden min-w-0 lg:block">
+              <span className="block text-base font-bold tracking-tight text-[#102C26] dark:text-[#F7F4EB]">
+                {t.brand.name}
+              </span>
+              <span className="block text-[11px] font-medium tracking-tight text-[#5A6C65] whitespace-nowrap dark:text-[#96A49E]">
+                {t.brand.tagline}
+              </span>
+            </div>
+          </button>
+
+          {/* 4 Primary Destinations */}
+          <nav className="flex flex-col gap-1.5" aria-label="Main sections">
+            {PRIMARY_DESTINATIONS.map((dest) => {
+              const Icon = dest.icon;
+              const isActive = activeSection === dest.id;
+              return (
+                <button
+                  key={dest.id}
+                  type="button"
+                  onClick={() => setActiveSection(dest.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  aria-label={t.nav[dest.labelKey]}
+                  className={cn(
+                    'flex min-h-[46px] items-center justify-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] lg:justify-start',
+                    isActive
+                      ? 'bg-[#102C26] text-[#F7F4EB] dark:bg-[#D6B981] dark:text-[#102C26]'
+                      : 'text-[#4A5C56] hover:bg-[#E9E4D4] hover:text-[#102C26] dark:text-[#9AA8A2] dark:hover:bg-[#222A26] dark:hover:text-[#F7F4EB]'
+                  )}
+                >
+                  <Icon className="h-5 w-5 shrink-0" />
+                  <span className="hidden lg:inline">{t.nav[dest.labelKey]}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Utility Stack */}
+        <div className="flex flex-col gap-2 border-t border-[#E4DEC9] pt-4 dark:border-[#242C28]">
+          {/* Quiet Today Counter (Desktop only) */}
+          <div className="hidden px-3 pb-2 text-xs text-[#5A6C65] dark:text-[#96A49E] lg:block">
+            <span className="font-semibold tabular-nums text-[#102C26] dark:text-[#F7F4EB]">
+              {todayReadCount}/{snapshot.preferences.dailyAyahGoal}
+            </span>{' '}
+            {t.journey.ayahsToday}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleQuickTheme}
+            aria-label={
+              resolvedTheme === 'dark'
+                ? t.settings.themeLight
+                : t.settings.themeDark
+            }
+            className="flex min-h-[44px] items-center justify-center gap-3 rounded-xl px-3 text-sm font-medium text-[#4A5C56] transition-colors hover:bg-[#E9E4D4] hover:text-[#102C26] dark:text-[#9AA8A2] dark:hover:bg-[#222A26] dark:hover:text-[#F7F4EB] lg:justify-start"
+          >
+            {resolvedTheme === 'dark' ? (
+              <Sun className="h-5 w-5 shrink-0" />
+            ) : (
+              <Moon className="h-5 w-5 shrink-0" />
+            )}
+            <span className="hidden whitespace-nowrap lg:inline">
+              {resolvedTheme === 'dark'
+                ? t.settings.themeLight
+                : t.settings.themeDark}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSection('settings')}
+            aria-current={activeSection === 'settings' ? 'page' : undefined}
+            aria-label={t.nav.settings}
+            className={cn(
+              'flex min-h-[44px] items-center justify-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors whitespace-nowrap lg:justify-start',
+              activeSection === 'settings'
+                ? 'bg-[#102C26] text-[#F7F4EB] dark:bg-[#D6B981] dark:text-[#102C26]'
+                : 'text-[#4A5C56] hover:bg-[#E9E4D4] hover:text-[#102C26] dark:text-[#9AA8A2] dark:hover:bg-[#222A26] dark:hover:text-[#F7F4EB]'
+            )}
+          >
+            <Settings className="h-5 w-5 shrink-0" />
+            <span className="hidden lg:inline">{t.nav.settings}</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Stage */}
+      <main className="min-w-0 flex-1">
+        {activeSection === 'read' && <ImmersiveReader />}
+        {activeSection === 'discover' && <DiscoverView />}
+        {activeSection === 'journey' && <JourneyView />}
+        {activeSection === 'saved' && <SavedView />}
+        {activeSection === 'settings' && <SettingsView />}
+      </main>
+
+      {/* Mobile Compact Bottom Tab Bar (< 768px — Scroll the Bible ergonomic thumb bar) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E4DEC9] bg-[#F7F4EB]/95 backdrop-blur-md pb-safe dark:border-[#242C28] dark:bg-[#161A18]/95 md:hidden"
+      >
+        <div className="grid h-14 grid-cols-4 items-center">
+          {PRIMARY_DESTINATIONS.map((dest) => {
+            const Icon = dest.icon;
+            const isActive = activeSection === dest.id;
+            return (
+              <button
+                key={dest.id}
+                type="button"
+                onClick={() => setActiveSection(dest.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn(
+                  'flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors focus-visible:outline-none',
+                  isActive
+                    ? 'text-[#102C26] dark:text-[#D6B981]'
+                    : 'text-[#667871] hover:text-[#102C26] dark:text-[#8A9993] dark:hover:text-[#F2EFE6]'
+                )}
+              >
+                <Icon className="h-5 w-5" />
+                <span className="whitespace-nowrap">{t.nav[dest.labelKey]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Deep Study Sheet (mobile/tablet & non-Read views) */}
+      <DeepStudySheet />
+
+      {/* Optional Skippable Onboarding Walkthrough */}
+      <OnboardingModal />
+
+      {/* Offline Status Indicator */}
+      <OfflineBanner message={t.pwa.offlineBanner} />
+    </div>
+  );
+}

@@ -75,3 +75,22 @@
     scroll-behavior: auto;
   }
 }
+
+/* AYATI editorial system: shared calm surfaces, no remote artwork. */
+:root { --ayati-paper: #F7F4EB; --ayati-panel: #FBF9F4; --ayati-line: #E2DCCB; --ayati-ink: #102C26; --ayati-accent: #286652; --ayati-gold: #D6B981; --ayati-nav-height: calc(68px + env(safe-area-inset-bottom, 0px)); }
+html.dark { --ayati-paper: #161A18; --ayati-panel: #1B211E; --ayati-line: #303A34; --ayati-ink: #F2EFE6; --ayati-accent: #D6B981; }
+.ayati-surface { background: var(--ayati-panel); border: 1px solid var(--ayati-line); box-shadow: 0 3px 18px rgb(16 44 38 / 3%); }
+.ayati-editorial-page { padding-top: clamp(1.5rem, 5vw, 3.75rem); }
+.ayati-editorial-heading { font-family: var(--font-lora), Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
+.ayati-reader { height: calc(100dvh - var(--ayati-nav-height)); background: radial-gradient(ellipse at 50% 38%, rgb(214 185 129 / 7%), transparent 62%), var(--ayati-paper); }
+.ayati-reader-article { min-height: 100%; overflow-wrap: anywhere; }
+.ayati-reader-feed { overscroll-behavior-y: contain; scroll-padding: 0; }
+.ayati-reader-ornament { display: flex; align-items: center; gap: 10px; color: var(--ayati-accent); }
+.ayati-reader-ornament::before, .ayati-reader-ornament::after { content: ""; height: 1px; width: 28px; background: var(--ayati-line); }
+.ayati-reader-ornament span { width: 7px; height: 7px; border: 1px solid currentColor; transform: rotate(45deg); }
+.ayati-mobile-nav { min-height: var(--ayati-nav-height); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -6px 24px rgb(16 44 38 / 4%); }
+.ayati-mobile-nav button[aria-current="page"] .ayati-nav-icon { background: rgb(40 102 82 / 11%); }
+.dark .ayati-mobile-nav button[aria-current="page"] .ayati-nav-icon { background: rgb(214 185 129 / 12%); }
+.ayati-scroll-hide:focus-visible { outline: 2px solid var(--ayati-accent); outline-offset: -2px; }
+@media (min-width: 768px) { .ayati-reader { height: 100dvh; } }
+@media (prefers-reduced-motion: reduce) { .ayati-reader *, .ayati-mobile-nav * { transition-duration: 0s !important; } }

@@ -17,7 +17,7 @@ const noText = { en: '', ar: '', fr: '' };
 
 // Normalize a separate search key only. Never modify the canonical display text.
 export function normalizeSearch(value: string): string {
-  return value.normalize('NFKD').replace(/\p{M}/gu, '').replace(/[\u0640\u06d6-\u06ed]/gu, '').replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0)-0x660)).replace(/[۰-۹]/g, ch => String(ch.charCodeAt(0)-0x6f0)).toLowerCase().trim();
+  return value.normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u08d3-\u08ff]/gu, '').replace(/[\u0640\u06d6-\u06ed]/gu, '').replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0)-0x660)).replace(/[۰-۹]/g, ch => String(ch.charCodeAt(0)-0x6f0)).toLowerCase().trim();
 }
 const registry: ContentSourceEntry[] = CONTENT_SOURCE_REGISTRY.filter(e=>e.id !== 'ayati-phase1-placeholder' && e.id !== 'quranenc-translations-v1').map(e=>e.id==='tanzil-uthmani-v1.1'?{...e,version:'1.1 — source checksum matched',integrationPhase:'Phase 2 (Active)'}:e);
 for (const e of Object.values(TRANSLATION_EDITIONS)) registry.push({

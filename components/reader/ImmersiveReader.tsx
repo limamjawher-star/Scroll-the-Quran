@@ -11,18 +11,16 @@ import {
   EyeOff,
   MessageSquareText,
   PanelRight,
-  Pause,
-  Play,
   Settings2,
   Share2,
   SlidersHorizontal,
-  X,
 } from 'lucide-react';
 import { useAyati } from '@/components/providers/AyatiProvider';
 import type { ArabicFontScale } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
+import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
 
 const ARABIC_SCALE_CLASSES: Record<ArabicFontScale, string> = {
   sm: 'text-2xl sm:text-3xl leading-[2.1]',
@@ -40,6 +38,8 @@ export function ImmersiveReader() {
     activeSurahNumber,
     activeAyahNumber,
     setCurrentAyahInView,
+    selectSurah,
+    hydrated,
     openDeepStudy,
     studyOpen,
     closeDeepStudy,
@@ -59,115 +59,98 @@ export function ImmersiveReader() {
 
   const [surahPickerOpen, setSurahPickerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [audioPlayingId, setAudioPlayingId] = useState<string | null>(null);
-  const [audioProgress, setAudioProgress] = useState(0);
 
   const feedRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Map<number, HTMLElement>>(new Map());
-  const programmaticScrollRef = useRef(false);
+  const lastObservedRef = useRef<string | null>(null);
+  const activeIdRef = useRef<string>('1:1');
 
   const activeAyah =
     ayahs.find((a) => a.ayahNumber === activeAyahNumber) ?? ayahs[0];
 
   const scrollToAyahNumber = useCallback(
-    (ayahNum: number, smooth = true) => {
-      const targetEl = itemRefs.current.get(ayahNum);
-      if (targetEl) {
-        programmaticScrollRef.current = true;
-        targetEl.scrollIntoView({
-          behavior: smooth ? 'smooth' : 'auto',
-          block: 'start',
-        });
-        window.setTimeout(() => {
-          programmaticScrollRef.current = false;
-        }, 420);
+    (ayahNum: number) => {
+      if (ayahNum < 1) {
+        const previous = adapter.getSurah(surah.number - 1);
+        if (previous) selectSurah(previous.number, previous.totalAyahCount);
+      } else if (ayahNum > ayahs.length) {
+        const next = adapter.getSurah(surah.number + 1);
+        if (next) selectSurah(next.number, 1);
+      } else {
+        setCurrentAyahInView(surah.number, ayahNum);
       }
-      setCurrentAyahInView(surah.number, ayahNum);
     },
-    [setCurrentAyahInView, surah.number]
+    [adapter, ayahs.length, selectSurah, setCurrentAyahInView, surah.number]
   );
 
-  // Align feed when surah or externally jumped ayah changes
+  // External jumps align the feed. A naturally scrolled long ayah is never snapped back.
   useEffect(() => {
-    const targetEl = itemRefs.current.get(activeAyahNumber);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+    const id = surah.number + ':' + activeAyahNumber;
+    activeIdRef.current = id;
+    if (lastObservedRef.current === id) {
+      lastObservedRef.current = null;
+      return;
     }
-  }, [surah.number, activeAyahNumber]);
+    lastObservedRef.current = null;
+    const target = itemRefs.current.get(activeAyahNumber);
+    const container = feedRef.current;
+    if (target && container) {
+      container.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+    }
+  }, [surah.number, activeAyahNumber, hydrated]);
 
-  // Track which ayah frame is centered during natural vertical scrolling
+  // Use the viewport center instead of a percentage of an article's height;
+  // a very long verse can never satisfy a fixed intersection-ratio threshold.
   useEffect(() => {
     const container = feedRef.current;
-    if (!container) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (programmaticScrollRef.current) return;
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
-            const num = Number(entry.target.getAttribute('data-ayah-number'));
-            if (num && num !== activeAyahNumber) {
+    if (!container || !hydrated) return;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = container.getBoundingClientRect();
+        const center = bounds.top + bounds.height / 2;
+        for (const [num, article] of itemRefs.current) {
+          const rect = article.getBoundingClientRect();
+          if (rect.top <= center && rect.bottom > center) {
+            const id = surah.number + ':' + num;
+            if (activeIdRef.current !== id) {
+              lastObservedRef.current = id;
+              activeIdRef.current = id;
               setCurrentAyahInView(surah.number, num);
             }
+            break;
           }
         }
-      },
-      { root: container, threshold: [0.55, 0.75] }
-    );
+      });
+    };
+    container.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      container.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [ayahs, hydrated, setCurrentAyahInView, surah.number]);
 
-    ayahs.forEach((ayah) => {
-      const el = itemRefs.current.get(ayah.ayahNumber);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [ayahs, activeAyahNumber, setCurrentAyahInView, surah.number]);
-
-  // Keyboard navigation (ArrowUp / ArrowDown) for desktop accessibility
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const tag = (event.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (surahPickerOpen) return;
-
-      if (event.key === 'ArrowDown' && activeAyahNumber < ayahs.length) {
-        event.preventDefault();
-        scrollToAyahNumber(activeAyahNumber + 1);
-      } else if (event.key === 'ArrowUp' && activeAyahNumber > 1) {
-        event.preventDefault();
-        scrollToAyahNumber(activeAyahNumber - 1);
+      if (surahPickerOpen || studyOpen || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button, summary, [contenteditable="true"]'))) return;
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const current = itemRefs.current.get(activeAyahNumber);
+      const container = feedRef.current;
+      if (current && container) {
+        const item = current.getBoundingClientRect();
+        const view = container.getBoundingClientRect();
+        // Let ordinary keyboard scrolling reveal long verses before advancing.
+        if (event.key === 'ArrowDown' && item.bottom > view.bottom + 4) return;
+        if (event.key === 'ArrowUp' && item.top < view.top - 4) return;
       }
+      event.preventDefault();
+      scrollToAyahNumber(activeAyahNumber + (event.key === 'ArrowDown' ? 1 : -1));
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeAyahNumber, ayahs.length, scrollToAyahNumber, surahPickerOpen]);
-
-  // Recitation scaffold timer (explicitly visual preview — verified Qari audio loads in Phase 2)
-  useEffect(() => {
-    if (!audioPlayingId) {
-      return;
-    }
-    const interval = window.setInterval(() => {
-      setAudioProgress((prev) => {
-        if (prev >= 100) {
-          setAudioPlayingId(null);
-          return 0;
-        }
-        return prev + 5;
-      });
-    }, 300);
-    return () => window.clearInterval(interval);
-  }, [audioPlayingId]);
-
-  const toggleAudioPreview = (ayahId: string) => {
-    if (audioPlayingId === ayahId) {
-      setAudioPlayingId(null);
-      setAudioProgress(0);
-    } else {
-      setAudioProgress(0);
-      setAudioPlayingId(ayahId);
-    }
-  };
+  }, [activeAyahNumber, scrollToAyahNumber, studyOpen, surahPickerOpen]);
 
   const handleCopyReference = async (ayahId: string) => {
     const label = `${surah.localizedName[locale]} (${ayahId}) — AYATI`;
@@ -187,7 +170,6 @@ export function ImmersiveReader() {
     !snapshot.preferences.onboardingPromptDismissed &&
     !snapshot.preferences.focusMode;
 
-  const isPlayingCurrent = audioPlayingId === activeAyah.id;
 
   return (
     <div className="relative flex h-dvh w-full overflow-hidden">
@@ -244,27 +226,6 @@ export function ImmersiveReader() {
 
             <button
               type="button"
-              onClick={() => toggleAudioPreview(activeAyah.id)}
-              aria-label={
-                isPlayingCurrent ? t.reader.audioPause : t.reader.audioPlay
-              }
-              title={t.reader.audioPending}
-              className={cn(
-                'flex h-11 w-11 items-center justify-center rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652]',
-                isPlayingCurrent
-                  ? 'bg-[#102C26] text-[#F7F4EB] dark:bg-[#D6B981] dark:text-[#102C26]'
-                  : 'text-[#4D5E58] hover:bg-[#EFECE1] hover:text-[#102C26] dark:text-[#9AA8A2] dark:hover:bg-[#1E2421] dark:hover:text-[#F7F4EB]'
-              )}
-            >
-              {isPlayingCurrent ? (
-                <Pause className="h-[18px] w-[18px]" />
-              ) : (
-                <Play className="h-[18px] w-[18px]" />
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={() => {
                 if (studyOpen) {
                   closeDeepStudy();
@@ -308,35 +269,6 @@ export function ImmersiveReader() {
           </div>
         </header>
 
-        {/* Active Audio Scaffold Strip (only appears when user triggers Play Preview) */}
-        {audioPlayingId && (
-          <div className="z-20 flex items-center justify-between gap-4 border-b border-[#E5DFCE] bg-[#EFECE1]/95 px-4 py-2 text-xs text-[#283E37] dark:border-[#262E2A] dark:bg-[#1C221F]/95 dark:text-[#C5D1CB] sm:px-6">
-            <div className="min-w-0 flex-1 space-y-1">
-              <p className="truncate font-medium">
-                {t.reader.reciterLabel} · {surah.localizedName[locale]}{' '}
-                <span className="tabular-nums">{activeAyah.id}</span>
-              </p>
-              <div className="h-1 w-full overflow-hidden rounded-full bg-[#DDD6C3] dark:bg-[#2B3430]">
-                <div
-                  className="h-full bg-[#286652] transition-[width] duration-300 dark:bg-[#D6B981]"
-                  style={{ width: `${audioProgress}%` }}
-                />
-              </div>
-              <p className="truncate text-[11px] text-[#5F716A] dark:text-[#909E98]">
-                {t.reader.audioPending}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAudioPlayingId(null)}
-              aria-label={t.reader.audioPause}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-[#E2DCCB] dark:hover:bg-[#27302C]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-        )}
-
         {/* Scroll-the-Bible Inspired Vertical Scrubber Rail (Start Edge) */}
         {!snapshot.preferences.focusMode && (
           <nav
@@ -346,9 +278,9 @@ export function ImmersiveReader() {
             <button
               type="button"
               onClick={() =>
-                activeAyahNumber > 1 && scrollToAyahNumber(activeAyahNumber - 1)
+                scrollToAyahNumber(activeAyahNumber - 1)
               }
-              disabled={activeAyahNumber <= 1}
+              disabled={surah.number === 1 && activeAyahNumber <= 1}
               aria-label={t.reader.previousAyah}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-[#667871] transition-colors hover:bg-[#EFECE1] hover:text-[#102C26] disabled:opacity-25 dark:text-[#8E9D96] dark:hover:bg-[#1E2421] dark:hover:text-[#F7F4EB]"
             >
@@ -356,7 +288,7 @@ export function ImmersiveReader() {
             </button>
 
             <div className="flex flex-col items-center gap-2 py-1">
-              {ayahs.map((ayah) => {
+              {ayahs.filter(a => Math.abs(a.ayahNumber - activeAyahNumber) <= 3 || a.ayahNumber === 1 || a.ayahNumber === ayahs.length).map((ayah) => {
                 const isActive = ayah.ayahNumber === activeAyahNumber;
                 return (
                   <button
@@ -383,10 +315,9 @@ export function ImmersiveReader() {
             <button
               type="button"
               onClick={() =>
-                activeAyahNumber < ayahs.length &&
                 scrollToAyahNumber(activeAyahNumber + 1)
               }
-              disabled={activeAyahNumber >= ayahs.length}
+              disabled={surah.number === 114 && activeAyahNumber >= ayahs.length}
               aria-label={t.reader.nextAyah}
               className="flex h-9 w-9 items-center justify-center rounded-lg text-[#667871] transition-colors hover:bg-[#EFECE1] hover:text-[#102C26] disabled:opacity-25 dark:text-[#8E9D96] dark:hover:bg-[#1E2421] dark:hover:text-[#F7F4EB]"
             >
@@ -399,7 +330,8 @@ export function ImmersiveReader() {
         <div
           ref={feedRef}
           data-testid="ayah-vertical-feed"
-          className="ayati-scroll-hide relative flex-1 snap-y snap-mandatory overflow-y-auto pb-20 md:pb-0"
+          tabIndex={0}
+          className="ayati-scroll-hide relative flex-1 snap-y snap-proximity overflow-y-auto pb-20 md:pb-0"
         >
           {ayahs.map((ayah) => {
             const bookmarked = isBookmarked(ayah.id);
@@ -443,6 +375,7 @@ export function ImmersiveReader() {
                   <p
                     dir="rtl"
                     lang="ar"
+                    translate="no"
                     className={cn(
                       'quran-script w-full text-center font-normal text-[#102C26] dark:text-[#F6F2E7]',
                       ARABIC_SCALE_CLASSES[snapshot.preferences.arabicFontScale]
@@ -451,17 +384,8 @@ export function ImmersiveReader() {
                     {ayah.arabicText}
                   </p>
 
-                  {/* Translation Slot */}
-                  {snapshot.preferences.showTranslation && (
-                    <p className="mt-7 max-w-xl font-serif text-base leading-[1.75] text-[#3B4C46] dark:text-[#BAC6C0] sm:text-lg">
-                      {ayah.translation[locale]}
-                    </p>
-                  )}
-
-                  {/* Transparent Content Authenticity Placeholder Notice */}
-                  <p className="mt-5 max-w-lg text-[11px] leading-relaxed text-[#71827B] dark:text-[#84938D]">
-                    {ayah.placeholderNotice[locale]}
-                  </p>
+                  <VerseTranslation ayah={ayah} className="mt-7 max-w-xl font-serif text-base leading-[1.75] text-[#3B4C46] dark:text-[#BAC6C0] sm:text-lg" />
+                  <div className="mt-4"><QuranSourceCredit /></div>
 
                   {/* Primary Calm Study Trigger — Tap to Understand (Scroll the Bible signature) */}
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -529,7 +453,7 @@ export function ImmersiveReader() {
                   </div>
 
                   {/* Subtle Next Ayah Advance Cue */}
-                  {ayah.ayahNumber < ayahs.length && !snapshot.preferences.focusMode && (
+                  {(ayah.ayahNumber < ayahs.length || surah.number < 114) && !snapshot.preferences.focusMode && (
                     <button
                       type="button"
                       onClick={() => scrollToAyahNumber(ayah.ayahNumber + 1)}

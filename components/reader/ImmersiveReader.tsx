@@ -9,6 +9,7 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
+  Headphones,
   MessageSquareText,
   PanelRight,
   Settings2,
@@ -21,6 +22,8 @@ import { cn } from '@/lib/utils';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
+import { RecitationPanel } from './RecitationPanel';
+import { RECITATION_PREVIEW_ENABLED } from '@/lib/quran/recitation';
 
 const ARABIC_SCALE_CLASSES: Record<ArabicFontScale, string> = {
   sm: 'text-2xl sm:text-3xl leading-[2.1]',
@@ -59,6 +62,8 @@ export function ImmersiveReader() {
 
   const [surahPickerOpen, setSurahPickerOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [recitationOpen, setRecitationOpen] = useState(false);
+  const listenLabel=locale==='ar'?'استمع إلى الآية':locale==='fr'?'Écouter le verset':'Listen to ayah';
 
   const feedRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Map<number, HTMLElement>>(new Map());
@@ -224,6 +229,7 @@ export function ImmersiveReader() {
               )}
             </button>
 
+            {RECITATION_PREVIEW_ENABLED && <button type="button" aria-label={listenLabel} aria-expanded={recitationOpen} onClick={()=>setRecitationOpen(v=>!v)} className="grid h-11 w-11 place-items-center rounded-xl text-[#286652] hover:bg-[#EFECE1] dark:text-[#D6B981] dark:hover:bg-[#1E2421]"><Headphones className="h-[18px] w-[18px]" /></button>}
             <button
               type="button"
               onClick={() => {
@@ -268,6 +274,7 @@ export function ImmersiveReader() {
             </button>
           </div>
         </header>
+        {RECITATION_PREVIEW_ENABLED && recitationOpen && <RecitationPanel onClose={()=>setRecitationOpen(false)} />}
 
         {/* Scroll-the-Bible Inspired Vertical Scrubber Rail (Start Edge) */}
         {!snapshot.preferences.focusMode && (

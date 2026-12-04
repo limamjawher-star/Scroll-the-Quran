@@ -3,6 +3,7 @@ import english from '../../data/quran/generated/english_rwwad.json';
 import french from '../../data/quran/generated/french_rashid.json';
 import { CONTENT_SOURCE_REGISTRY } from './registry';
 import { READING_PLANS } from './reading-plans';
+import { RECITATION_PREVIEW_ENABLED, RECITATION_TERMS } from './recitation';
 import type { AyahRecord, QuranContentAdapter, SurahMetadata, DiscoveryThemeId, ContentSourceEntry } from './types';
 
 export const TRANSLATION_EDITIONS = {
@@ -26,6 +27,19 @@ for (const e of Object.values(TRANSLATION_EDITIONS)) registry.push({
   commercialPermissionStatus:'verified-compatible',attributionRequired:e.description+' · QuranEnc.com',
   offlineCachingPolicy:'Verbatim copies subject to QuranEnc publication conditions.',
   integrationPhase:'Phase 2 (Active)',activeInPhase1:false,
+});
+
+registry.push({
+  id:'quranenc-tafsir-source-links',name:'QuranEnc — Al-Mukhtasar & Al-Muyassar',providerUrl:'https://quranenc.com/en/browse/arabic_mokhtasar',contentType:'tafsir',version:'External publisher links; local edition not verified',
+  licenseNotes:'Read at source. No commentary copied into AYATI while edition provenance is unresolved.',
+  commercialPermissionStatus:'verification-required',attributionRequired:'QuranEnc.com and original tafsir publishers',
+  offlineCachingPolicy:'External links only; no commentary cached.',integrationPhase:'Phase 2C (source links)',activeInPhase1:false,
+});
+registry.push({
+  id:'alqurancloud-stream-preview',name:'Al Quran Cloud — recitation streaming',providerUrl:RECITATION_TERMS,contentType:'audio',version:'Ayah CDN; Alafasy and Al-Husary',
+  licenseNotes:'Free educational streaming preview only. Commercial recording rights review required.',
+  commercialPermissionStatus:'verification-required',attributionRequired:'Al Quran Cloud / Islamic Network and named reciters',
+  offlineCachingPolicy:'No AYATI offline audio cache or redistribution.',integrationPhase:RECITATION_PREVIEW_ENABLED?'Phase 2C (preview enabled)':'Phase 2C (preview disabled)',activeInPhase1:false,
 });
 
 export class VerifiedQuranContentAdapter implements QuranContentAdapter {

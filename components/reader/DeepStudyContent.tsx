@@ -115,7 +115,15 @@ export function DeepStudyContent() {
         ]}
       />
 
-      {studyTab !== 'reflect' && (
+      {studyTab === 'tafsir' && (
+        <section className="space-y-3 rounded-2xl border border-[#E2DCCB] p-4 dark:border-[#2B3430]">
+          <p className="text-xs leading-relaxed">{locale==='ar'?'اقرأ التفسير من المصدر مباشرة. النص داخل التطبيق غير متاح حتى التحقق من الإصدار.':locale==='fr'?'Consultez le tafsir à la source. Le texte intégré attend la vérification de son édition.':'Read tafsir directly from the publisher. In-app commentary awaits edition verification.'}</p>
+          <a href={'https://quranenc.com/en/browse/arabic_mokhtasar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Mukhtasar · المختصر في تفسير القرآن الكريم · {ayah.id}</a>
+          <a href={'https://quranenc.com/en/browse/arabic_moyassar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Muyassar · التفسير الميسر · {ayah.id}</a>
+          <p className="text-[11px] opacity-80">QuranEnc.com · {locale==='ar'?'مصادر خارجية باللغة العربية':locale==='fr'?'Sources externes en arabe':'External Arabic sources'}</p>
+        </section>
+      )}
+      {studyTab !== 'reflect' && studyTab !== 'tafsir' && (
         <p className="rounded-2xl border border-[#E2DCCB] p-4 text-sm leading-relaxed dark:border-[#2B3430]" role="status">
           {ayah.contextSummary[locale]}
         </p>

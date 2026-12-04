@@ -302,10 +302,8 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
     updatePreferences({ onboardingPromptDismissed: true });
   }, [updatePreferences]);
 
-  const isBookmarked = useCallback(
-    (ayahId: string) => snapshot.bookmarks.some((item) => item.ayahId === ayahId),
-    [snapshot.bookmarks]
-  );
+  const bookmarkedIds=useMemo(()=>new Set(snapshot.bookmarks.map(item=>item.ayahId)),[snapshot.bookmarks]);
+  const isBookmarked=useCallback((ayahId:string)=>bookmarkedIds.has(ayahId),[bookmarkedIds]);
 
   const toggleBookmark = useCallback(
     (ayah: AyahRecord, collection: BookmarkCollection = 'favorites') => {
@@ -387,10 +385,8 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const getReflectionForAyah = useCallback(
-    (ayahId: string) => snapshot.reflections.find((r) => r.ayahId === ayahId),
-    [snapshot.reflections]
-  );
+  const reflectionIndex=useMemo(()=>new Map(snapshot.reflections.map(r=>[r.ayahId,r])),[snapshot.reflections]);
+  const getReflectionForAyah=useCallback((ayahId:string)=>reflectionIndex.get(ayahId),[reflectionIndex]);
 
   const startOrAdvancePlan = useCallback(
     (planId: string, maxSessions: number) => {

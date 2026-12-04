@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import {
   Bookmark,
   BookOpen,
@@ -14,13 +15,19 @@ import { useAyati, type AppSection } from '@/components/providers/AyatiProvider'
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ImmersiveReader } from '@/components/reader/ImmersiveReader';
 import { DeepStudySheet } from '@/components/reader/DeepStudyPanel';
-import { DiscoverView } from '@/components/discover/DiscoverView';
-import { JourneyView } from '@/components/journey/JourneyView';
-import { SavedView } from '@/components/saved/SavedView';
-import { SettingsView } from '@/components/settings/SettingsView';
+
+
+
+
 import { OnboardingModal } from '@/components/onboarding/OnboardingModal';
 import { OfflineBanner } from '@/components/pwa/OfflineBanner';
 import { cn } from '@/lib/utils';
+
+const SectionLoading = () => <div role="status" aria-label="Loading" className="mx-auto mt-12 h-2 w-24 animate-pulse rounded-full bg-[#D8D1BE] motion-reduce:animate-none dark:bg-[#3B4841]" />;
+const DiscoverView = dynamic(() => import('@/components/discover/DiscoverView').then(m=>m.DiscoverView),{loading:SectionLoading});
+const JourneyView = dynamic(() => import('@/components/journey/JourneyView').then(m=>m.JourneyView),{loading:SectionLoading});
+const SavedView = dynamic(() => import('@/components/saved/SavedView').then(m=>m.SavedView),{loading:SectionLoading});
+const SettingsView = dynamic(() => import('@/components/settings/SettingsView').then(m=>m.SettingsView),{loading:SectionLoading});
 
 interface NavDestination {
   id: Exclude<AppSection, 'settings'>;

@@ -5,6 +5,7 @@ import { Search, Check } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { cn } from '@/lib/utils';
+import { normalizeSearch } from '@/lib/quran/verified-provider';
 
 interface SurahPickerSheetProps {
   open: boolean;
@@ -17,21 +18,22 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
 
   const surahs = useMemo(() => {
     const list = adapter.listSurahs();
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     if (!q) return list;
     return list.filter((s) =>
-      `${s.number} ${s.transliteration} ${s.arabicName} ${s.localizedName[locale]}`
-        .toLowerCase()
-        .includes(q)
+      normalizeSearch(`${s.number} ${s.transliteration} ${s.arabicName} ${s.localizedName[locale]}`).includes(q)
     );
   }, [adapter, query, locale]);
+
+  const exact = adapter.getAyahById(normalizeSearch(query));
+  const jumpLabel = locale === 'ar' ? 'انتقل إلى الآية' : locale === 'fr' ? 'Aller au verset' : 'Jump to ayah';
 
   return (
     <Sheet
       open={open}
       onClose={onClose}
       title={t.reader.chooseSurah}
-      subtitle={`${adapter.listSurahs().length} Phase 1 structural surahs`}
+      subtitle={`${adapter.listSurahs().length} · ${t.reader.chooseSurah}`}
       closeLabel={t.settings.cancel}
     >
       <div className="space-y-4">
@@ -50,6 +52,14 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
           />
         </div>
 
+        {exact && <button type="button" className="w-full rounded-xl bg-[#286652] p-3 text-white" onClick={()=>{selectSurah(exact.surahNumber,exact.ayahNumber);onClose();}}>{jumpLabel} {exact.id}</button>}
+        <label className="flex items-center justify-between gap-3 text-sm">
+          {t.reader.juzLabel}
+          <select className="min-h-11 rounded-xl border border-[#DDD6C3] bg-transparent px-3" value="" onChange={e=>{if(!e.target.value)return;const target=adapter.getAllAyahs().find(a=>a.juzNumber===Number(e.target.value));if(target){selectSurah(target.surahNumber,target.ayahNumber);onClose();}}}>
+            <option value="">—</option>
+            {Array.from({length:30},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}
+          </select>
+        </label>
         <ul className="divide-y divide-[#E7E2D4] dark:divide-[#262E2A]">
           {surahs.map((surah) => {
             const isSelected = surah.number === activeSurahNumber;

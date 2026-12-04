@@ -67,6 +67,7 @@ export interface AyahRecord {
    */
   arabicText: string;
   translation: Record<Locale, string>;
+  translationFootnotes?: Record<'en' | 'fr', string | null>;
   translationSourceId: string;
   themes: DiscoveryThemeId[];
   tafsir: TafsirSlot;

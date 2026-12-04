@@ -19,6 +19,7 @@ export function createDefaultSnapshot(nowIso = new Date().toISOString()): AyatiL
     theme: 'light',
     arabicFontScale: 'lg',
     showTranslation: true,
+    translationLanguage: 'en',
     focusMode: false,
     dailyAyahGoal: 5,
     onboardingCompleted: false,
@@ -31,12 +32,12 @@ export function createDefaultSnapshot(nowIso = new Date().toISOString()): AyatiL
     lastAyahNumber: 1,
     lastAyahId: '1:1',
     dailyHistory: {},
-    visitedAyahIds: ['1:1'],
+    visitedAyahIds: [],
     updatedAt: nowIso,
   };
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     preferences,
     progress,
     bookmarks: [],
@@ -65,25 +66,27 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-function sanitizeSnapshot(raw: unknown): AyatiLocalSnapshot {
+export function sanitizeSnapshot(raw: unknown): AyatiLocalSnapshot {
   const fallback = createDefaultSnapshot();
   if (!raw || typeof raw !== 'object') {
     return fallback;
   }
 
   const candidate = raw as Partial<AyatiLocalSnapshot>;
+  const isLegacy = candidate.schemaVersion !== 2;
 
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     preferences: {
       ...fallback.preferences,
       ...(candidate.preferences ?? {}),
+      translationLanguage: candidate.preferences?.translationLanguage === 'fr' || (isLegacy && candidate.preferences?.locale === 'fr') ? 'fr' : 'en',
     },
     progress: {
       ...fallback.progress,
       ...(candidate.progress ?? {}),
-      dailyHistory: candidate.progress?.dailyHistory ?? {},
-      visitedAyahIds: Array.isArray(candidate.progress?.visitedAyahIds)
+      dailyHistory: isLegacy ? {} : candidate.progress?.dailyHistory ?? {},
+      visitedAyahIds: !isLegacy && Array.isArray(candidate.progress?.visitedAyahIds)
         ? candidate.progress.visitedAyahIds
         : fallback.progress.visitedAyahIds,
     },
@@ -93,7 +96,9 @@ function sanitizeSnapshot(raw: unknown): AyatiLocalSnapshot {
     reflections: Array.isArray(candidate.reflections)
       ? (candidate.reflections as ReflectionEntry[])
       : [],
-    planEnrollments: Array.isArray(candidate.planEnrollments)
+    legacyPlaceholderProgress: isLegacy ? candidate.progress : candidate.legacyPlaceholderProgress,
+    legacyPlaceholderPlans: isLegacy ? candidate.planEnrollments : candidate.legacyPlaceholderPlans,
+    planEnrollments: !isLegacy && Array.isArray(candidate.planEnrollments)
       ? (candidate.planEnrollments as ReadingPlanEnrollment[])
       : [],
   };

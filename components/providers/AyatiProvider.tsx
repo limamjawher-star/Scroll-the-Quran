@@ -132,10 +132,11 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
           }
         : loaded;
 
-      setSnapshot(nextLoaded);
-      setActiveSurahNumber(nextLoaded.progress.lastSurahNumber || 1);
-      setActiveAyahNumber(nextLoaded.progress.lastAyahNumber || 1);
-      setStudyAyahId(nextLoaded.progress.lastAyahId || '1:1');
+      const position = adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAllAyahs()[0];
+      setSnapshot({ ...nextLoaded, progress: { ...nextLoaded.progress, lastSurahNumber: position.surahNumber, lastAyahNumber: position.ayahNumber, lastAyahId: position.id } });
+      setActiveSurahNumber(position.surahNumber);
+      setActiveAyahNumber(position.ayahNumber);
+      setStudyAyahId(position.id);
       hasHydratedRef.current = true;
       setHydrated(true);
     });
@@ -151,7 +152,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [adapter]);
 
   // Persist snapshot changes once hydrated
   useEffect(() => {
@@ -219,6 +220,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
 
   const setCurrentAyahInView = useCallback(
     (surahNumber: number, ayahNumber: number) => {
+      if (!hasHydratedRef.current || !adapter.getAyahById(`${surahNumber}:${ayahNumber}`)) return;
       setActiveSurahNumber(surahNumber);
       setActiveAyahNumber(ayahNumber);
       const ayahId = `${surahNumber}:${ayahNumber}`;
@@ -228,11 +230,12 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
         progress: recordAyahRead(prev.progress, surahNumber, ayahNumber),
       }));
     },
-    [studyOpen]
+    [adapter, studyOpen]
   );
 
   const selectSurah = useCallback(
     (surahNumber: number, ayahNumber = 1) => {
+      if (!adapter.getAyahById(`${surahNumber}:${ayahNumber}`)) return;
       setActiveSurahNumber(surahNumber);
       setActiveAyahNumber(ayahNumber);
       setStudyAyahId(`${surahNumber}:${ayahNumber}`);
@@ -242,7 +245,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
         progress: recordAyahRead(prev.progress, surahNumber, ayahNumber),
       }));
     },
-    []
+    [adapter]
   );
 
   const jumpToAyah = useCallback(

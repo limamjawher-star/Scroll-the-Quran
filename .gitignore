@@ -5,3 +5,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local build and browser test artifacts
+*.tsbuildinfo
+playwright-report/
+test-results/

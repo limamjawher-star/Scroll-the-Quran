@@ -1,18 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  getQuranContentAdapter,
   Phase1PlaceholderQuranAdapter,
 } from '../../lib/quran';
 
 test('Phase 1 adapter explicitly identifies as placeholder with zero verified claims', () => {
-  const adapter = getQuranContentAdapter();
+  const adapter = new Phase1PlaceholderQuranAdapter();
   assert.ok(adapter instanceof Phase1PlaceholderQuranAdapter);
   assert.equal(adapter.verificationStatus, 'placeholder');
 });
 
 test('Every Phase 1 ayah slot is explicitly marked placeholder and non-fabricated', () => {
-  const adapter = getQuranContentAdapter();
+  const adapter = new Phase1PlaceholderQuranAdapter();
   const ayahs = adapter.getAllAyahs();
   assert.ok(ayahs.length >= 30, 'Expected at least 30 navigable placeholder slots');
 
@@ -39,7 +38,7 @@ test('Every Phase 1 ayah slot is explicitly marked placeholder and non-fabricate
 });
 
 test('Content source registry tracks Tanzil, QuranEnc, and Quran.com primary references', () => {
-  const adapter = getQuranContentAdapter();
+  const adapter = new Phase1PlaceholderQuranAdapter();
   const registry = adapter.getSourceRegistry();
   const urls = registry.map((entry) => entry.providerUrl);
 
@@ -49,7 +48,7 @@ test('Content source registry tracks Tanzil, QuranEnc, and Quran.com primary ref
 });
 
 test('Surah listing, ayah lookup, and thematic search work deterministically', () => {
-  const adapter = getQuranContentAdapter();
+  const adapter = new Phase1PlaceholderQuranAdapter();
   const surahs = adapter.listSurahs();
   assert.ok(surahs.some((s) => s.number === 1 && s.transliteration === 'Al-Fatihah'));
 

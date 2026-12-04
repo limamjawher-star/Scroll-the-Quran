@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Bookmark,
@@ -24,10 +24,14 @@ export function DiscoverView() {
   } = useAyati();
 
   const [query, setQuery] = useState('');
-  const [limit, setLimit] = useState(18);
-  const results = useMemo(() => adapter.searchAyahs(query), [adapter, query]);
+  const [page,setPage]=useState(0);
+  const deferredQuery=useDeferredValue(query);
+  const results=useMemo(()=>adapter.searchAyahs(deferredQuery),[adapter,deferredQuery]);
+  const pageCount=Math.max(1,Math.ceil(results.length/18));
+  const currentPage=Math.min(page,pageCount-1);
   const searchLabel = locale === 'ar' ? 'ابحث بالنص أو اسم السورة أو رقم الآية' : locale === 'fr' ? 'Rechercher le texte, une sourate ou une référence' : 'Search text, surah name, or ayah reference';
-  const moreLabel = locale === 'ar' ? 'عرض المزيد' : locale === 'fr' ? 'Afficher plus' : 'Show more';
+  const nextLabel=locale==='ar'?'التالي':locale==='fr'?'Suivant':'Next';
+  const previousLabel=locale==='ar'?'السابق':locale==='fr'?'Précédent':'Previous';
 
 
   return (
@@ -52,7 +56,7 @@ export function DiscoverView() {
           <input
             type="search"
             value={query}
-            onChange={(e) => {setQuery(e.target.value);setLimit(18);}}
+            onChange={(e) => {setQuery(e.target.value);setPage(0);}}
             placeholder={searchLabel}
             aria-label={t.discover.title}
             className="min-h-[48px] w-full rounded-2xl border border-[#DDD6C3] bg-[#FBF9F4] py-3 ps-11 pe-11 text-sm text-[#102C26] placeholder:text-[#768680] focus:border-[#286652] focus:outline-none focus:ring-2 focus:ring-[#286652]/20 dark:border-[#2B3430] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:placeholder:text-[#7F8E88] dark:focus:border-[#D6B981]"
@@ -60,7 +64,7 @@ export function DiscoverView() {
           {query && (
             <button
               type="button"
-              onClick={() => {setQuery('');setLimit(18);}}
+              onClick={() => {setQuery('');setPage(0);}}
               aria-label={t.discover.searchClear}
               className="absolute end-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#6B7B75] hover:bg-[#EFECE1] dark:text-[#96A49E] dark:hover:bg-[#252E2A]"
             >
@@ -87,7 +91,7 @@ export function DiscoverView() {
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {results.slice(0, limit).map((ayah) => {
+          {results.slice(currentPage*18,(currentPage+1)*18).map((ayah) => {
             const surah = adapter.getSurah(ayah.surahNumber);
             const saved = isBookmarked(ayah.id);
 
@@ -167,7 +171,7 @@ export function DiscoverView() {
           })}
         </div>
       )}
-      {results.length > limit && <button type="button" className="mt-6 w-full rounded-xl border border-[#D8D1BE] p-3 text-sm font-semibold" onClick={()=>setLimit(n=>n+18)}>{moreLabel}</button>}
+      {pageCount>1 && <nav aria-label={t.discover.title} className="mt-6 flex items-center justify-between gap-3 text-sm"><button type="button" disabled={currentPage===0} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage-1);window.scrollTo({top:0,behavior:'instant'});}}>{previousLabel}</button><span aria-live="polite">{currentPage+1} / {pageCount}</span><button type="button" disabled={currentPage===pageCount-1} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage+1);window.scrollTo({top:0,behavior:'instant'});}}>{nextLabel}</button></nav>}
     </div>
   );
 }

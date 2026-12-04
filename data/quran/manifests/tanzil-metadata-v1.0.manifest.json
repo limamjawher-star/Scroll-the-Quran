@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "source": "https://tanzil.net/res/text/metadata/quran-data.xml",
+  "edition": "Tanzil Quran Metadata XML v1.0",
+  "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+  "byteLength": 77234,
+  "integrityScope": "Matches reported Phase 2A source digest; semantic metadata validation pending"
+}

@@ -95,7 +95,7 @@ export function ImmersiveReader() {
     const target = itemRefs.current.get(activeAyahNumber);
     const container = feedRef.current;
     if (target && container) {
-      container.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+      container.scrollTo({ top: target.offsetTop, behavior: 'auto' });
     }
   }, [surah.number, activeAyahNumber, hydrated]);
 
@@ -350,7 +350,7 @@ export function ImmersiveReader() {
                 }}
                 data-ayah-number={ayah.ayahNumber}
                 data-ayah-id={ayah.id}
-                className="relative flex min-h-[calc(100dvh-7.5rem)] snap-start flex-col items-center justify-center px-5 py-10 sm:px-14 md:min-h-[calc(100dvh-3.5rem)] md:px-20 lg:px-24"
+                className="relative flex min-h-[calc(100dvh-8.5rem)] snap-start flex-col items-center justify-center px-5 py-10 sm:px-14 md:min-h-[calc(100dvh-3.5rem)] md:px-20 lg:px-24"
               >
                 <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
                   {/* Quiet Unboxed Structural Reference (Zero-Pill Discipline) */}

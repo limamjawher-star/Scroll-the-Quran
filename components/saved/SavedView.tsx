@@ -48,10 +48,10 @@ export function SavedView() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
+    <div className="ayati-editorial-page mx-auto w-full max-w-5xl space-y-6 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
       <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1.5">
-          <h1 className="text-2xl font-semibold tracking-tight text-[#102C26] dark:text-[#F7F4EB] sm:text-3xl">
+          <h1 className="ayati-editorial-heading text-[#102C26] dark:text-[#F7F4EB]">
             {t.saved.title}
           </h1>
           <p className="text-sm text-[#54665F] dark:text-[#9AA8A2]">
@@ -102,7 +102,7 @@ export function SavedView() {
           </div>
 
           {visibleBookmarks.length === 0 ? (
-            <div className="rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] px-6 py-14 text-center dark:border-[#28312D] dark:bg-[#1B211E]">
+            <div className="ayati-surface rounded-3xl px-6 py-14 text-center dark:border-[#28312D] dark:bg-[#1B211E]">
               <Bookmark
                 className="mx-auto h-7 w-7 text-[#8A9993]"
                 aria-hidden="true"
@@ -131,7 +131,7 @@ export function SavedView() {
                 return (
                   <article
                     key={item.ayahId}
-                    className="rounded-2xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
+                    className="ayati-surface rounded-2xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-xs font-medium text-[#54665F] dark:text-[#9AA8A2]">
@@ -219,7 +219,7 @@ export function SavedView() {
       {tab === 'reflections' && (
         <div className="space-y-4">
           {snapshot.reflections.length === 0 ? (
-            <div className="rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] px-6 py-14 text-center dark:border-[#28312D] dark:bg-[#1B211E]">
+            <div className="ayati-surface rounded-3xl px-6 py-14 text-center dark:border-[#28312D] dark:bg-[#1B211E]">
               <BookOpenText
                 className="mx-auto h-7 w-7 text-[#8A9993]"
                 aria-hidden="true"
@@ -244,7 +244,7 @@ export function SavedView() {
               return (
                 <article
                   key={reflection.id}
-                  className="rounded-2xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
+                  className="ayati-surface rounded-2xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-xs font-medium text-[#54665F] dark:text-[#9AA8A2]">

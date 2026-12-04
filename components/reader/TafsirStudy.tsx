@@ -1,4 +1,5 @@
 'use client';
+import availability from '@/lib/quran/study-availability.json';
 import { useEffect, useState } from 'react';
 import { useAyati } from '@/components/providers/AyatiProvider';
 import type { AyahRecord } from '@/lib/quran/types';
@@ -23,6 +24,7 @@ export function TafsirStudy({ayah}:{ayah:AyahRecord}){
     ar:{title:'التفسير العربي المنشور',loading:'جارٍ التحقق من التفسير المتاح…',missing:'التفسير المدمج غير متاح. اقرأ من الناشر مباشرة أدناه.',note:'تفسير بشري منشور منفصل عن النص القرآني.',footnotes:'حواشي الناشر',source:'اقرأ الإصدار الأصلي',integrity:'سلامة الإصدار'},
   }[locale];
   useEffect(()=>{
+    if(!availability.muyassar)return;
     const controller=new AbortController();
     const onAbort=()=>setState({failed:true});
     controller.signal.addEventListener('abort',onAbort);
@@ -33,7 +35,7 @@ export function TafsirStudy({ayah}:{ayah:AyahRecord}){
   return <section className="ayati-surface space-y-3 rounded-2xl p-4" aria-label={labels.title}>
     <h3 className="font-semibold">{labels.title}</h3>
     <p className="text-xs leading-relaxed">{labels.note}</p>
-    {!state.data&&<p role="status" className="text-xs leading-relaxed">{state.failed?labels.missing:labels.loading}</p>}
+    {!state.data&&<p role="status" className="text-xs leading-relaxed">{(!availability.muyassar||state.failed)?labels.missing:labels.loading}</p>}
     {state.data&&<div data-testid="embedded-tafsir" className="space-y-3">
       <p className="text-xs font-semibold">Al-Muyassar · King Fahd Complex · QuranEnc · v{state.data.version}</p>
       <p dir="rtl" lang="ar" translate="no" className="whitespace-pre-wrap break-words text-start text-lg leading-[2]">{state.data.translation}</p>

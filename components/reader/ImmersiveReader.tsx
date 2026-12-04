@@ -23,6 +23,7 @@ import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
 import { RecitationPanel } from './RecitationPanel';
+import { ReadingPreferences } from './ReadingPreferences';
 import { RECITATION_PREVIEW_ENABLED } from '@/lib/quran/recitation';
 
 const ARABIC_SCALE_CLASSES: Record<ArabicFontScale, string> = {
@@ -51,7 +52,6 @@ export function ImmersiveReader() {
     getReflectionForAyah,
     updatePreferences,
     setActiveSection,
-    openOnboarding,
   } = useAyati();
 
   const surah = adapter.getSurah(activeSurahNumber) ?? adapter.listSurahs()[0];
@@ -61,6 +61,7 @@ export function ImmersiveReader() {
   );
 
   const [surahPickerOpen, setSurahPickerOpen] = useState(false);
+  const [preferencesOpen,setPreferencesOpen]=useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [recitationOpen, setRecitationOpen] = useState(false);
   const listenLabel=locale==='ar'?'استمع إلى الآية':locale==='fr'?'Écouter le verset':'Listen to ayah';
@@ -145,7 +146,7 @@ export function ImmersiveReader() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (surahPickerOpen || studyOpen || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button, summary, [contenteditable="true"]'))) return;
+      if (surahPickerOpen || preferencesOpen || studyOpen || (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button, summary, [contenteditable="true"]'))) return;
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       const current = itemRefs.current.get(activeAyahNumber);
       const container = feedRef.current;
@@ -161,7 +162,7 @@ export function ImmersiveReader() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeAyahNumber, scrollToAyahNumber, studyOpen, surahPickerOpen]);
+  }, [activeAyahNumber, scrollToAyahNumber, studyOpen, surahPickerOpen, preferencesOpen]);
 
   const [copyError,setCopyError]=useState(false);
   const handleCopyReference = async (ayahId: string) => {
@@ -177,24 +178,21 @@ export function ImmersiveReader() {
     }
   };
 
-  const showOnboardingBar =
-    !snapshot.preferences.onboardingCompleted &&
-    !snapshot.preferences.onboardingPromptDismissed &&
-    !snapshot.preferences.focusMode;
+  const preferenceLabel=locale==='ar'?'تفضيلات القراءة':locale==='fr'?'Préférences de lecture':'Reading preferences';
 
 
   return (
-    <div className="relative flex h-dvh w-full overflow-hidden">
+    <div className="ayati-reader relative flex w-full overflow-hidden">
       {/* Main Vertical Reading Stage */}
       <div className="relative flex min-w-0 flex-1 flex-col">
         {/* Compact Floating Reader Top Bar (kept strictly compact for <=15% mobile sticky cap) */}
-        <header className="z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#E5DFCE]/80 bg-[#F7F4EB]/92 px-4 backdrop-blur-md dark:border-[#242C28]/80 dark:bg-[#161A18]/92 sm:px-6">
+        <header className="z-20 flex h-14 shrink-0 items-center justify-between gap-1 border-b border-[#E5DFCE]/60 bg-[#F7F4EB]/95 px-2 backdrop-blur-md dark:border-[#242C28]/80 dark:bg-[#161A18]/95 sm:gap-3 sm:px-6">
           {/* Surah Selector Trigger */}
           <button
             type="button"
             onClick={() => setSurahPickerOpen(true)}
             aria-label={t.reader.surahSelector}
-            className="inline-flex min-h-[44px] max-w-[230px] items-center gap-2 rounded-xl px-2.5 py-1.5 text-start transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:hover:bg-[#1E2421] sm:max-w-xs"
+            className="inline-flex min-h-[44px] min-w-0 max-w-[230px] items-center gap-1.5 rounded-xl px-2 py-1.5 text-start transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:hover:bg-[#1E2421] sm:max-w-xs"
           >
             <span className="truncate text-sm font-semibold tracking-tight text-[#102C26] dark:text-[#F7F4EB]">
               {surah.localizedName[locale]}
@@ -209,7 +207,7 @@ export function ImmersiveReader() {
           </button>
 
           {/* Compact Utility Controls */}
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-0 shrink-0 sm:gap-1">
             <button
               type="button"
               onClick={() =>
@@ -258,18 +256,7 @@ export function ImmersiveReader() {
               {t.reader.deepStudy}
             </button>
 
-            {showOnboardingBar && (
-              <button
-                type="button"
-                onClick={openOnboarding}
-                aria-label={t.reader.personalizeAction}
-                title={t.reader.personalizePrompt}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-[#286652] transition-colors hover:bg-[#EFECE1] whitespace-nowrap shrink-0 dark:text-[#D6B981] dark:hover:bg-[#1E2421]"
-              >
-                <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">{t.reader.personalizeAction}</span>
-              </button>
-            )}
+            <button type="button" onClick={()=>setPreferencesOpen(true)} aria-label={preferenceLabel} title={preferenceLabel} className="grid h-11 w-11 place-items-center rounded-xl text-[#4D5E58] hover:bg-[#EFECE1] focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#9AA8A2] dark:hover:bg-[#1E2421]"><SlidersHorizontal className="h-[18px] w-[18px]"/></button>
 
             <button
               type="button"
@@ -281,6 +268,7 @@ export function ImmersiveReader() {
             </button>
           </div>
         </header>
+        {!snapshot.preferences.focusMode && <div className="h-[2px] shrink-0 bg-[#E8E2D2] dark:bg-[#303A34]" role="progressbar" aria-label={locale==='ar'?'موضع الآية في السورة':locale==='fr'?'Position dans la sourate':'Position in surah'} aria-valuemin={0} aria-valuemax={ayahs.length} aria-valuenow={activeAyahNumber}><div className="h-full rounded-full bg-[#286652] transition-[width] duration-200 dark:bg-[#D6B981]" style={{width:(activeAyahNumber/ayahs.length*100)+'%'}}/></div>}
         {copyError && <p role="alert" className="px-4 py-2 text-xs text-[#8B3A3A] dark:text-[#E5A3A3]">{locale==='ar'?'تعذر نسخ المرجع.':locale==='fr'?'Impossible de copier la référence.':'Could not copy the reference.'}</p>}
         {RECITATION_PREVIEW_ENABLED && recitationOpen && <RecitationPanel onClose={()=>setRecitationOpen(false)} />}
 
@@ -347,7 +335,7 @@ export function ImmersiveReader() {
           data-testid="ayah-vertical-feed"
           tabIndex={0}
           aria-label={locale==='ar'?'قراءة القرآن':locale==='fr'?'Lecture du Coran':'Quran reading feed'}
-          className="ayati-scroll-hide relative flex-1 snap-y snap-proximity overflow-y-auto pb-20 md:pb-0"
+          className="ayati-reader-feed ayati-scroll-hide relative min-h-0 flex-1 snap-y snap-proximity overflow-y-auto"
         >
           {ayahs.map((ayah) => {
             const bookmarked = isBookmarked(ayah.id);
@@ -366,11 +354,11 @@ export function ImmersiveReader() {
                 }}
                 data-ayah-number={ayah.ayahNumber}
                 data-ayah-id={ayah.id}
-                className="relative flex min-h-[calc(100dvh-8.5rem)] snap-start flex-col items-center justify-center px-5 py-10 sm:px-14 md:min-h-[calc(100dvh-3.5rem)] md:px-20 lg:px-24"
+                className="ayati-reader-article relative flex snap-start flex-col items-center justify-center px-5 py-8 sm:px-14 md:px-20 lg:px-24"
               >
                 <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
                   {/* Quiet Unboxed Structural Reference (Zero-Pill Discipline) */}
-                  <div className="mb-7 flex flex-wrap items-center justify-center gap-2 text-xs font-medium tracking-wide text-[#5B6D66] dark:text-[#96A49E]">
+                  <div className="mb-5 flex flex-wrap items-center justify-center gap-2 text-xs font-medium tracking-wide text-[#5B6D66] dark:text-[#96A49E]">
                     <span>{surah.localizedName[locale]}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">
@@ -387,6 +375,7 @@ export function ImmersiveReader() {
                     )}
                   </div>
 
+                  <div className="ayati-reader-ornament mb-7" aria-hidden="true"><span/></div>
                   {/* Arabic Quranic Script Slot — Always dir="rtl" lang="ar", never truncated */}
                   <p
                     dir="rtl"
@@ -404,14 +393,14 @@ export function ImmersiveReader() {
                   <div className="mt-4"><QuranSourceCredit /></div>
 
                   {/* Primary Calm Study Trigger — Tap to Understand (Scroll the Bible signature) */}
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
                     <button
                       type="button"
                       onClick={() => openDeepStudy(ayah.id, 'tafsir')}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#D8D1BE] bg-[#FBF9F4] px-5 py-2.5 text-sm font-semibold text-[#102C26] transition-colors hover:border-[#286652] hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] whitespace-nowrap shrink-0 dark:border-[#2C3631] dark:bg-[#1C221F] dark:text-[#F2EFE6] dark:hover:border-[#D6B981] dark:hover:bg-[#242C28]"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#286652] bg-[#102C26] px-5 py-2.5 text-sm font-semibold text-[#F7F4EB] transition-colors hover:bg-[#286652] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] whitespace-nowrap shrink-0 dark:border-[#D6B981] dark:bg-[#D6B981] dark:text-[#102C26] dark:hover:bg-[#E2CA99]"
                     >
                       <BookOpenText
-                        className="h-4 w-4 text-[#286652] dark:text-[#D6B981]"
+                        className="h-4 w-4 text-[#D6B981] dark:text-[#102C26]"
                         aria-hidden="true"
                       />
                       {t.reader.tapToStudy}
@@ -469,11 +458,11 @@ export function ImmersiveReader() {
                   </div>
 
                   {/* Subtle Next Ayah Advance Cue */}
-                  {(ayah.ayahNumber < ayahs.length || surah.number < 114) && !snapshot.preferences.focusMode && (
+                  {(ayah.ayahNumber < ayahs.length || surah.number < 114) && (
                     <button
                       type="button"
                       onClick={() => scrollToAyahNumber(ayah.ayahNumber + 1)}
-                      className="mt-10 inline-flex min-h-[40px] items-center gap-1.5 text-xs font-medium text-[#6C7E77] transition-colors hover:text-[#102C26] dark:text-[#879690] dark:hover:text-[#F2EFE6]"
+                      className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[#6C7E77] transition-colors hover:text-[#102C26] dark:text-[#879690] dark:hover:text-[#F2EFE6]"
                     >
                       <span>{t.reader.nextAyah}</span>
                       <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -540,6 +529,7 @@ export function ImmersiveReader() {
       </div>
 
       {/* Desktop Docked Deep Study Split-Pane */}
+      <ReadingPreferences open={preferencesOpen} onClose={()=>setPreferencesOpen(false)} />
       <DeepStudyDesktopDock />
 
       {/* Surah Selection Sheet */}

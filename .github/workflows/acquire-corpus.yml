@@ -1,0 +1,30 @@
+name: AYATI scholarly data acquisition
+on:
+  push:
+    branches: [phase-4-deep-study]
+    paths:
+      - '.github/workflows/acquire-corpus.yml'
+      - 'scripts/content/acquire-corpus.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ayati-corpus-import
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/phase-4-deep-study'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate and package linguistic source
+        run: python3 scripts/content/acquire-corpus.py
+      - name: Preserve source and separate study annotations
+        run: |
+          git add -- data/quran/sources/corpus/ data/quran/manifests/corpus-v0.4.manifest.json public/data/study/corpus/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: preserve pinned Quranic Arabic Corpus annotations'
+          git push origin HEAD:refs/heads/phase-4-deep-study

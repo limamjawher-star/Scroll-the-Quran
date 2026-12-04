@@ -11,6 +11,7 @@ export interface UserPreferences {
   theme: ThemePreference;
   arabicFontScale: ArabicFontScale;
   showTranslation: boolean;
+  translationLanguage: 'en' | 'fr';
   focusMode: boolean;
   dailyAyahGoal: number;
   onboardingCompleted: boolean;
@@ -61,4 +62,7 @@ export interface AyatiLocalSnapshot {
   bookmarks: SavedAyah[];
   reflections: ReflectionEntry[];
   planEnrollments: ReadingPlanEnrollment[];
+  /** Retained historical development progress; excluded from Quran reading totals. */
+  legacyPlaceholderProgress?: ReadingProgress;
+  legacyPlaceholderPlans?: ReadingPlanEnrollment[];
 }

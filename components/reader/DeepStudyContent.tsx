@@ -57,7 +57,7 @@ export function DeepStudyContent() {
   return (
     <div className="space-y-6">
       {/* Selected Ayah Reference Header */}
-      <div className="space-y-3 border-b border-[#E4DEC9] pb-5 dark:border-[#262E2A]">
+      <div className="ayati-surface space-y-3 rounded-3xl p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="text-xs font-medium text-[#54665F] dark:text-[#9AA8A2]">
             <span>{surah?.localizedName[locale] ?? `Surah ${ayah.surahNumber}`}</span>
@@ -116,7 +116,7 @@ export function DeepStudyContent() {
       />
 
       {studyTab === 'tafsir' && (
-        <section className="space-y-3 rounded-2xl border border-[#E2DCCB] p-4 dark:border-[#2B3430]">
+        <section className="ayati-surface space-y-3 rounded-2xl p-4">
           <p className="text-xs leading-relaxed">{locale==='ar'?'اقرأ التفسير من المصدر مباشرة. النص داخل التطبيق غير متاح حتى التحقق من الإصدار.':locale==='fr'?'Consultez le tafsir à la source. Le texte intégré attend la vérification de son édition.':'Read tafsir directly from the publisher. In-app commentary awaits edition verification.'}</p>
           <a href={'https://quranenc.com/en/browse/arabic_mokhtasar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Mukhtasar · المختصر في تفسير القرآن الكريم · {ayah.id}</a>
           <a href={'https://quranenc.com/en/browse/arabic_moyassar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Muyassar · التفسير الميسر · {ayah.id}</a>

@@ -33,7 +33,7 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
       open={open}
       onClose={onClose}
       title={t.reader.chooseSurah}
-      subtitle={`${adapter.listSurahs().length} · ${t.reader.chooseSurah}`}
+      subtitle={`${adapter.listSurahs().length} · ${t.reader.ayahCounter}: 6,236`}
       closeLabel={t.settings.cancel}
     >
       <div className="space-y-4">
@@ -73,12 +73,12 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
                     onClose();
                   }}
                   className={cn(
-                    'flex min-h-[60px] w-full items-center justify-between gap-4 px-2 py-3 text-start transition-colors hover:bg-[#EFECE1]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:hover:bg-[#1E2421]',
+                    'flex min-h-[64px] w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-start transition-colors hover:bg-[#EFECE1]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:hover:bg-[#1E2421]',
                     isSelected && 'bg-[#EFECE1]/90 dark:bg-[#1E2421]'
                   )}
                 >
                   <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDD6C3] text-xs font-semibold tabular-nums text-[#286652] dark:border-[#2E3833] dark:text-[#D6B981]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFECE1] border border-[#DDD6C3] text-xs font-semibold tabular-nums text-[#286652] dark:border-[#2E3833] dark:text-[#D6B981]">
                       {surah.number}
                     </span>
                     <div className="min-w-0">
@@ -103,6 +103,7 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
                     <span
                       dir="rtl"
                       lang="ar"
+                      translate="no"
                       className="quran-script text-lg text-[#102C26] dark:text-[#E8DFC8]"
                     >
                       {surah.arabicName}

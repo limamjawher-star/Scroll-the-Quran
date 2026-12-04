@@ -53,9 +53,9 @@ export function SettingsView() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-10 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
+    <div className="ayati-editorial-page mx-auto w-full max-w-4xl space-y-7 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-[#102C26] dark:text-[#F7F4EB] sm:text-3xl">
+        <h1 className="ayati-editorial-heading text-[#102C26] dark:text-[#F7F4EB]">
           {t.settings.title}
         </h1>
         <p className="text-sm leading-relaxed text-[#54665F] dark:text-[#9AA8A2]">
@@ -65,7 +65,7 @@ export function SettingsView() {
 
       {/* Appearance & Language */}
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="space-y-4 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+        <div className="space-y-4 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
           <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
             {t.settings.appearanceHeading}
           </h2>
@@ -82,7 +82,7 @@ export function SettingsView() {
           />
         </div>
 
-        <div className="space-y-4 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+        <div className="space-y-4 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
           <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
             {t.settings.languageHeading}
           </h2>
@@ -101,7 +101,7 @@ export function SettingsView() {
       </section>
 
       {/* Reading Typography & Display */}
-      <section className="space-y-6 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+      <section className="space-y-6 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
         <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
           {t.settings.readingHeading}
         </h2>
@@ -200,7 +200,7 @@ export function SettingsView() {
 
       {/* Onboarding & PWA Install */}
       <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="flex flex-col justify-between space-y-4 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+        <div className="flex flex-col justify-between space-y-4 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
               {t.settings.onboardingHeading}
@@ -221,7 +221,7 @@ export function SettingsView() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between space-y-4 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+        <div className="flex flex-col justify-between space-y-4 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
           <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
             {t.settings.pwaHeading}
           </h2>
@@ -233,7 +233,7 @@ export function SettingsView() {
       </section>
 
       {/* Quran Authenticity & Source Registry */}
-      <section className="space-y-5 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+      <section className="space-y-5 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
         <div className="flex items-start gap-3">
           <ShieldCheck
             className="mt-0.5 h-5 w-5 shrink-0 text-[#286652] dark:text-[#D6B981]"
@@ -278,7 +278,7 @@ export function SettingsView() {
       </section>
 
       {/* Privacy, Local Storage & Sync Blueprint */}
-      <section className="space-y-5 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+      <section className="space-y-5 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
         <div className="space-y-1.5">
           <h2 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
             {t.settings.syncHeading}

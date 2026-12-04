@@ -19,10 +19,10 @@ export function VerseTranslation({ ayah, className }: { ayah: AyahRecord; classN
   const footnoteLabel = locale === 'ar' ? 'حواشي الترجمة' : locale === 'fr' ? 'Notes de traduction' : 'Translation footnotes';
   return (
     <div className={className} lang={language} dir="ltr" translate="no">
-      <p className="whitespace-pre-wrap break-words">{ayah.translation[language]}</p>
+      <p className="whitespace-pre-wrap break-words [text-wrap:pretty]">{ayah.translation[language]}</p>
       <a href={edition.url} target="_blank" rel="noreferrer" className="mt-2 block text-[11px] leading-relaxed text-[#64766F] underline underline-offset-2 dark:text-[#9AA8A2]">{edition.name} · v{edition.version} · QuranEnc.com</a>
       {footnotes && (
-        <details className="mt-2 text-start text-xs leading-relaxed">
+        <details className="mt-3 text-start text-xs leading-relaxed">
           <summary className="cursor-pointer py-2">{footnoteLabel}</summary>
           <p className="whitespace-pre-wrap break-words">{footnotes}</p>
         </details>

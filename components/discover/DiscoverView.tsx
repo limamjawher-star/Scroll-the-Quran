@@ -35,10 +35,10 @@ export function DiscoverView() {
 
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
+    <div className="ayati-editorial-page mx-auto w-full max-w-5xl px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
       {/* Section Header */}
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance text-[#102C26] dark:text-[#F7F4EB] sm:text-3xl">
+        <h1 className="ayati-editorial-heading text-[#102C26] dark:text-[#F7F4EB]">
           {t.discover.title}
         </h1>
         <p className="text-sm leading-relaxed text-[#54665F] dark:text-[#9AA8A2]">
@@ -59,7 +59,7 @@ export function DiscoverView() {
             onChange={(e) => {setQuery(e.target.value);setPage(0);}}
             placeholder={searchLabel}
             aria-label={t.discover.title}
-            className="min-h-[48px] w-full rounded-2xl border border-[#DDD6C3] bg-[#FBF9F4] py-3 ps-11 pe-11 text-sm text-[#102C26] placeholder:text-[#768680] focus:border-[#286652] focus:outline-none focus:ring-2 focus:ring-[#286652]/20 dark:border-[#2B3430] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:placeholder:text-[#7F8E88] dark:focus:border-[#D6B981]"
+            className="min-h-[54px] w-full rounded-2xl border border-[#DDD6C3] bg-[#FBF9F4] py-3 ps-11 pe-11 text-sm text-[#102C26] placeholder:text-[#768680] focus:border-[#286652] focus:outline-none focus:ring-2 focus:ring-[#286652]/20 dark:border-[#2B3430] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:placeholder:text-[#7F8E88] dark:focus:border-[#D6B981]"
           />
           {query && (
             <button
@@ -81,7 +81,7 @@ export function DiscoverView() {
 
       {/* Results Editorial Feed */}
       {results.length === 0 ? (
-        <div className="mt-12 rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] px-6 py-12 text-center dark:border-[#2B3430] dark:bg-[#1B211E]">
+        <div className="mt-12 ayati-surface rounded-3xl px-6 py-12 text-center dark:border-[#2B3430] dark:bg-[#1B211E]">
           <h2 className="text-base font-semibold text-[#102C26] dark:text-[#F7F4EB]">
             {t.discover.noResultsTitle}
           </h2>
@@ -90,7 +90,7 @@ export function DiscoverView() {
           </p>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {results.slice(currentPage*18,(currentPage+1)*18).map((ayah) => {
             const surah = adapter.getSurah(ayah.surahNumber);
             const saved = isBookmarked(ayah.id);
@@ -98,7 +98,7 @@ export function DiscoverView() {
             return (
               <article
                 key={ayah.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 transition-colors hover:border-[#C7BFA8] dark:border-[#28312D] dark:bg-[#1B211E] dark:hover:border-[#3A4741]"
+                className="flex flex-col justify-between ayati-surface rounded-2xl p-6 transition-colors hover:border-[#C7BFA8] dark:border-[#28312D] dark:bg-[#1B211E] dark:hover:border-[#3A4741]"
               >
                 <div>
                   {/* Quiet Unboxed Metadata */}

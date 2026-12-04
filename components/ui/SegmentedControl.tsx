@@ -45,8 +45,8 @@ export function SegmentedControl<T extends string>({
             aria-selected={isActive}
             onClick={() => onChange(option.value)}
             className={cn(
-              'min-h-[40px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]',
-              fullWidth && 'flex-1 text-center',
+              'min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]',
+              fullWidth && 'min-w-0 flex-1 whitespace-normal break-words px-1.5 text-center sm:px-3',
               isActive
                 ? 'bg-[#F7F4EB] text-[#102C26] shadow-xs dark:bg-[#28312D] dark:text-[#F7F4EB]'
                 : 'text-[#4D5E58] hover:text-[#102C26] dark:text-[#9BA8A2] dark:hover:text-[#F2EFE6]'

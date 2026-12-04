@@ -161,6 +161,7 @@ export function AppShell() {
 
       {/* Main Content Stage */}
       <main className="min-w-0 flex-1">
+        {activeSection!=='read'&&<div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E2DCCB] bg-[#F7F4EB]/95 px-5 backdrop-blur-md dark:border-[#303A34] dark:bg-[#161A18]/95 md:hidden"><button type="button" onClick={()=>setActiveSection('read')} className="flex min-h-11 items-center gap-2 font-semibold"><BrandMark size="md"/>{t.brand.name}</button>{activeSection!=='settings'&&<button type="button" aria-label={t.nav.settings} onClick={()=>setActiveSection('settings')} className="grid h-11 w-11 place-items-center rounded-xl"><Settings className="h-5 w-5"/></button>}</div>}
         {activeSection === 'read' && <ImmersiveReader />}
         {activeSection === 'discover' && <DiscoverView />}
         {activeSection === 'journey' && <JourneyView />}
@@ -171,9 +172,9 @@ export function AppShell() {
       {/* Mobile Compact Bottom Tab Bar (< 768px — Scroll the Bible ergonomic thumb bar) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E4DEC9] bg-[#F7F4EB]/95 backdrop-blur-md pb-safe dark:border-[#242C28] dark:bg-[#161A18]/95 md:hidden"
+        className="ayati-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#E4DEC9] bg-[#F7F4EB]/95 backdrop-blur-md dark:border-[#242C28] dark:bg-[#161A18]/95 md:hidden"
       >
-        <div className="grid h-14 grid-cols-4 items-center">
+        <div className="grid h-[68px] grid-cols-4 items-center px-2">
           {PRIMARY_DESTINATIONS.map((dest) => {
             const Icon = dest.icon;
             const isActive = activeSection === dest.id;
@@ -190,7 +191,7 @@ export function AppShell() {
                     : 'text-[#667871] hover:text-[#102C26] dark:text-[#8A9993] dark:hover:text-[#F2EFE6]'
                 )}
               >
-                <Icon className="h-5 w-5" />
+                <span className="ayati-nav-icon grid h-8 w-12 place-items-center rounded-xl transition-colors"><Icon className="h-5 w-5" /></span>
                 <span className="whitespace-nowrap">{t.nav[dest.labelKey]}</span>
               </button>
             );

@@ -42,6 +42,19 @@ registry.push({
   offlineCachingPolicy:'No AYATI offline audio cache or redistribution.',integrationPhase:RECITATION_PREVIEW_ENABLED?'Phase 2C (preview enabled)':'Phase 2C (preview disabled)',activeInPhase1:false,
 });
 
+registry.push({
+  id:'quranic-corpus-v0.4',name:'Quranic Arabic Corpus — linguistic annotations',providerUrl:'https://corpus.quran.com/',contentType:'morphology',version:'0.4 — pinned verbatim mirror',
+  licenseNotes:'Kais Dukes, GNU GPL; original copyright notices preserved. Separate linguistic corpus, not replacement Quran text.',
+  commercialPermissionStatus:'verification-required',attributionRequired:'Quranic Arabic Corpus · Kais Dukes · 2011; Tanzil Quran Text v1.0.2; source link and original notices.',
+  offlineCachingPolicy:'On-demand chapter data; excluded from offline reader cache.',integrationPhase:'Phase 4 (on-demand annotations when validated files are present)',activeInPhase1:false,
+});
+registry.push({
+  id:'quranenc-muyassar-v1.0.1',name:'Al-Muyassar — Arabic commentary',providerUrl:'https://quranenc.com/en/browse/arabic_moyassar',contentType:'tafsir',version:'1.0.1 — public catalogue edition; local acquisition conditional',
+  licenseNotes:'QuranEnc publication conditions; verbatim text, footnotes, publisher and edition attribution. No unverified copies.',
+  commercialPermissionStatus:'verification-required',attributionRequired:'King Fahd Complex for Printing the Holy Quran in Madinah · QuranEnc.com',
+  offlineCachingPolicy:'On-demand local chapter if verified; otherwise external publisher link.',integrationPhase:'Phase 4 (source-gated viewer)',activeInPhase1:false,
+});
+
 export class VerifiedQuranContentAdapter implements QuranContentAdapter {
   readonly adapterId='ayati-tanzil-quranenc-v1';
   readonly verificationStatus='verified' as const;

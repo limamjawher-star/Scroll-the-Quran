@@ -1,0 +1,92 @@
+name: AYATI scholarly source acquisition and study verification
+on:
+  push:
+    branches: [phase-4-deep-study]
+    paths:
+      - '.github/workflows/acquire-corpus.yml'
+      - 'tests/unit/study-resources.test.ts'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ayati-corpus-import
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-4-deep-study'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify unchanged canonical Quran and translations
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          git diff --exit-code -- data/quran/generated
+      - name: Acquire and validate linguistic source
+        run: python3 scripts/content/acquire-corpus.py
+      - name: Attempt official version-gated tafsir acquisition
+        id: tafsir
+        run: |
+          if [ -f data/quran/manifests/arabic_moyassar.manifest.json ]; then
+            python3 - <<'PY'
+          import hashlib,json,pathlib,runpy
+          root=pathlib.Path('.')
+          manifest=json.loads((root/'data/quran/manifests/arabic_moyassar.manifest.json').read_text())
+          parser=runpy.run_path('scripts/content/acquire-muyassar.py')['parse_rows']
+          arabic=json.loads((root/'data/quran/generated/tanzil-arabic-v1.1.json').read_text())
+          assert manifest['edition']['version']=='1.0.1' and len(manifest['chapters'])==114
+          for s,chapter in zip(arabic['surahs'],manifest['chapters']):
+              n=s['number']
+              raw=(root/f'data/quran/sources/quranenc/arabic_moyassar/{n}.json').read_bytes()
+              assert chapter['surah']==n and hashlib.sha256(raw).hexdigest()==chapter['sha256']
+              bundle=json.loads((root/f'public/data/study/tafsir/arabic_moyassar/{n}.json').read_text())
+              assert bundle['surah']==n and bundle['source']['sha256']==chapter['sha256']
+              assert bundle['records']==parser(raw,n,s['ayahCount'])
+          print('All 114 committed tafsir chapters verified')
+          PY
+          else
+            timeout 300 python3 scripts/content/acquire-muyassar.py
+          fi
+      - name: Record actual available study editions
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          root=pathlib.Path(".")
+          corpus=root/"public/data/study/corpus"
+          tafsir=root/"public/data/study/tafsir/arabic_moyassar"
+          status={"corpus":all((corpus/f"{i}.json").is_file() for i in range(1,115)),"muyassar":all((tafsir/f"{i}.json").is_file() for i in range(1,115))}
+          if not status["corpus"]: raise RuntimeError("Corpus incomplete")
+          (root/"lib/quran/study-availability.json").write_text(json.dumps(status,indent=2)+"\n")
+          print(status)
+          PY
+      - name: Commit validated source data and availability
+        run: |
+          git add -- data/quran/sources/corpus/ data/quran/manifests/corpus-v0.4.manifest.json public/data/study/ lib/quran/study-availability.json
+          if [ -f data/quran/manifests/arabic_moyassar.manifest.json ]; then
+            git add -- data/quran/manifests/arabic_moyassar.manifest.json data/quran/sources/quranenc/arabic_moyassar/
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: preserve validated scholarly study editions'
+          git push origin HEAD:refs/heads/phase-4-deep-study
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit and content tests, types and lint
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Build production application
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser regression including Deep Study
+        run: npx playwright test

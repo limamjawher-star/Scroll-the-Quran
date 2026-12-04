@@ -48,7 +48,7 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
   private readonly surahs: SurahMetadata[];
   private readonly ayahs: AyahRecord[];
   private readonly byId: Map<string, AyahRecord>;
-  private readonly searchIndex: string[];
+  private searchIndex?: string[];
   constructor() {
     if (arabic.surahs.length!==114 || arabic.ayahs.length!==6236 || english.records.length!==6236 || french.records.length!==6236) throw new Error('Required Quran content is incomplete');
     this.surahs=arabic.surahs.map(s=>({
@@ -71,7 +71,9 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
     });
     this.byId=new Map(this.ayahs.map(a=>[a.id,a]));
     if(this.byId.size!==6236)throw new Error('Duplicate canonical references');
-    this.searchIndex=this.ayahs.map(a=>{
+  }
+  private getSearchIndex(): string[] {
+    return this.searchIndex ??= this.ayahs.map(a=>{
       const s=arabic.surahs[a.surahNumber-1];
       return normalizeSearch([s.arabicName,s.transliteration,s.englishName,a.arabicText,a.translation.en,a.translation.fr].join(' '));
     });
@@ -90,7 +92,8 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
     if(/^\d+$/.test(q))return this.getAyahsBySurah(Number(q));
     const juz=/^(?:juz|جزء|juzʼ|juz')\s+(\d+)$/.exec(q);
     if(juz)return this.ayahs.filter(a=>a.juzNumber===Number(juz[1]));
-    return this.ayahs.filter((_,i)=>this.searchIndex[i].includes(q));
+    const index=this.getSearchIndex();
+    return this.ayahs.filter((_,i)=>index[i].includes(q));
   }
   listReadingPlans(){return READING_PLANS;}
 }

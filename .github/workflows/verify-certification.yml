@@ -1,0 +1,40 @@
+name: AYATI functional and performance certification
+on:
+  push:
+    branches: [phase-2-certification]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-certification
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-2-certification'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify all canonical content
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          git diff --exit-code -- data/quran/generated
+      - name: Reproducible dependency installation
+        run: npm ci --no-audit --no-fund
+      - name: Automated tests and static checks
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Production build and offline asset metrics
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Full browser regression suite
+        run: npx playwright test

@@ -116,17 +116,23 @@ export function ImmersiveReader() {
         frame = 0;
         const bounds = container.getBoundingClientRect();
         const center = bounds.top + bounds.height / 2;
-        for (const [num, article] of itemRefs.current) {
-          const rect = article.getBoundingClientRect();
-          if (rect.top <= center && rect.bottom > center) {
-            const id = surah.number + ':' + num;
-            if (activeIdRef.current !== id) {
-              lastObservedRef.current = id;
-              activeIdRef.current = id;
-              setCurrentAyahInView(surah.number, num);
-            }
-            break;
+        // Articles are ordered and nonoverlapping. Binary search avoids measuring
+        // hundreds of elements on each frame in Al-Baqarah.
+        let low=1, high=ayahs.length;
+        while(low<=high){
+          const num=Math.floor((low+high)/2);
+          const article=itemRefs.current.get(num);
+          if(!article)break;
+          const rect=article.getBoundingClientRect();
+          if(center<rect.top){high=num-1;continue;}
+          if(center>=rect.bottom){low=num+1;continue;}
+          const id=surah.number+':'+num;
+          if(activeIdRef.current!==id){
+            lastObservedRef.current=id;
+            activeIdRef.current=id;
+            setCurrentAyahInView(surah.number,num);
           }
+          break;
         }
       });
     };
@@ -157,17 +163,18 @@ export function ImmersiveReader() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeAyahNumber, scrollToAyahNumber, studyOpen, surahPickerOpen]);
 
+  const [copyError,setCopyError]=useState(false);
   const handleCopyReference = async (ayahId: string) => {
     const label = `${surah.localizedName[locale]} (${ayahId}) — AYATI`;
+    setCopyError(false);
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(label);
-      }
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(label);
+      setCopiedId(ayahId);
+      window.setTimeout(()=>setCopiedId(null),1800);
     } catch {
-      // Fallback gracefully if clipboard API is unavailable
+      setCopyError(true);
     }
-    setCopiedId(ayahId);
-    window.setTimeout(() => setCopiedId(null), 1800);
   };
 
   const showOnboardingBar =
@@ -274,6 +281,7 @@ export function ImmersiveReader() {
             </button>
           </div>
         </header>
+        {copyError && <p role="alert" className="px-4 py-2 text-xs text-[#8B3A3A] dark:text-[#E5A3A3]">{locale==='ar'?'تعذر نسخ المرجع.':locale==='fr'?'Impossible de copier la référence.':'Could not copy the reference.'}</p>}
         {RECITATION_PREVIEW_ENABLED && recitationOpen && <RecitationPanel onClose={()=>setRecitationOpen(false)} />}
 
         {/* Scroll-the-Bible Inspired Vertical Scrubber Rail (Start Edge) */}
@@ -304,7 +312,7 @@ export function ImmersiveReader() {
                     onClick={() => scrollToAyahNumber(ayah.ayahNumber)}
                     aria-label={`${t.reader.ayahLabel} ${ayah.ayahNumber}`}
                     aria-current={isActive ? 'step' : undefined}
-                    className="group flex h-6 w-8 items-center justify-center focus-visible:outline-none"
+                    className="group flex h-6 w-8 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]"
                   >
                     <span
                       className={cn(
@@ -338,6 +346,7 @@ export function ImmersiveReader() {
           ref={feedRef}
           data-testid="ayah-vertical-feed"
           tabIndex={0}
+          aria-label={locale==='ar'?'قراءة القرآن':locale==='fr'?'Lecture du Coran':'Quran reading feed'}
           className="ayati-scroll-hide relative flex-1 snap-y snap-proximity overflow-y-auto pb-20 md:pb-0"
         >
           {ayahs.map((ayah) => {

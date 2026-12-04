@@ -10,6 +10,20 @@ edition_info, fetch, schema, ROOT = (acquire[k] for k in ("edition_info", "fetch
 validate_rows = runpy.run_path(str(HERE / "build-quranenc-bundles.py"))["validate_rows"]
 
 KEY = "arabic_mokhtasar"
+
+def tafsir_info():
+    for url in ("https://quranenc.com/api/v1/translations/list/ar?localization=ar", "https://quranenc.com/api/v1/translations/list?localization=en"):
+        listing = json.loads(fetch(url, 4 * 1024 * 1024))
+        items = listing["translations"]
+        print("Publisher Arabic edition keys:", [i.get("key") for i in items if i.get("language_iso_code") == "ar"])
+        matches = [i for i in items if i.get("key") == KEY]
+        if len(matches) == 1:
+            info = matches[0]
+            if info.get("language_iso_code") != "ar" or not info.get("version") or not info.get("title") or not info.get("description"):
+                raise ValueError("Incomplete tafsir edition provenance")
+            return url, info
+    raise ValueError("Official catalogue does not uniquely list the requested tafsir")
+
 def main():
     source = ROOT / "data/quran/sources/quranenc" / (KEY + ".sqlite")
     manifest = ROOT / "data/quran/manifests" / (KEY + ".manifest.json")
@@ -22,12 +36,12 @@ def main():
         if hashlib.sha256(data).hexdigest() != report["sha256"] or len(data) != report["byteLength"]:
             raise ValueError("Pinned source mismatch")
     else:
-        list_url, info = edition_info("ar", KEY)
+        list_url, info = tafsir_info()
         url = info["database_uncompressed_url"]
         data = fetch(url)
         if not data.startswith(b"SQLite format 3\x00"):
             raise ValueError("Invalid SQLite file")
-        _, after = edition_info("ar", KEY)
+        _, after = tafsir_info()
         if any(info.get(k) != after.get(k) for k in ("version", "last_update", "database_uncompressed_url")):
             raise ValueError("Edition changed during acquisition")
         source.parent.mkdir(parents=True, exist_ok=True)

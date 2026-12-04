@@ -1,0 +1,44 @@
+name: AYATI study and recitation verification
+on:
+  push:
+    branches: [phase-2-study-audio]
+    paths-ignore:
+      - 'scripts/content/acquire-tafsir.py'
+      - '.github/workflows/acquire-tafsir.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-study-audio-checks
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify Quran content remains unchanged
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          git diff --exit-code -- data/quran/generated
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run tests, typecheck and lint
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Build preview
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser regression and preview tests
+        run: npx playwright test
+      - name: Sample live recitation provider endpoints
+        run: python3 scripts/content/check-recitation-endpoints.py

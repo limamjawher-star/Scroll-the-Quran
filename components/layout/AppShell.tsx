@@ -184,7 +184,7 @@ export function AppShell() {
                 onClick={() => setActiveSection(dest.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors focus-visible:outline-none',
+                  'flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]',
                   isActive
                     ? 'text-[#102C26] dark:text-[#D6B981]'
                     : 'text-[#667871] hover:text-[#102C26] dark:text-[#8A9993] dark:hover:text-[#F2EFE6]'

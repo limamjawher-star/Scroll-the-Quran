@@ -11,6 +11,7 @@ import {
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PWAInstallControl } from '@/components/pwa/PWAInstallControl';
+import { OfflineReadiness } from '@/components/pwa/OfflineReadiness';
 import type { Locale } from '@/lib/i18n/types';
 import type { ArabicFontScale, ThemePreference } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
@@ -226,6 +227,7 @@ export function SettingsView() {
           </h2>
           <div>
             <PWAInstallControl t={t} />
+            <div className="mt-4"><OfflineReadiness /></div>
           </div>
         </div>
       </section>

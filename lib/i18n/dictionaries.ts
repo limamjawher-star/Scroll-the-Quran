@@ -218,7 +218,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       noAccountNote: 'No account needed — stored privately on your device.',
     },
     pwa: {
-      offlineBanner: 'Offline mode — reading from local device storage.',
+      offlineBanner: 'Offline — downloaded reading files and local notes remain available.',
     },
   },
 
@@ -439,7 +439,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       noAccountNote: 'دون حساب — يُحفظ بخصوصية على جهازك.',
     },
     pwa: {
-      offlineBanner: 'وضع عدم الاتصال — القراءة من التخزين المحلي للجهاز.',
+      offlineBanner: 'دون اتصال — ملفات القراءة المحمّلة والملاحظات المحلية متاحة.',
     },
   },
 
@@ -660,7 +660,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       noAccountNote: 'Sans compte — stocké en privé sur votre appareil.',
     },
     pwa: {
-      offlineBanner: 'Mode hors ligne — lecture depuis le stockage local.',
+      offlineBanner: 'Hors ligne — fichiers téléchargés et notes locales disponibles.',
     },
   },
 };

@@ -15,7 +15,7 @@ test('annotation parser preserves empty source forms and ordered segments',()=>{
  assert.deepEqual(groupCorpusWords(result.segments).map(w=>w.segments.length),[2,1]);
 });
 test('rejects wrong source, missing verse and sequence gaps',()=>{
- const wrong=fixture();wrong.source.gitBlob='other';assert.throws(()=>parseCorpusVerse(wrong,2,54));
+ const wrong={...fixture(),source:{...fixture().source,gitBlob:'other'}};assert.throws(()=>parseCorpusVerse(wrong,2,54));
  assert.throws(()=>parseCorpusVerse(fixture(),2,55));
  const gap=fixture();gap.records['2:54'][1].segment=4;assert.throws(()=>parseCorpusVerse(gap,2,54));
 });

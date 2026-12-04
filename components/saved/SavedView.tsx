@@ -12,6 +12,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { filterBookmarksByCollection } from '@/lib/domain/journey';
 import type { BookmarkCollection } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
+import { QuranSourceCredit, VerseTranslation } from '@/components/reader/VerseTranslation';
 
 type SavedTab = 'bookmarks' | 'reflections';
 
@@ -178,14 +179,14 @@ export function SavedView() {
                     <p
                       dir="rtl"
                       lang="ar"
+                      translate="no"
                       className="quran-script mt-4 text-right text-xl leading-[2.1] text-[#102C26] dark:text-[#F5F1E6]"
                     >
                       {ayah.arabicText}
                     </p>
 
-                    <p className="mt-3 font-serif text-sm leading-relaxed text-[#41534D] dark:text-[#B4C0BA]">
-                      {ayah.translation[locale]}
-                    </p>
+                    <VerseTranslation ayah={ayah} className="mt-3 font-serif text-sm leading-relaxed text-[#41534D] dark:text-[#B4C0BA]" />
+                    <div className="mt-2"><QuranSourceCredit /></div>
 
                     <div className="mt-5 flex items-center gap-4 border-t border-[#EAE4D4] pt-4 dark:border-[#262E2A]">
                       <button

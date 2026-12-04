@@ -1,4 +1,5 @@
 'use client';
+import availability from '@/lib/quran/study-availability.json';
 import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { useAyati } from '@/components/providers/AyatiProvider';
@@ -20,6 +21,7 @@ export function WordStudy({ayah}:{ayah:AyahRecord}){
   }[locale];
   const ref=studyReference(ayah.surahNumber,ayah.ayahNumber);
   useEffect(()=>{
+    if(!availability.corpus)return;
     const controller=new AbortController();
     const timer=window.setTimeout(()=>controller.abort(),10000);
     void fetch('/data/study/corpus/'+ayah.surahNumber+'.json',{signal:controller.signal,credentials:'same-origin'}).then(res=>{
@@ -34,7 +36,7 @@ export function WordStudy({ayah}:{ayah:AyahRecord}){
   return <section className="ayati-surface space-y-4 rounded-2xl p-4" aria-label={labels.title}>
     <h3 className="font-semibold">{labels.title}</h3>
     <p className="text-xs leading-relaxed opacity-85">{labels.intro}</p>
-    {!state.data&&<p role="status" className="text-sm">{state.failed?labels.missing:labels.loading}</p>}
+    {!state.data&&<p role="status" className="text-sm">{(!availability.corpus||state.failed)?labels.missing:labels.loading}</p>}
     {state.data&&<div data-testid="corpus-annotations" className="space-y-2">
       {groupCorpusWords(state.data.segments).map(word=><details key={word.position} className="rounded-xl border border-[#D8D1BE] p-3 dark:border-[#3B4841]">
         <summary className="cursor-pointer text-sm font-semibold">{labels.word} {word.position} · <span dir="ltr" className="font-mono font-normal">{word.segments.map(s=>s.form).join(' + ')}</span></summary>

@@ -7,11 +7,11 @@ import {
   Check,
   Lock,
   Trash2,
-  ArrowUpRight,
 } from 'lucide-react';
 import { useAyati, type StudyTabId } from '@/components/providers/AyatiProvider';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { cn } from '@/lib/utils';
+import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
 
 export function DeepStudyContent() {
   const {
@@ -26,7 +26,6 @@ export function DeepStudyContent() {
     getReflectionForAyah,
     saveReflection,
     deleteReflection,
-    jumpToAyah,
   } = useAyati();
 
   const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAllAyahs()[0];
@@ -92,18 +91,14 @@ export function DeepStudyContent() {
         <p
           dir="rtl"
           lang="ar"
+          translate="no"
           className="quran-script text-right text-xl leading-[2.1] text-[#102C26] dark:text-[#F5F1E6]"
         >
           {ayah.arabicText}
         </p>
 
-        <p className="font-serif text-sm leading-relaxed text-[#3D4E48] dark:text-[#B9C5BF]">
-          {ayah.translation[locale]}
-        </p>
-
-        <p className="text-[11px] text-[#6D7D77] dark:text-[#889791]">
-          {ayah.placeholderNotice[locale]}
-        </p>
+        <VerseTranslation ayah={ayah} className="font-serif text-sm leading-relaxed text-[#3D4E48] dark:text-[#B9C5BF]" />
+        <QuranSourceCredit />
       </div>
 
       {/* Study Mode Switcher */}
@@ -120,124 +115,10 @@ export function DeepStudyContent() {
         ]}
       />
 
-      {/* Tab 1: Tafsir */}
-      {studyTab === 'tafsir' && (
-        <div className="space-y-4">
-          <div className="space-y-1">
-            <p className="text-xs font-semibold text-[#286652] dark:text-[#D6B981]">
-              {t.study.tafsirSourceLabel}
-            </p>
-            <p className="text-xs text-[#5A6C65] dark:text-[#96A49E]">
-              {ayah.tafsir.sourceName}
-            </p>
-          </div>
-
-          <p className="font-serif text-[15px] leading-relaxed text-[#1E332D] dark:text-[#DFDDD4]">
-            {ayah.tafsir.excerpt[locale]}
-          </p>
-
-          <div className="rounded-2xl border border-[#E2DCCB] bg-[#EFECE1]/60 p-4 text-xs leading-relaxed text-[#4D5E58] dark:border-[#2B3430] dark:bg-[#1E2421] dark:text-[#A0AEA8]">
-            {t.study.tafsirDisclaimer}
-          </div>
-        </div>
-      )}
-
-      {/* Tab 2: Word-by-Word */}
-      {studyTab === 'words' && (
-        <div className="space-y-4">
-          <p className="text-xs leading-relaxed text-[#54665F] dark:text-[#9AA8A2]">
-            {t.study.wordsIntro}
-          </p>
-
-          <div className="divide-y divide-[#E4DEC9] rounded-2xl border border-[#E2DCCB] bg-[#FBF9F4] dark:divide-[#262E2A] dark:border-[#2B3430] dark:bg-[#1B211E]">
-            {ayah.words.map((word) => (
-              <div key={word.position} className="space-y-2 p-4">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-xs font-medium tabular-nums text-[#6B7B75] dark:text-[#8A9993]">
-                    0{word.position}
-                  </span>
-                  <span
-                    dir="rtl"
-                    lang="ar"
-                    className="quran-script text-xl text-[#102C26] dark:text-[#F7F4EB]"
-                  >
-                    {word.arabicSlotLabel}
-                  </span>
-                </div>
-                <p className="text-sm text-[#283E37] dark:text-[#D5DFDA]">
-                  {word.meaningSlot[locale]}
-                </p>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#60726B] dark:text-[#909E98]">
-                  <span>
-                    {t.study.rootLabel}: {word.rootSlot}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    {t.study.grammarLabel}: {word.grammarSlot[locale]}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Tab 3: Context & Connections */}
-      {studyTab === 'context' && (
-        <div className="space-y-5">
-          <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-[#286652] dark:text-[#D6B981]">
-              {t.study.contextRevelation}
-            </h3>
-            <p className="text-sm leading-relaxed text-[#253A34] dark:text-[#D6DFDA]">
-              {ayah.contextSummary[locale]}
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-xs font-semibold text-[#286652] dark:text-[#D6B981]">
-              {t.study.contextThemes}
-            </h3>
-            <p className="text-sm text-[#4A5C56] dark:text-[#A9B7B1]">
-              {ayah.themes.map((theme) => t.discover.themes[theme]).join(' · ')}
-            </p>
-          </div>
-
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-semibold text-[#286652] dark:text-[#D6B981]">
-              {t.study.contextConnections}
-            </h3>
-            <div className="divide-y divide-[#E4DEC9] rounded-2xl border border-[#E2DCCB] dark:divide-[#262E2A] dark:border-[#2B3430]">
-              {ayah.relatedAyahIds.map((relatedId) => {
-                const rel = adapter.getAyahById(relatedId);
-                if (!rel) return null;
-                const relSurah = adapter.getSurah(rel.surahNumber);
-                return (
-                  <button
-                    key={relatedId}
-                    type="button"
-                    onClick={() => jumpToAyah(relatedId, true)}
-                    className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-start transition-colors hover:bg-[#EFECE1]/70 dark:hover:bg-[#1E2421]"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-                        {relSurah?.localizedName[locale]} ·{' '}
-                        <span className="tabular-nums">{rel.id}</span>
-                      </p>
-                      <p className="truncate text-xs text-[#5E7069] dark:text-[#96A49E]">
-                        {rel.placeholderNotice[locale]}
-                      </p>
-                    </div>
-                    <ArrowUpRight
-                      className="h-4 w-4 shrink-0 text-[#286652] dark:text-[#D6B981]"
-                      aria-hidden="true"
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+      {studyTab !== 'reflect' && (
+        <p className="rounded-2xl border border-[#E2DCCB] p-4 text-sm leading-relaxed dark:border-[#2B3430]" role="status">
+          {ayah.contextSummary[locale]}
+        </p>
       )}
 
       {/* Tab 4: Private Reflection */}

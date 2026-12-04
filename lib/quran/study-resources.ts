@@ -20,7 +20,7 @@ export function parseCorpusVerse(value:unknown,surah:number,ayah:number):CorpusV
   if(!Array.isArray(rows)||!rows.length)throw Error('Study reference not available');
   let w=0,p=0;
   const segments:CorpusSegment[]=rows.map((row:unknown)=>{
-    if(!object(row)||typeof row.word!=='number'||typeof row.segment!=='number'||!Number.isInteger(row.word)||!Number.isInteger(row.segment)||typeof row.form!=='string'||typeof row.tag!=='string'||typeof row.features!=='string'||!row.form||!row.tag)throw Error('Invalid annotation row');
+    if(!object(row)||typeof row.word!=='number'||typeof row.segment!=='number'||!Number.isInteger(row.word)||!Number.isInteger(row.segment)||typeof row.form!=='string'||typeof row.tag!=='string'||typeof row.features!=='string'||!row.tag)throw Error('Invalid annotation row');
     if(!((row.word===w&&row.segment===p+1)||(row.word===w+1&&row.segment===1)))throw Error('Invalid annotation order');
     w=row.word;p=row.segment;
     return {word:w,segment:p,form:row.form,tag:row.tag,features:row.features};

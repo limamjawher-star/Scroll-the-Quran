@@ -4,6 +4,7 @@ on:
     branches: [phase-4-deep-study]
     paths:
       - '.github/workflows/acquire-corpus.yml'
+      - 'tests/unit/study-resources.test.ts'
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,8 +32,27 @@ jobs:
         run: python3 scripts/content/acquire-corpus.py
       - name: Attempt official version-gated tafsir acquisition
         id: tafsir
-        continue-on-error: true
-        run: timeout 300 python3 scripts/content/acquire-muyassar.py
+        run: |
+          if [ -f data/quran/manifests/arabic_moyassar.manifest.json ]; then
+            python3 - <<'PY'
+          import hashlib,json,pathlib,runpy
+          root=pathlib.Path('.')
+          manifest=json.loads((root/'data/quran/manifests/arabic_moyassar.manifest.json').read_text())
+          parser=runpy.run_path('scripts/content/acquire-muyassar.py')['parse_rows']
+          arabic=json.loads((root/'data/quran/generated/tanzil-arabic-v1.1.json').read_text())
+          assert manifest['edition']['version']=='1.0.1' and len(manifest['chapters'])==114
+          for s,chapter in zip(arabic['surahs'],manifest['chapters']):
+              n=s['number']
+              raw=(root/f'data/quran/sources/quranenc/arabic_moyassar/{n}.json').read_bytes()
+              assert chapter['surah']==n and hashlib.sha256(raw).hexdigest()==chapter['sha256']
+              bundle=json.loads((root/f'public/data/study/tafsir/arabic_moyassar/{n}.json').read_text())
+              assert bundle['surah']==n and bundle['source']['sha256']==chapter['sha256']
+              assert bundle['records']==parser(raw,n,s['ayahCount'])
+          print('All 114 committed tafsir chapters verified')
+          PY
+          else
+            timeout 300 python3 scripts/content/acquire-muyassar.py
+          fi
       - name: Record actual available study editions
         run: |
           python3 - <<'PY'

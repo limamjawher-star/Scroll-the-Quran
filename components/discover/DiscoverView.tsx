@@ -74,7 +74,7 @@ export function DiscoverView() {
         </div>
 
         <p className="text-xs font-medium text-[#64766F] dark:text-[#8E9D96]">
-          <span className="tabular-nums">{results.length}</span>{' '}
+          <span aria-live="polite" className="tabular-nums">{results.length}</span>{' '}
           {t.discover.resultsCount}
         </p>
       </div>
@@ -171,7 +171,7 @@ export function DiscoverView() {
           })}
         </div>
       )}
-      {pageCount>1 && <nav aria-label={t.discover.title} className="mt-6 flex items-center justify-between gap-3 text-sm"><button type="button" disabled={currentPage===0} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage-1);window.scrollTo({top:0,behavior:'instant'});}}>{previousLabel}</button><span aria-live="polite">{currentPage+1} / {pageCount}</span><button type="button" disabled={currentPage===pageCount-1} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage+1);window.scrollTo({top:0,behavior:'instant'});}}>{nextLabel}</button></nav>}
+      {pageCount>1 && <nav aria-label={t.discover.title} className="mt-6 flex items-center justify-between gap-3 text-sm"><button type="button" disabled={currentPage===0} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage-1);window.scrollTo({top:0,behavior:'auto'});}}>{previousLabel}</button><span aria-live="polite">{currentPage+1} / {pageCount}</span><button type="button" disabled={currentPage===pageCount-1} className="min-h-11 rounded-xl border border-[#D8D1BE] px-4 disabled:opacity-40" onClick={()=>{setPage(currentPage+1);window.scrollTo({top:0,behavior:'auto'});}}>{nextLabel}</button></nav>}
     </div>
   );
 }

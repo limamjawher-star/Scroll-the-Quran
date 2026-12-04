@@ -35,12 +35,12 @@ export function OfflineReadiness(){
     }catch{setStatus('not-ready');}
   },[]);
   useEffect(()=>{
-    void check();
-    if(!('serviceWorker' in navigator))return;
+    const timer=window.setTimeout(()=>{void check();},0);
+    if(!('serviceWorker' in navigator))return()=>window.clearTimeout(timer);
     const changed=()=>{void check();};
     navigator.serviceWorker.addEventListener('controllerchange',changed);
     window.addEventListener('online',changed);
-    return()=>{navigator.serviceWorker.removeEventListener('controllerchange',changed);window.removeEventListener('online',changed);};
+    return()=>{window.clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',changed);window.removeEventListener('online',changed);};
   },[check]);
   return <div className="space-y-3 border-t border-[#EAE4D4] pt-4 dark:border-[#262E2A]">
     <h3 className="flex items-center gap-2 text-sm font-semibold"><CloudDownload className="h-4 w-4"/>{labels.heading}</h3>

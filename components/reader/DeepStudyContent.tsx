@@ -12,6 +12,8 @@ import { useAyati, type StudyTabId } from '@/components/providers/AyatiProvider'
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { cn } from '@/lib/utils';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
+import { WordStudy, StudySourceLink } from './WordStudy';
+import { studyReference } from '@/lib/quran/study-resources';
 
 export function DeepStudyContent() {
   const {
@@ -19,6 +21,8 @@ export function DeepStudyContent() {
     studyAyahId,
     studyTab,
     setStudyTab,
+    openDeepStudy,
+    jumpToAyah,
     locale,
     t,
     isBookmarked,
@@ -31,6 +35,15 @@ export function DeepStudyContent() {
   const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAllAyahs()[0];
   const surah = adapter.getSurah(ayah.surahNumber);
   const existingReflection = getReflectionForAyah(ayah.id);
+  const reference=studyReference(ayah.surahNumber,ayah.ayahNumber);
+  const corpus=adapter.getAllAyahs();
+  const index=corpus.findIndex(a=>a.id===ayah.id);
+  const adjacent={previous:corpus[index-1],next:corpus[index+1]};
+  const labels={
+    en:{previous:'Previous study verse',next:'Next study verse',context:'Quran location',surah:'Surah',page:'Mushaf page',place:'Surah classification',contextNote:'These are published structural metadata, not a verse-specific account of revelation.',historical:'Historical context requires a verified source and is not yet available.',tafsir:'Published Arabic commentary',external:'Read the scholarly commentary at its publisher. Embedded editions remain unavailable until provenance is verified.',read:'Open in reader'},
+    fr:{previous:'Verset précédent à étudier',next:'Verset suivant à étudier',context:'Repères coraniques',surah:'Sourate',page:'Page du Mushaf',place:'Classification de la sourate',contextNote:'Métadonnées structurelles publiées, et non récit de la révélation du verset.',historical:'Le contexte historique nécessite une source vérifiée et reste indisponible.',tafsir:'Commentaire arabe publié',external:'Consultez le commentaire chez son éditeur. Les éditions intégrées attendent la vérification de leur provenance.',read:'Ouvrir dans le lecteur'},
+    ar:{previous:'الآية السابقة للدراسة',next:'الآية التالية للدراسة',context:'موضع الآية في المصحف',surah:'السورة',page:'صفحة المصحف',place:'تصنيف السورة',contextNote:'هذه بيانات موضعية منشورة وليست سبب نزول خاصاً بالآية.',historical:'سياق النزول يحتاج إلى مصدر موثّق ولم يتوفر بعد.',tafsir:'التفسير العربي المنشور',external:'اقرأ التفسير من ناشره. النص المدمج ينتظر التحقق من مصدر الإصدار.',read:'افتح في القارئ'},
+  }[locale];
 
   const [draftByAyah, setDraftByAyah] = useState<Record<string, string>>({});
   const [savedForAyahId, setSavedForAyahId] = useState<string | null>(null);
@@ -101,6 +114,11 @@ export function DeepStudyContent() {
         <QuranSourceCredit />
       </div>
 
+      <nav className="grid grid-cols-[auto_1fr_auto] items-center gap-2" aria-label={t.study.title}>
+        <button type="button" disabled={!adjacent.previous} aria-label={labels.previous} onClick={()=>adjacent.previous&&openDeepStudy(adjacent.previous.id,studyTab)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs disabled:opacity-40 dark:border-[#3B4841]">{adjacent.previous?.id??'—'}</button>
+        <button type="button" onClick={()=>jumpToAyah(ayah.id)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs font-semibold dark:border-[#3B4841]">{labels.read} · {ayah.id}</button>
+        <button type="button" disabled={!adjacent.next} aria-label={labels.next} onClick={()=>adjacent.next&&openDeepStudy(adjacent.next.id,studyTab)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs disabled:opacity-40 dark:border-[#3B4841]">{adjacent.next?.id??'—'}</button>
+      </nav>
       {/* Study Mode Switcher */}
       <SegmentedControl<StudyTabId>
         value={studyTab}
@@ -117,17 +135,24 @@ export function DeepStudyContent() {
 
       {studyTab === 'tafsir' && (
         <section className="ayati-surface space-y-3 rounded-2xl p-4">
-          <p className="text-xs leading-relaxed">{locale==='ar'?'اقرأ التفسير من المصدر مباشرة. النص داخل التطبيق غير متاح حتى التحقق من الإصدار.':locale==='fr'?'Consultez le tafsir à la source. Le texte intégré attend la vérification de son édition.':'Read tafsir directly from the publisher. In-app commentary awaits edition verification.'}</p>
-          <a href={'https://quranenc.com/en/browse/arabic_mokhtasar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Mukhtasar · المختصر في تفسير القرآن الكريم · {ayah.id}</a>
-          <a href={'https://quranenc.com/en/browse/arabic_moyassar/'+ayah.surahNumber+'/'+ayah.ayahNumber} target="_blank" rel="noreferrer" className="block rounded-xl border border-[#D8D1BE] p-3 font-medium text-[#286652] dark:text-[#D6B981]">Al-Muyassar · التفسير الميسر · {ayah.id}</a>
-          <p className="text-[11px] opacity-80">QuranEnc.com · {locale==='ar'?'مصادر خارجية باللغة العربية':locale==='fr'?'Sources externes en arabe':'External Arabic sources'}</p>
+          <h3 className="font-semibold">{labels.tafsir}</h3>
+          <p className="text-xs leading-relaxed">{labels.external}</p>
+          <StudySourceLink href={reference.mukhtasar}>Al-Mukhtasar · المختصر في تفسير القرآن الكريم · {ayah.id}</StudySourceLink>
+          <p className="text-xs opacity-80">Tafsir Center for Quranic Studies · QuranEnc</p>
+          <StudySourceLink href={reference.muyassar}>Al-Muyassar · التفسير الميسر · {ayah.id}</StudySourceLink>
+          <p className="text-xs opacity-80">King Fahd Complex · QuranEnc</p>
         </section>
       )}
-      {studyTab !== 'reflect' && studyTab !== 'tafsir' && (
-        <p className="rounded-2xl border border-[#E2DCCB] p-4 text-sm leading-relaxed dark:border-[#2B3430]" role="status">
-          {ayah.contextSummary[locale]}
-        </p>
-      )}
+      {studyTab==='words'&&<WordStudy key={ayah.id} ayah={ayah}/>}
+      {studyTab==='context'&&<section className="ayati-surface space-y-3 rounded-2xl p-4" aria-label={labels.context}>
+        <h3 className="font-semibold">{labels.context}</h3>
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          {[[labels.surah,surah?.localizedName[locale]??ayah.surahNumber],[t.reader.ayahLabel,ayah.id],[t.reader.juzLabel,ayah.juzNumber],[labels.page,ayah.pageNumber],[labels.place,surah?.revelationPlace==='meccan'?t.reader.meccan:t.reader.medinan]].map(([label,value])=><div key={label} className="rounded-xl border border-[#D8D1BE] p-3 dark:border-[#3B4841]"><dt className="text-xs opacity-80">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
+        </dl>
+        <p className="text-xs leading-relaxed">{labels.contextNote}</p>
+        <a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noreferrer" className="text-xs underline">Tanzil Quran Metadata v1.0</a>
+        <p className="border-t border-[#D8D1BE] pt-3 text-xs dark:border-[#3B4841]">{labels.historical}</p>
+      </section>}
 
       {/* Tab 4: Private Reflection */}
       {studyTab === 'reflect' && (

@@ -45,8 +45,14 @@ export function readingSuggestions(adapter:QuranContentAdapter,snapshot:AyatiLoc
  const today=new Set(snapshot.progress.dailyHistory[getLocalDateKey(date)]??[]);
  const goal=Math.max(1,Math.min(20,snapshot.preferences.dailyAyahGoal||5));
  const remaining=Math.max(0,goal-today.size);
- const start= today.has(current.id)?index+1:index;
- const sequence=all.slice(Math.max(0,start),Math.max(0,start)+remaining);
+ let start=Math.max(0,index);
+ while(start<all.length&&today.has(all[start].id))start++;
+ // Keep the suggested passage consecutive; stop before a previously visited ayah.
+ const sequence:AyahRecord[]=[];
+ for(let i=start;i<all.length&&sequence.length<remaining;i++){
+  if(today.has(all[i].id))break;
+  sequence.push(all[i]);
+ }
  const bookmark=snapshot.bookmarks.find(b=>adapter.getAyahById(b.ayahId));
  return {current,remaining,sequence,bookmark:bookmark?adapter.getAyahById(bookmark.ayahId):undefined,finished: start>=all.length};
 }

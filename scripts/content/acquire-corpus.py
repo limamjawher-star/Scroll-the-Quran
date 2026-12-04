@@ -44,7 +44,7 @@ def parse(data, canonical):
         if not match: raise ValueError("Invalid annotation position")
         s,a,w,p=map(int,match.groups())
         ref=f"{s}:{a}"
-        if ref not in canonical or (s,a,w,p)<=previous or not all(fields[1:]): raise ValueError(f"Invalid corpus annotation reference: {fields[0]}, previous={previous}, canonical={ref in canonical}, empty columns={[i for i,v in enumerate(fields) if not v]}")
+        if ref not in canonical or (s,a,w,p)<=previous or not all(fields[2:]): raise ValueError(f"Invalid corpus annotation reference: {fields[0]}, previous={previous}, canonical={ref in canonical}, empty columns={[i for i,v in enumerate(fields) if not v]}")
         if (s,a)==previous[:2]:
             if w==previous[2]:
                 if p!=previous[3]+1: raise ValueError("Segment gap")

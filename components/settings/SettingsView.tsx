@@ -14,6 +14,7 @@ import { PWAInstallControl } from '@/components/pwa/PWAInstallControl';
 import type { Locale } from '@/lib/i18n/types';
 import type { ArabicFontScale, ThemePreference } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
+import { TANZIL_SOURCE, TRANSLATION_TERMS } from '@/lib/quran/verified-provider';
 
 export function SettingsView() {
   const {
@@ -122,6 +123,10 @@ export function SettingsView() {
           />
         </div>
 
+        <div className="space-y-3">
+          <p className="text-xs font-medium">{locale==='ar'?'لغة الترجمة':locale==='fr'?'Langue de traduction':'Translation language'}</p>
+          <SegmentedControl<'en' | 'fr'> value={snapshot.preferences.translationLanguage} onChange={language=>updatePreferences({translationLanguage:language})} ariaLabel={locale==='ar'?'لغة الترجمة':locale==='fr'?'Langue de traduction':'Translation language'} fullWidth options={[{value:'en',label:'English'},{value:'fr',label:'Français'}]} />
+        </div>
         <div className="divide-y divide-[#EAE4D4] border-t border-[#EAE4D4] dark:divide-[#262E2A] dark:border-[#262E2A]">
           <div className="flex items-center justify-between gap-4 py-4">
             <span className="text-sm font-medium text-[#102C26] dark:text-[#F2EFE6]">
@@ -257,11 +262,17 @@ export function SettingsView() {
                 {entry.licenseNotes}
               </p>
               <p className="text-[11px] text-[#71827B] dark:text-[#84938D]">
-                {entry.providerUrl} · {entry.attributionRequired}
+                <a href={entry.providerUrl} className="underline" target="_blank" rel="noreferrer">{entry.providerUrl}</a> · {entry.version} · {entry.attributionRequired}
               </p>
             </div>
           ))}
         </div>
+        <details className="text-xs leading-relaxed">
+          <summary className="cursor-pointer py-2">Tanzil — copyright &amp; source integrity</summary>
+          <p className="break-all">SHA-256: {TANZIL_SOURCE.sha256}</p>
+          <pre className="mt-2 whitespace-pre-wrap break-words font-sans">{TANZIL_SOURCE.notice}</pre>
+        </details>
+        <a href={TRANSLATION_TERMS} target="_blank" rel="noreferrer" className="text-xs underline">QuranEnc — publication terms / feedback</a>
       </section>
 
       {/* Privacy, Local Storage & Sync Blueprint */}

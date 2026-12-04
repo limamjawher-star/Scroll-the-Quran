@@ -12,8 +12,8 @@ import { useAyati, type StudyTabId } from '@/components/providers/AyatiProvider'
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { cn } from '@/lib/utils';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
-import { WordStudy, StudySourceLink } from './WordStudy';
-import { studyReference } from '@/lib/quran/study-resources';
+import { WordStudy } from './WordStudy';
+import { TafsirStudy } from './TafsirStudy';
 
 export function DeepStudyContent() {
   const {
@@ -35,7 +35,6 @@ export function DeepStudyContent() {
   const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAllAyahs()[0];
   const surah = adapter.getSurah(ayah.surahNumber);
   const existingReflection = getReflectionForAyah(ayah.id);
-  const reference=studyReference(ayah.surahNumber,ayah.ayahNumber);
   const corpus=adapter.getAllAyahs();
   const index=corpus.findIndex(a=>a.id===ayah.id);
   const adjacent={previous:corpus[index-1],next:corpus[index+1]};
@@ -133,16 +132,7 @@ export function DeepStudyContent() {
         ]}
       />
 
-      {studyTab === 'tafsir' && (
-        <section className="ayati-surface space-y-3 rounded-2xl p-4">
-          <h3 className="font-semibold">{labels.tafsir}</h3>
-          <p className="text-xs leading-relaxed">{labels.external}</p>
-          <StudySourceLink href={reference.mukhtasar}>Al-Mukhtasar · المختصر في تفسير القرآن الكريم · {ayah.id}</StudySourceLink>
-          <p className="text-xs opacity-80">Tafsir Center for Quranic Studies · QuranEnc</p>
-          <StudySourceLink href={reference.muyassar}>Al-Muyassar · التفسير الميسر · {ayah.id}</StudySourceLink>
-          <p className="text-xs opacity-80">King Fahd Complex · QuranEnc</p>
-        </section>
-      )}
+      {studyTab==='tafsir'&&<TafsirStudy key={ayah.id} ayah={ayah}/>}
       {studyTab==='words'&&<WordStudy key={ayah.id} ayah={ayah}/>}
       {studyTab==='context'&&<section className="ayati-surface space-y-3 rounded-2xl p-4" aria-label={labels.context}>
         <h3 className="font-semibold">{labels.context}</h3>

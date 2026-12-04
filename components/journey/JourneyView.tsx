@@ -3,7 +3,7 @@
 import React from 'react';
 import { ArrowUpRight, CheckCircle2, Check } from 'lucide-react';
 import { useAyati } from '@/components/providers/AyatiProvider';
-import { calculatePlanProgressPercent } from '@/lib/domain/journey';
+import { getLocalDateKey, calculatePlanProgressPercent } from '@/lib/domain/journey';
 import { cn } from '@/lib/utils';
 
 const GOAL_OPTIONS = [3, 5, 10, 20] as const;
@@ -24,12 +24,15 @@ export function JourneyView() {
 
   const plans = adapter.listReadingPlans();
   const goalReached = todayReadCount >= snapshot.preferences.dailyAyahGoal;
+  const weekly=Array.from({length:7},(_,i)=>{const date=new Date();date.setDate(date.getDate()-6+i);const key=getLocalDateKey(date);return {key,label:new Intl.DateTimeFormat(locale,{weekday:'short'}).format(date),count:snapshot.progress.dailyHistory[key]?.length??0};});
+  const weekLabel=locale==='ar'?'آخر ٧ أيام':locale==='fr'?'Les 7 derniers jours':'Last 7 days';
+  const maxDay=Math.max(1,...weekly.map(d=>d.count));
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-10 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
+    <div className="ayati-editorial-page mx-auto w-full max-w-5xl space-y-10 px-5 py-8 pb-28 sm:px-8 md:py-10 md:pb-12">
       {/* Header */}
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance text-[#102C26] dark:text-[#F7F4EB] sm:text-3xl">
+        <h1 className="ayati-editorial-heading text-[#102C26] dark:text-[#F7F4EB]">
           {t.journey.title}
         </h1>
         <p className="text-sm leading-relaxed text-[#54665F] dark:text-[#9AA8A2]">
@@ -43,7 +46,7 @@ export function JourneyView() {
         className="grid grid-cols-1 gap-6 lg:grid-cols-12"
       >
         {/* Daily Ring Summary */}
-        <div className="flex flex-col justify-between rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E] lg:col-span-7">
+        <div className="flex flex-col justify-between ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E] lg:col-span-7">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             {/* Pure CSS Conic Progress Ring */}
             <div
@@ -111,7 +114,7 @@ export function JourneyView() {
 
         {/* Streak & Studied Metrics */}
         <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-1">
-          <div className="flex flex-col justify-between rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+          <div className="flex flex-col justify-between ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
             <p className="text-xs font-medium text-[#5B6D66] dark:text-[#96A49E]">
               {t.journey.streakLabel}
             </p>
@@ -123,7 +126,7 @@ export function JourneyView() {
             </p>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
+          <div className="flex flex-col justify-between ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">
             <p className="text-xs font-medium text-[#5B6D66] dark:text-[#96A49E]">
               {t.journey.totalReadLabel}
             </p>
@@ -137,6 +140,10 @@ export function JourneyView() {
         </div>
       </section>
 
+      <section className="ayati-surface rounded-3xl p-5 sm:p-6" aria-label={weekLabel}>
+        <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-semibold">{weekLabel}</h2><span className="text-xs text-[#5B6D66] dark:text-[#96A49E]">{weekly.reduce((sum,d)=>sum+d.count,0)} {t.journey.ayahsUnit}</span></div>
+        <div className="mt-5 grid grid-cols-7 gap-2">{weekly.map(d=><div key={d.key} className="flex min-w-0 flex-col items-center gap-2" aria-label={d.label+': '+d.count}><span className="text-xs tabular-nums">{d.count}</span><div className="flex h-16 w-full max-w-10 items-end overflow-hidden rounded-lg bg-[#EFECE1] dark:bg-[#303A34]"><div className="w-full rounded-md bg-[#286652] dark:bg-[#D6B981]" style={{height:(d.count/maxDay*100)+'%'}}/></div><span className="truncate text-[10px] text-[#5B6D66] dark:text-[#96A49E]">{d.label}</span></div>)}</div>
+      </section>
       {/* Structured Reading Plans */}
       <section aria-label={t.journey.plansHeading} className="space-y-5">
         <div className="space-y-1">
@@ -165,7 +172,7 @@ export function JourneyView() {
             return (
               <article
                 key={plan.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
+                className="flex flex-col justify-between ayati-surface rounded-2xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
               >
                 <div>
                   <p className="text-xs font-medium text-[#5B6D66] dark:text-[#96A49E]">
@@ -241,7 +248,7 @@ export function JourneyView() {
       {/* Transparent Freemium Model Preview (Zero Active Payments in Phase 1) */}
       <section
         aria-label={t.journey.plusHeading}
-        className="rounded-3xl border border-[#E2DCCB] bg-[#FBF9F4] p-6 sm:p-8 dark:border-[#28312D] dark:bg-[#1B211E]"
+        className="ayati-surface rounded-3xl p-6 sm:p-8 dark:border-[#28312D] dark:bg-[#1B211E]"
       >
         <div className="max-w-2xl space-y-1.5">
           <h2 className="text-lg font-semibold text-[#102C26] dark:text-[#F7F4EB]">

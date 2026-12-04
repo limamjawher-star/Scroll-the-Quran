@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/acquire-tanzil.yml'
       - 'scripts/content/acquire-tanzil.mjs'
+      - 'scripts/content/validate-tanzil-metadata.mjs'
+      - 'scripts/content/build-tanzil-arabic-bundle.mjs'
 permissions:
   contents: write
 concurrency:
@@ -22,14 +24,18 @@ jobs:
         run: node --test tests/content/*.test.mjs
       - name: Acquire pinned official source files
         run: node scripts/content/acquire-tanzil.mjs
-      - name: Commit source files to development branch
+      - name: Validate metadata and build reader staging bundle
         run: |
-          git add -- data/quran/sources/tanzil/quran-uthmani.txt data/quran/sources/tanzil/quran-data.xml data/quran/manifests/tanzil-uthmani-v1.1.manifest.json data/quran/manifests/tanzil-metadata-v1.0.manifest.json
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+      - name: Commit source and generated files to development branch
+        run: |
+          git add -- data/quran/sources/tanzil/quran-uthmani.txt data/quran/sources/tanzil/quran-data.xml data/quran/manifests/tanzil-uthmani-v1.1.manifest.json data/quran/manifests/tanzil-metadata-v1.0.manifest.json data/quran/generated/tanzil-metadata.json data/quran/generated/tanzil-arabic-v1.1.json
           if git diff --cached --quiet; then
             echo 'Official source files already present'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'data: acquire checksum-matched official Tanzil sources'
+          git commit -m 'data: validate and package pinned Tanzil content'
           git push origin HEAD:refs/heads/phase-2-source-acquisition

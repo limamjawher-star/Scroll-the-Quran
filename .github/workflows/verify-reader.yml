@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     if: github.ref == 'refs/heads/phase-2-live-reader'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       CI: 'true'

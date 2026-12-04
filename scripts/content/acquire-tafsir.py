@@ -3,8 +3,11 @@ import hashlib
 import json
 import pathlib
 import sqlite3
-from acquire_quranenc import edition_info, fetch, schema, ROOT
-from build_quranenc_bundles import validate_rows
+import runpy
+HERE = pathlib.Path(__file__).resolve().parent
+acquire = runpy.run_path(str(HERE / "acquire-quranenc.py"))
+edition_info, fetch, schema, ROOT = (acquire[k] for k in ("edition_info", "fetch", "schema", "ROOT"))
+validate_rows = runpy.run_path(str(HERE / "build-quranenc-bundles.py"))["validate_rows"]
 
 KEY = "arabic_mokhtasar"
 def main():

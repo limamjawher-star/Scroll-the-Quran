@@ -312,7 +312,7 @@ export function ImmersiveReader() {
                     onClick={() => scrollToAyahNumber(ayah.ayahNumber)}
                     aria-label={`${t.reader.ayahLabel} ${ayah.ayahNumber}`}
                     aria-current={isActive ? 'step' : undefined}
-                    className="group flex h-6 w-8 items-center justify-center focus-visible:outline-none"
+                    className="group flex h-6 w-8 items-center justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]"
                   >
                     <span
                       className={cn(
@@ -346,6 +346,7 @@ export function ImmersiveReader() {
           ref={feedRef}
           data-testid="ayah-vertical-feed"
           tabIndex={0}
+          aria-label={locale==='ar'?'قراءة القرآن':locale==='fr'?'Lecture du Coran':'Quran reading feed'}
           className="ayati-scroll-hide relative flex-1 snap-y snap-proximity overflow-y-auto pb-20 md:pb-0"
         >
           {ayahs.map((ayah) => {

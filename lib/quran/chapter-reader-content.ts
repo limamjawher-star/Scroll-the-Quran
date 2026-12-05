@@ -1,4 +1,4 @@
-import {createAsyncContentRepository} from './async-content-repository';
+import type {createAsyncContentRepository} from './async-content-repository';
 import {buildVerifiedAyahRecord,buildSurahMetadata} from './runtime-provider';
 import type {AyahRecord,SurahMetadata,QuranContentAdapter} from './types';
 import type {ReferenceCatalog} from './reference-catalog';

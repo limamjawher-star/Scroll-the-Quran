@@ -13,7 +13,7 @@ test('plain and wrapped version 2 backups import only validated personal data',(
  s.library!.collections=[{id:'custom-test',name:'Reading',ayahIds:['1:1']}];
  assert.deepEqual(parse(s).reflections,s.reflections);
  assert.deepEqual(parse(buildBackup(s,false)).reflections,[]);
- assert.deepEqual(parse(buildBackup(s,true)).library.collections,s.library.collections);
+ assert.deepEqual(parse(buildBackup(s,true)).library.collections,s.library!.collections);
 });
 test('malformed and inconsistent canonical data fail closed',()=>{
  const s=createDefaultSnapshot();s.bookmarks=[{...saved(1),ayahId:'1:8'}];assert.throws(()=>parse(s));

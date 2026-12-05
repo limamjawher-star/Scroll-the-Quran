@@ -3,7 +3,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { useMediaQuery } from '@/hooks/use-media-query';
 import dynamic from 'next/dynamic';
 const DeepStudyContent = dynamic(() => import('./DeepStudyContent').then(m=>m.DeepStudyContent),{loading:()=> <div role="status" aria-label="Loading" className="mx-auto my-8 h-2 w-24 rounded-full bg-[#D8D1BE]"/>});
@@ -13,10 +13,10 @@ const DeepStudyContent = dynamic(() => import('./DeepStudyContent').then(m=>m.De
  * Only mounts when the desktop docked split-pane is NOT active, preventing duplicate DOM IDs.
  */
 export function DeepStudySheet() {
-  const { studyOpen, closeDeepStudy, activeSection, t } = useAyati();
+  const { studyOpen, closeDeepStudy, activeSection, t } = useReaderAyati();
   const isDesktopXl = useMediaQuery('(min-width: 1280px)');
 
-  if (isDesktopXl && activeSection === 'read') {
+  if (!studyOpen || (isDesktopXl && activeSection === 'read')) {
     return null;
   }
 
@@ -38,7 +38,7 @@ export function DeepStudySheet() {
  * Only mounts at >= 1280px inside the Read view.
  */
 export function DeepStudyDesktopDock() {
-  const { studyOpen, closeDeepStudy, t } = useAyati();
+  const { studyOpen, closeDeepStudy, t } = useReaderAyati();
   const isDesktopXl = useMediaQuery('(min-width: 1280px)');
 
   if (!studyOpen || !isDesktopXl) return null;

@@ -1,19 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import {
   dueReviews,
   emptyLibrary,
   type ReviewCard,
   type ReviewGrade,
 } from '@/lib/domain/library';
+import {referenceCatalog} from '@/lib/quran/reference-catalog';
+import {useVerifiedVerses} from '@/hooks/use-verified-verses';
+import {VerifiedContentStatus} from '@/components/ui/VerifiedContentStatus';
 import { QuranSourceCredit } from '@/components/reader/VerseTranslation';
 
 function PracticeCard({ card }: { card: ReviewCard }) {
-  const { adapter, locale, libraryAction } = useAyati();
-  const ayah = adapter.getAyahById(card.ayahId);
+  const { adapter, locale, libraryAction } = useReaderAyati();
   const [revealed, setRevealed] = useState(false);
+  const verified=useVerifiedVerses(revealed?[card.ayahId]:[]);
+  const ayah=verified.records?.get(card.ayahId);
+  const ref=referenceCatalog(adapter).getReference(card.ayahId);
 
   const labels = {
     en: {
@@ -42,13 +47,13 @@ function PracticeCard({ card }: { card: ReviewCard }) {
     },
   }[locale];
 
-  if (!ayah) return null;
+  if (!ref) return null;
 
   return (
     <div className="space-y-4 border-t border-[#E6DFCD] pt-5 dark:border-[#29322D]">
       <p className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-        {adapter.getSurah(ayah.surahNumber)?.localizedName[locale]} ·{' '}
-        <span className="tabular-nums">{ayah.id}</span>
+        {adapter.getSurah(ref.surahNumber)?.localizedName[locale]} ·{' '}
+        <span className="tabular-nums">{ref.id}</span>
       </p>
 
       {!revealed ? (
@@ -64,7 +69,7 @@ function PracticeCard({ card }: { card: ReviewCard }) {
             {labels.reveal}
           </button>
         </>
-      ) : (
+      ) : !ayah ? <VerifiedContentStatus error={verified.error} retry={verified.retry}/> : (
         <>
           <p
             lang="ar"
@@ -102,9 +107,10 @@ function PracticeCard({ card }: { card: ReviewCard }) {
 }
 
 export function Memorization() {
-  const { snapshot, adapter, libraryAction, locale, hydrated } = useAyati();
+  const { snapshot, adapter, libraryAction, locale, hydrated } = useReaderAyati();
   const library = snapshot.library ?? emptyLibrary();
-  const due = dueReviews(library).filter((c) => adapter.getAyahById(c.ayahId));
+  const refs=referenceCatalog(adapter);
+  const due = dueReviews(library).filter((c) => refs.getReference(c.ayahId));
   const [reference, setReference] = useState('');
   const [invalid, setInvalid] = useState(false);
 
@@ -169,7 +175,7 @@ export function Memorization() {
             .trim()
             .replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660))
             .replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x6f0));
-          if (!adapter.getAyahById(ref)) {
+          if (!refs.getReference(ref)) {
             setInvalid(true);
             return;
           }

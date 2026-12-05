@@ -21,6 +21,7 @@ import type { AyahRecord, SurahMetadata } from '@/lib/quran/types';
 import type { Locale, Dictionary } from '@/lib/i18n/types';
 import type { ArabicFontScale, AyatiLocalSnapshot } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
+import { versePath } from '@/lib/quran/public-links';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
 import { QuranSourceCreditDisplay, VerseTranslationDisplay } from './VerseTranslation';
@@ -169,7 +170,7 @@ export function ImmersiveReader() {
 
   const [copyError,setCopyError]=useState(false);
   const handleCopyReference = useCallback(async (ayahId: string) => {
-    const label = `${surah.localizedName[locale]} (${ayahId}) — AYATI`;
+    const label = new URL(versePath(ayahId),window.location.origin).href;
     setCopyError(false);
     try {
       if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
@@ -179,7 +180,7 @@ export function ImmersiveReader() {
     } catch {
       setCopyError(true);
     }
-  },[surah,locale]);
+  },[]);
 
   const preferenceLabel=locale==='ar'?'تفضيلات القراءة':locale==='fr'?'Préférences de lecture':'Reading preferences';
 

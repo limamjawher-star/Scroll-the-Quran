@@ -47,3 +47,12 @@ test('merge refuses ambiguous collection names without modifying local records',
  assert.throws(()=>previewRestore(local,parse(remote),'local'),/Collection/);
  assert.equal(local.library!.collections.length,1);
 });
+
+test('equivalent records in a differently ordered export do not create false conflicts',()=>{
+ const local=createDefaultSnapshot();
+ local.reflections=[note('Same note')];
+ local.bookmarks=[saved(1)];
+ const remote=parse(local);
+ const preview=previewRestore(local,remote,'local');
+ assert.deepEqual(preview.conflicts,[]);
+});

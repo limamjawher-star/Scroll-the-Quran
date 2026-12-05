@@ -75,7 +75,7 @@ export function ImmersiveReader() {
   const activeIdRef = useRef<string>('1:1');
 
   const activeAyah =
-    ayahs.find((a) => a.ayahNumber === activeAyahNumber) ?? ayahs[0];
+    ayahs[activeAyahNumber-1] ?? ayahs[0];
 
   const scrollToAyahNumber = useCallback(
     (ayahNum: number) => {
@@ -336,6 +336,7 @@ export function ImmersiveReader() {
         <div
           ref={feedRef}
           data-testid="ayah-vertical-feed"
+          data-render-strategy={ayahs.length>=40?"native-window":"full"}
           tabIndex={0}
           aria-label={locale==='ar'?'قراءة القرآن':locale==='fr'?'Lecture du Coran':'Quran reading feed'}
           className="ayati-reader-feed ayati-scroll-hide relative min-h-0 flex-1 snap-y snap-proximity overflow-y-auto"
@@ -357,6 +358,7 @@ export function ImmersiveReader() {
                 }}
                 data-ayah-number={ayah.ayahNumber}
                 data-ayah-id={ayah.id}
+                data-render-priority={Math.abs(ayah.ayahNumber-activeAyahNumber)<=2?"near":"distant"}
                 className="ayati-reader-article relative flex snap-start flex-col items-center justify-center px-5 py-8 sm:px-14 md:px-20 lg:px-24"
               >
                 <VerseBody ayah={ayah} surah={surah} locale={locale} t={t} preferences={snapshot.preferences} bookmarked={bookmarked} hasReflection={hasReflection} isCopied={isCopied} openDeepStudy={openDeepStudy} toggleBookmark={toggleBookmark} scrollToAyahNumber={scrollToAyahNumber} handleCopyReference={handleCopyReference}/>

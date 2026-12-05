@@ -29,7 +29,7 @@ export function ProgressiveReaderPreview(){
  const l=copy[locale];
  useEffect(()=>{
   const controller=new AbortController();let active=true;
-  const timeout=window.setTimeout(()=>controller.abort(),30000);
+  const timeout=window.setTimeout(()=>{controller.abort();if(active)setFailed(true);},30000);
   void Promise.all([loadCanonicalMetadata({signal:controller.signal}),loadLocalSnapshotDetailed()]).then(([data,result])=>{
    if(!active||controller.signal.aborted)return;
    const {preferences,progress}=result.snapshot;
@@ -46,13 +46,13 @@ export function ProgressiveReaderPreview(){
  useEffect(()=>{
   if(!surah)return;
   const controller=new AbortController();let active=true;
-  const timeout=window.setTimeout(()=>controller.abort(),30000);
+  const timeout=window.setTimeout(()=>{controller.abort();if(active)setFailed(true);},30000);
   void loadPreviewChapter(surah,language,{signal:controller.signal}).then(data=>{
    if(active&&!controller.signal.aborted)setChapter(data);
   }).catch(()=>{if(active)setFailed(true);}).finally(()=>window.clearTimeout(timeout));
   return()=>{active=false;window.clearTimeout(timeout);controller.abort();};
  },[surah,language,chapterAttempt]);
- const current=target&&chapter?.surah===surah&&chapter?.language===language&&!failed?previewVerse(chapter,target):undefined;
+ const current=target&&chapter&&chapter.surah===surah&&chapter.language===language&&!failed?previewVerse(chapter,target):undefined;
  const previous=metadata&&target?adjacentReference(metadata,target,-1):undefined;
  const next=metadata&&target?adjacentReference(metadata,target,1):undefined;
  const select=(id:string)=>{if(!metadata)return;setFailed(false);setTarget(id);if(failed)setChapterAttempt(v=>v+1);};

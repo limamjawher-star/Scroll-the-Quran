@@ -59,8 +59,10 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
   readonly adapterId='ayati-tanzil-quranenc-v1';
   readonly verificationStatus='verified' as const;
   private readonly surahs: SurahMetadata[];
-  private readonly ayahs: AyahRecord[];
-  private readonly byId: Map<string, AyahRecord>;
+  private readonly byId = new Map<string, number>();
+  private readonly records = new Map<number, AyahRecord>();
+  private readonly chapters = new Map<number, AyahRecord[]>();
+  private allAyahs?: AyahRecord[];
   private searchIndex?: string[];
   constructor() {
     if (arabic.surahs.length!==114 || arabic.ayahs.length!==6236 || english.records.length!==6236 || french.records.length!==6236) throw new Error('Required Quran content is incomplete');
@@ -70,23 +72,30 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
       revelationPlace:s.revelationPlace==='meccan'?'meccan':'medinan',
       totalAyahCount:s.ayahCount,phase1SlotCount:s.ayahCount,juzStart:s.juzStart,themes:[],
     }));
-    this.ayahs=arabic.ayahs.map((a,i)=>{
-      const en=english.records[i],fr=french.records[i];
-      if(en.id!==a.id || fr.id!==a.id || a.ordinal!==i || !a.arabicText || !en.translation || !fr.translation) throw new Error('Content alignment failure at '+a.id);
-      return {
-        id:a.id,surahNumber:a.surahNumber,ayahNumber:a.ayahNumber,juzNumber:a.juzNumber,pageNumber:a.pageNumber,
-        arabicText:a.arabicText,translation:{en:en.translation,fr:fr.translation,ar:''},
-        translationFootnotes:{en:en.footnotes,fr:fr.footnotes},translationSourceId:'quranenc',
-        themes:[],tafsir:{sourceId:'unavailable',sourceName:'',excerpt:unavailable,verificationStatus:'placeholder'},
-        words:[],contextSummary:unavailable,relatedAyahIds:[],audioDurationSeconds:0,
-        verificationStatus:'verified',placeholderNotice:noText,
-      };
-    });
-    this.byId=new Map(this.ayahs.map(a=>[a.id,a]));
-    if(this.byId.size!==6236)throw new Error('Duplicate canonical references');
+    // Check every source reference before making the adapter available, but
+    // instantiate rich records only when requested by a reader or search.
+    for(let i=0;i<arabic.ayahs.length;i++){
+      const a=arabic.ayahs[i],en=english.records[i],fr=french.records[i];
+      if(en.id!==a.id||fr.id!==a.id||a.ordinal!==i||!a.arabicText||!en.translation||!fr.translation||this.byId.has(a.id))throw Error('Content alignment failure at '+a.id);
+      this.byId.set(a.id,i);
+    }
   }
+  private recordAt(i:number):AyahRecord{
+    const cached=this.records.get(i);if(cached)return cached;
+    const a=arabic.ayahs[i],en=english.records[i],fr=french.records[i];
+    const record:AyahRecord={
+      id:a.id,surahNumber:a.surahNumber,ayahNumber:a.ayahNumber,juzNumber:a.juzNumber,pageNumber:a.pageNumber,
+      arabicText:a.arabicText,translation:{en:en.translation,fr:fr.translation,ar:''},
+      translationFootnotes:{en:en.footnotes,fr:fr.footnotes},translationSourceId:'quranenc',
+      themes:[],tafsir:{sourceId:'unavailable',sourceName:'',excerpt:unavailable,verificationStatus:'placeholder'},
+      words:[],contextSummary:unavailable,relatedAyahIds:[],audioDurationSeconds:0,
+      verificationStatus:'verified',placeholderNotice:noText,
+    };
+    this.records.set(i,record);return record;
+  }
+  getMaterializedRecordCount(){return this.records.size;}
   private getSearchIndex(): string[] {
-    return this.searchIndex ??= this.ayahs.map(a=>{
+    return this.searchIndex ??= this.getAllAyahs().map(a=>{
       const s=arabic.surahs[a.surahNumber-1];
       return normalizeSearch([s.arabicName,s.transliteration,s.englishName,a.arabicText,a.translation.en,a.translation.fr].join(' '));
     });
@@ -94,19 +103,24 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
   getSourceRegistry(){return registry;}
   listSurahs(){return this.surahs;}
   getSurah(n:number){return this.surahs[n-1];}
-  getAyahsBySurah(n:number){const s=arabic.surahs[n-1];return s?this.ayahs.slice(s.start,s.start+s.ayahCount):[];}
-  getAyahById(id:string){return this.byId.get(id);}
-  getAllAyahs(){return this.ayahs;}
+  getAyahsBySurah(n:number){
+    const s=arabic.surahs[n-1];if(!s)return [];
+    const cached=this.chapters.get(n);if(cached)return cached;
+    const chapter=Array.from({length:s.ayahCount},(_,i)=>this.recordAt(s.start+i));
+    this.chapters.set(n,chapter);return chapter;
+  }
+  getAyahById(id:string){const i=this.byId.get(id);return i===undefined?undefined:this.recordAt(i);}
+  getAllAyahs(){return this.allAyahs??=arabic.ayahs.map((_,i)=>this.recordAt(i));}
   searchAyahs(query:string,theme:DiscoveryThemeId|'all'='all'){
     if(theme!=='all')return []; // No invented thematic associations.
     const q=normalizeSearch(query);
-    if(!q)return this.ayahs;
+    if(!q)return this.getAllAyahs();
     if(/^\d+:\d+$/.test(q)){const a=this.getAyahById(q);return a?[a]:[];}
     if(/^\d+$/.test(q))return this.getAyahsBySurah(Number(q));
     const juz=/^(?:juz|جزء|juzʼ|juz')\s+(\d+)$/.exec(q);
-    if(juz)return this.ayahs.filter(a=>a.juzNumber===Number(juz[1]));
+    if(juz)return arabic.ayahs.flatMap((a,i)=>a.juzNumber===Number(juz[1])?[this.recordAt(i)]:[]);
     const index=this.getSearchIndex();
-    return this.ayahs.filter((_,i)=>index[i].includes(q));
+    return this.getAllAyahs().filter((_,i)=>index[i].includes(q));
   }
   listReadingPlans(){return READING_PLANS;}
 }

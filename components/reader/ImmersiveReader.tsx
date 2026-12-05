@@ -22,7 +22,8 @@ import { cn } from '@/lib/utils';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
-import { RecitationPanel } from './RecitationPanel';
+import dynamic from 'next/dynamic';
+const RecitationPanel = dynamic(() => import('./RecitationPanel').then(m=>m.RecitationPanel));
 import { ReadingPreferences } from './ReadingPreferences';
 import { RECITATION_PREVIEW_ENABLED } from '@/lib/quran/recitation';
 

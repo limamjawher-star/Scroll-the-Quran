@@ -28,12 +28,15 @@ export function ProgressiveStartup(){
  const [attempt,setAttempt]=useState(0);
  useEffect(()=>{
   recordBootstrapStart();
-  if(navigator.onLine===false){setStage({kind:'fallback'});return;}
   let active=true;
   const controller=new AbortController();
   const timer=window.setTimeout(()=>{controller.abort();if(active)setStage({kind:'fallback'});},8000);
-  void loadInitialPassage(new URLSearchParams(location.search).get('ayah'),async()=>(await loadLocalSnapshotDetailed()).snapshot,{signal:controller.signal}).then(passage=>{
+  void Promise.resolve().then(()=>{
    if(!active||controller.signal.aborted)return;
+   if(navigator.onLine===false){setStage({kind:'fallback'});return;}
+   return loadInitialPassage(new URLSearchParams(location.search).get('ayah'),async()=>(await loadLocalSnapshotDetailed()).snapshot,{signal:controller.signal});
+  }).then(passage=>{
+   if(!passage||!active||controller.signal.aborted)return;
    const {preferences}=passage;
    document.documentElement.lang=preferences.locale;
    document.documentElement.dir=preferences.locale==='ar'?'rtl':'ltr';

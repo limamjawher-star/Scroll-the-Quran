@@ -109,3 +109,11 @@ html.dark { --ayati-paper: #161A18; --ayati-panel: #1B211E; --ayati-line: #303A3
     content-visibility: visible;
   }
 }
+
+@media print {
+  body:has([data-print-verse]) { background: white !important; color: #102C26 !important; }
+  body:has([data-print-verse]) header, body:has([data-print-verse]) nav, body:has([data-print-verse]) [data-no-print], body:has([data-print-verse]) main > a { display: none !important; }
+  body:has([data-print-verse]) main { max-width: none; padding: 0; }
+  [data-print-verse] { background: white !important; color: #102C26 !important; box-shadow: none; border: 0; padding: 0; }
+  [data-print-verse] section, [data-print-verse] p { orphans: 3; widows: 3; }
+}

@@ -8,8 +8,9 @@ import {
   Lock,
   Trash2,
 } from 'lucide-react';
-import { useAyati, type StudyTabId } from '@/components/providers/AyatiProvider';
+import { useReaderAyati, type StudyTabId } from '@/components/providers/AyatiProvider';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import {referenceCatalog} from '@/lib/quran/reference-catalog';
 import { cn } from '@/lib/utils';
 import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
 import { WordStudy } from './WordStudy';
@@ -17,7 +18,7 @@ import { TafsirStudy } from './TafsirStudy';
 
 export function DeepStudyContent() {
   const {
-    adapter,
+    studyContent:adapter,
     studyAyahId,
     studyTab,
     setStudyTab,
@@ -30,15 +31,16 @@ export function DeepStudyContent() {
     getReflectionForAyah,
     saveReflection,
     deleteReflection,
-  } = useAyati();
+  } = useReaderAyati();
 
   const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAyahsBySurah(1)[0];
   const surah = adapter.getSurah(ayah.surahNumber);
   const existingReflection = getReflectionForAyah(ayah.id);
+  const refs=referenceCatalog(adapter);
   const previousSurah=adapter.getSurah(ayah.surahNumber-1);
   const adjacent={
-    previous:ayah.ayahNumber>1?adapter.getAyahById(ayah.surahNumber+':'+(ayah.ayahNumber-1)):previousSurah?adapter.getAyahById(previousSurah.number+':'+previousSurah.totalAyahCount):undefined,
-    next:adapter.getAyahById(ayah.surahNumber+':'+(ayah.ayahNumber+1))??adapter.getAyahById((ayah.surahNumber+1)+':1'),
+    previous:ayah.ayahNumber>1?refs.getReference(ayah.surahNumber+':'+(ayah.ayahNumber-1)):previousSurah?refs.getReference(previousSurah.number+':'+previousSurah.totalAyahCount):undefined,
+    next:refs.getReference(ayah.surahNumber+':'+(ayah.ayahNumber+1))??refs.getReference((ayah.surahNumber+1)+':1'),
   };
   const labels={
     en:{previous:'Previous study verse',next:'Next study verse',context:'Quran location',surah:'Surah',page:'Mushaf page',place:'Surah classification',contextNote:'These are published structural metadata, not a verse-specific account of revelation.',historical:'Historical context requires a verified source and is not yet available.',tafsir:'Published Arabic commentary',external:'Read the scholarly commentary at its publisher. Embedded editions remain unavailable until provenance is verified.',read:'Open in reader',saveError:'Could not save your reflection locally. Your draft stays in this editor.'},

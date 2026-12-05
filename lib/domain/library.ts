@@ -1,4 +1,4 @@
-import type { QuranContentAdapter } from '../quran/types';
+import {referenceCatalog,type ReferenceSource} from '../quran/reference-catalog';
 import type { AyatiLocalSnapshot } from '../storage/types';
 import {
   clearDeletionTombstone,
@@ -26,10 +26,10 @@ export type LibraryAction=
  | {type:'remove-collection';id:string}
  | {type:'toggle-member';id:string;ayahId:string};
 
-export function planSessions(adapter:QuranContentAdapter,id:PlanId){
+export function planSessions(adapter:ReferenceSource,id:PlanId){
  if(!PLAN_IDS.includes(id))return [];
- const all=adapter.getAllAyahs();
- if(id==='short-7')return [1,103,108,109,112,113,114].map(n=>adapter.getAyahsBySurah(n).map(a=>a.id));
+ const all=referenceCatalog(adapter).listReferences();
+ if(id==='short-7')return [1,103,108,109,112,113,114].map(n=>all.filter(a=>a.surahNumber===n).map(a=>a.id));
  const days=Number(id.split('-')[1]);
  if(days===30)return Array.from({length:30},(_,i)=>all.filter(a=>a.juzNumber===i+1).map(a=>a.id));
  return Array.from({length:days},(_,i)=>all.slice(Math.floor(i*all.length/days),Math.floor((i+1)*all.length/days)).map(a=>a.id));
@@ -50,7 +50,7 @@ export function dueReviews(library:LibraryState,date=new Date()){
  const today=getLocalDateKey(date);
  return library.reviews.filter(c=>c.due<=today).sort((a,b)=>a.due.localeCompare(b.due)||a.ayahId.localeCompare(b.ayahId));
 }
-export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranContentAdapter,action:LibraryAction,date=new Date()):AyatiLocalSnapshot{
+export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:ReferenceSource,action:LibraryAction,date=new Date()):AyatiLocalSnapshot{
  const library=snapshot.library??emptyLibrary();
  const today=getLocalDateKey(date);
  const nowIso=date.toISOString();
@@ -64,7 +64,7 @@ export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranCont
   const plan:PlanState=action.type==='open-session'?{...current,opened:action.index}:{...current,completed:current.completed+1,opened:null};
   next={...library,plans:[...library.plans.filter(p=>p.id!==action.id),plan]};
  }else if(action.type==='add-review'){
-  if(!adapter.getAyahById(action.ayahId)||library.reviews.some(r=>r.ayahId===action.ayahId))return snapshot;
+  if(!referenceCatalog(adapter).getReference(action.ayahId)||library.reviews.some(r=>r.ayahId===action.ayahId))return snapshot;
   next={...library,reviews:[...library.reviews,{ayahId:action.ayahId,due:today,stage:0,reviews:0}]};
   nextDeletions=clearDeletionTombstone(nextDeletions,'reviews',action.ayahId);
  }else if(action.type==='rate-review'){
@@ -91,7 +91,7 @@ export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranCont
   next={...library,collections:library.collections.filter(c=>c.id!==action.id)};
   nextDeletions=recordDeletionTombstone(nextDeletions,'collections',action.id,nowIso);
  }else if(action.type==='toggle-member'){
-  if(!adapter.getAyahById(action.ayahId)||!snapshot.bookmarks.some(b=>b.ayahId===action.ayahId))return snapshot;
+  if(!referenceCatalog(adapter).getReference(action.ayahId)||!snapshot.bookmarks.some(b=>b.ayahId===action.ayahId))return snapshot;
   next={...library,collections:library.collections.map(c=>c.id===action.id?{...c,ayahIds:c.ayahIds.includes(action.ayahId)?c.ayahIds.filter(id=>id!==action.ayahId):[...c.ayahIds,action.ayahId]}:c)};
  }
  const out:AyatiLocalSnapshot={...snapshot,library:next};

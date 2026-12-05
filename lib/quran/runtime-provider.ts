@@ -8,6 +8,7 @@ import { RECITATION_PREVIEW_ENABLED, RECITATION_TERMS } from './recitation';
 import type { AyahRecord, QuranContentAdapter, SurahMetadata, DiscoveryThemeId, ContentSourceEntry } from './types';
 
 import { TRANSLATION_EDITIONS } from './source-info';
+import type {CanonicalReference} from './reference-catalog';
 
 const unavailable = { en: 'Verified study resource not yet available.', ar: 'المصدر التفسيري الموثّق غير متاح بعد.', fr: 'La ressource d’étude vérifiée n’est pas encore disponible.' };
 const noText = { en: '', ar: '', fr: '' };
@@ -91,6 +92,13 @@ export class RuntimeQuranContentAdapter implements QuranContentAdapter {
     };
     this.records.set(i,record);return record;
   }
+  private references?: CanonicalReference[];
+  private referenceAt(i:number):CanonicalReference{
+    const {id,surahNumber,ayahNumber,juzNumber,pageNumber}=this.packs.arabic.ayahs[i];
+    return {id,surahNumber,ayahNumber,juzNumber,pageNumber};
+  }
+  getReference(id:string){const i=this.byId.get(id);return i===undefined?undefined:this.referenceAt(i);}
+  listReferences(){return this.references??=this.packs.arabic.ayahs.map((_,i)=>this.referenceAt(i));}
   getMaterializedRecordCount(){return this.records.size;}
   private getSearchIndex(): string[] {
     const {arabic,english,french}=this.packs;

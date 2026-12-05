@@ -1,4 +1,4 @@
-import type { QuranContentAdapter } from '../quran/types';
+import {referenceCatalog,type ReferenceSource} from '../quran/reference-catalog';
 import type {
   AyatiLocalSnapshot,
   DeletionTombstones,
@@ -95,7 +95,7 @@ function union<T>(a: T[], b: T[]): T[] {
   return [...new Set([...a, ...b])];
 }
 
-export function parseRestoreFile(text: string, adapter: QuranContentAdapter): RestoreData {
+export function parseRestoreFile(text: string, adapter: ReferenceSource): RestoreData {
   if (new TextEncoder().encode(text).byteLength > MAX_IMPORT_BYTES) return fail();
   const root = object(JSON.parse(text));
   const wrapped = root.format === 'ayati-backup-v1';
@@ -110,10 +110,10 @@ export function parseRestoreFile(text: string, adapter: QuranContentAdapter): Re
   }
   if (wrapped && typeof root.includesReflections !== 'boolean') return fail();
 
-  const refs = new Map(adapter.getAllAyahs().map((a) => [a.id, a]));
+  const refs = referenceCatalog(adapter);
   const reference = (v: unknown) => {
     const id = str(v, 8);
-    const a = refs.get(id);
+    const a = refs.getReference(id);
     if (!a) return fail();
     return a;
   };

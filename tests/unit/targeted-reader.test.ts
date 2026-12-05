@@ -6,9 +6,11 @@ import {createDefaultSnapshot} from '../../lib/storage/indexeddb';
 
 test('text search materializes matching records only and preserves results',()=>{
  const a=new VerifiedQuranContentAdapter();
- const results=a.searchAyahs('al-baqarah');
+ const name=a.getSurah(2)!.transliteration;
+ const results=a.searchAyahs(name);
  assert.ok(results.length>0&&results.length<6236);
  assert.equal(a.getMaterializedRecordCount(),results.length);
+ assert.equal(results.filter(v=>v.surahNumber===2).length,286);
  assert.equal(a.getAyahById(results[0].id),results[0]);
 });
 test('canonical discovery and daily suggestion do not instantiate the corpus',()=>{

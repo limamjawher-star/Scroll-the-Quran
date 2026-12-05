@@ -15,13 +15,15 @@ export function ReaderBootstrap(){
   const controller=new AbortController();
   const timer=window.setTimeout(()=>controller.abort(),60000);
   // Read only the display language; the full provider hydrates after content verification.
-  try{
-   const preference=JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').preferences?.locale;
-   if(preference==='ar'||preference==='fr'||preference==='en')setLocale(preference);
-  }catch{/* Default English on missing or invalid local preferences. */}
+  const languageTimer=window.setTimeout(()=>{
+   try{
+    const preference=JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').preferences?.locale;
+    if(preference==='ar'||preference==='fr'||preference==='en')setLocale(preference);
+   }catch{/* Default English on missing or invalid local preferences. */}
+  },0);
   let active=true;
   void loadReaderAdapter(controller.signal).then(adapter=>{if(active&&!controller.signal.aborted)setState({adapter});}).catch(()=>{if(active)setState({failed:true});}).finally(()=>window.clearTimeout(timer));
-  return()=>{active=false;window.clearTimeout(timer);controller.abort();};
+  return()=>{active=false;window.clearTimeout(timer);window.clearTimeout(languageTimer);controller.abort();};
  },[attempt]);
  const labels={
   en:{loading:'Preparing the Quran reader…',description:'Verifying the original Arabic text and published translations.',error:'The Quran content could not be verified or downloaded. No incomplete content is displayed.',retry:'Try again'},

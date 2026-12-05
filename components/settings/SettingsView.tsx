@@ -279,6 +279,7 @@ export function SettingsView() {
         <a href={TRANSLATION_TERMS} target="_blank" rel="noreferrer" className="text-xs underline">QuranEnc — publication terms / feedback</a>
       </section>
 
+      <section className="ayati-surface rounded-3xl p-5 space-y-3"><h2 className="text-sm font-semibold">{locale==='ar'?'آياتي على الويب':locale==='fr'?'AYATI sur le web':'AYATI on the web'}</h2><div className="flex flex-wrap gap-4 text-sm"><a className="underline" href="/about">{locale==='ar'?'حول آياتي':locale==='fr'?'À propos':'About AYATI'}</a><a className="underline" href="/quran">{locale==='ar'?'فهرس القرآن':locale==='fr'?'Index du Coran':'Quran directory'}</a></div></section>
       <RestoreBackupPanel />
       <CloudBackupPanel />
       {/* Privacy, Local Storage & Sync Blueprint */}

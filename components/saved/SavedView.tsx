@@ -8,10 +8,12 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { filterBookmarksByCollection } from '@/lib/domain/journey';
 import type { BookmarkCollection } from '@/lib/storage/types';
+import {useVerifiedVerses} from '@/hooks/use-verified-verses';
+import {VerifiedContentStatus} from '@/components/ui/VerifiedContentStatus';
 import { cn } from '@/lib/utils';
 import { emptyLibrary } from '@/lib/domain/library';
 import { Memorization } from './Memorization';
@@ -43,7 +45,7 @@ export function SavedView() {
     updateBookmarkCollection,
     deleteReflection,
     setActiveSection,
-  } = useAyati();
+  } = useReaderAyati();
 
   const [tab, setTab] = useState<SavedTab>('bookmarks');
   const [collection, setCollection] = useState<BookmarkCollection | 'all'>(
@@ -129,6 +131,13 @@ export function SavedView() {
       ),
     [snapshot.bookmarks, collection, custom]
   );
+
+  const [bookmarkPage,setBookmarkPage]=useState(0);
+  const bookmarkPages=Math.max(1,Math.ceil(visibleBookmarks.length/18));
+  const currentBookmarkPage=Math.min(bookmarkPage,bookmarkPages-1);
+  const pageBookmarks=visibleBookmarks.slice(currentBookmarkPage*18,(currentBookmarkPage+1)*18);
+  const verified=useVerifiedVerses(tab==='bookmarks'?pageBookmarks.map(b=>b.ayahId):[]);
+  const pagination=locale==='ar'?{previous:'السابق',next:'التالي'}:locale==='fr'?{previous:'Précédent',next:'Suivant'}:{previous:'Previous',next:'Next'};
 
   const visibleNotes = useMemo(
     () =>
@@ -248,6 +257,7 @@ export function SavedView() {
                   value={customId}
                   onChange={(e) => {
                     setCustomId(e.target.value);
+                    setBookmarkPage(0);
                     setCollection('all');
                     setCollectionName('');
                     setNameError(false);
@@ -316,7 +326,7 @@ export function SavedView() {
                 <button
                   key={col}
                   type="button"
-                  onClick={() => setCollection(col)}
+                  onClick={() => {setCollection(col);setBookmarkPage(0);}}
                   aria-pressed={active}
                   className={cn(
                     'min-h-11 shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:focus-visible:ring-[#D6B981]',
@@ -353,8 +363,9 @@ export function SavedView() {
             </div>
           ) : (
             <div className="space-y-4">
-              {visibleBookmarks.map((item) => {
-                const ayah = adapter.getAyahById(item.ayahId);
+              {!verified.records&&<VerifiedContentStatus error={verified.error} retry={verified.retry}/>}
+              {verified.records&&pageBookmarks.map((item) => {
+                const ayah = verified.records?.get(item.ayahId);
                 if (!ayah) return null;
                 const surah = adapter.getSurah(ayah.surahNumber);
 
@@ -480,6 +491,11 @@ export function SavedView() {
                   </article>
                 );
               })}
+              {bookmarkPages>1&&<nav aria-label={labels.collections} className="flex items-center justify-between gap-3">
+                <button type="button" disabled={currentBookmarkPage===0} onClick={()=>setBookmarkPage(currentBookmarkPage-1)} className="min-h-11 rounded-xl border px-4 disabled:opacity-40">{pagination.previous}</button>
+                <span className="text-xs tabular-nums">{currentBookmarkPage+1} / {bookmarkPages}</span>
+                <button type="button" disabled={currentBookmarkPage===bookmarkPages-1} onClick={()=>setBookmarkPage(currentBookmarkPage+1)} className="min-h-11 rounded-xl border px-4 disabled:opacity-40">{pagination.next}</button>
+              </nav>}
             </div>
           )}
         </div>

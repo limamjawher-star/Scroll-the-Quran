@@ -3,9 +3,10 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Check } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { cn } from '@/lib/utils';
-import { normalizeSearch } from '@/lib/quran/verified-provider';
+import { normalizeSearch } from '@/lib/quran/runtime-provider';
+import {referenceCatalog} from '@/lib/quran/reference-catalog';
 
 interface SurahPickerSheetProps {
   open: boolean;
@@ -13,7 +14,7 @@ interface SurahPickerSheetProps {
 }
 
 export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
-  const { adapter, activeSurahNumber, selectSurah, locale, t } = useAyati();
+  const { adapter, activeSurahNumber, selectSurah, locale, t } = useReaderAyati();
   const [query, setQuery] = useState('');
 
   const surahs = useMemo(() => {
@@ -25,7 +26,8 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
     );
   }, [adapter, query, locale]);
 
-  const exact = adapter.getAyahById(normalizeSearch(query));
+  const references=useMemo(()=>referenceCatalog(adapter),[adapter]);
+  const exact = references.getReference(normalizeSearch(query));
   const jumpLabel = locale === 'ar' ? 'انتقل إلى الآية' : locale === 'fr' ? 'Aller au verset' : 'Jump to ayah';
 
   return (
@@ -82,7 +84,7 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
             value=""
             onChange={(e) => {
               if (!e.target.value) return;
-              const target = adapter.searchAyahs('juz ' + e.target.value)[0];
+              const target = references.listReferences().find(a=>a.juzNumber===Number(e.target.value));
               if (target) {
                 selectSurah(target.surahNumber, target.ayahNumber);
                 onClose();

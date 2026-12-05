@@ -1,0 +1,92 @@
+name: AYATI Phase 12G2B progressive preview verification and gated merge
+on:
+  push:
+    branches: [phase-12g2b-progressive-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-phase12g2b
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-12g2b-progressive-preview'
+    outputs:
+      tested_base: ${{ steps.baseline.outputs.sha }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+      NEXT_PUBLIC_AYATI_CLOUD_PREVIEW: 'false'
+      AYATI_PUBLIC_INDEXING: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Confirm current main is included in tested branch
+        id: baseline
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor origin/main HEAD
+          echo "sha=$(git rev-parse origin/main)" >> "$GITHUB_OUTPUT"
+      - name: Verify pinned Quran, translation, and study sources
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          python3 scripts/content/verify-muyassar.py
+          node scripts/build-reader-packs.mjs
+          node scripts/build-study-manifest.mjs --check
+          node scripts/build-reader-chapters.mjs
+          node scripts/build-reader-chapters.mjs --check
+          git diff --exit-code -- data/quran/generated lib/quran/reader-pack-manifest.json lib/quran/study-pack-manifest.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit, content, typecheck, and lint verification
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Production build and reader bundle budget
+        run: |
+          set -o pipefail
+          npm run build | tee /tmp/ayati-build.log
+          node scripts/check-reader-size.mjs /tmp/ayati-build.log
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Full browser regression
+        run: npx playwright test
+
+  merge_verified_pr:
+    needs: verify
+    if: needs.verify.result == 'success' && github.repository == 'limamjawher-star/Scroll-the-Quran' && github.ref == 'refs/heads/phase-12g2b-progressive-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TESTED_SHA: ${{ github.sha }}
+      TESTED_BASE: ${{ needs.verify.outputs.tested_base }}
+    steps:
+      - name: Merge only the certified PR if head and main remain unchanged
+        run: |
+          set -euo pipefail
+          PR=$(gh api "repos/$REPO/pulls/23")
+          jq -e --arg repo "$REPO" --arg head "$TESTED_SHA" --arg base "$TESTED_BASE" '
+            .state=="open" and .draft==false and .head.repo.full_name==$repo and
+            .head.ref=="phase-12g2b-progressive-preview" and .head.sha==$head and
+            .base.repo.full_name==$repo and .base.ref=="main" and .base.sha==$base
+          ' <<< "$PR" >/dev/null
+          CURRENT_MAIN=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+          test "$CURRENT_MAIN" = "$TESTED_BASE"
+          gh api --method PUT "repos/$REPO/pulls/23/merge" -f sha="$TESTED_SHA" -f merge_method=merge --jq '.merged' | grep -x true

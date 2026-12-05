@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+import {createDefaultSnapshot} from '../../lib/storage/indexeddb';
+test('guest backup import requires preview and consent and persists canonical bookmarks',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/?autostart=1');
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ const region=page.getByRole('region',{name:'Restore or merge a backup',exact:true});
+ const input=region.locator('input[type=file]');
+ await expect(input).toBeEnabled();
+ await input.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+ await expect(region.getByRole('alert')).toBeVisible();
+ const backup=createDefaultSnapshot();
+ backup.bookmarks=[{ayahId:'2:255',surahNumber:2,ayahNumber:255,collection:'favorites',createdAt:'2026-12-05'}];
+ await input.setInputFiles({name:'ayati.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+ await region.getByRole('button',{name:'Preview merge',exact:true}).click();
+ await expect(region.getByRole('button',{name:'Apply merge',exact:true})).toBeDisabled();
+ await region.getByRole('checkbox').check();
+ await region.getByRole('button',{name:'Apply merge',exact:true}).click();
+ await expect(region.getByText('Merge applied to the local library.',{exact:true})).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').bookmarks?.some((b:{ayahId:string})=>b.ayahId==='2:255')??false)).toBe(true);
+ await page.reload();
+ await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Saved',exact:true}).click();
+ await expect(page.locator('main article')).toHaveCount(1);
+ await expect(page.locator('main article')).toContainText('2:255');
+});

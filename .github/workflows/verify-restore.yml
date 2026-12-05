@@ -1,0 +1,41 @@
+name: AYATI backup restoration verification
+on:
+  push:
+    branches: [phase-7-restore]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-restore
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-7-restore'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+      NEXT_PUBLIC_AYATI_CLOUD_PREVIEW: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify unchanged canonical Quran and translations
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          git diff --exit-code -- data/quran/generated
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Automated tests and static checks
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Production build
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser regression including backup restoration
+        run: npx playwright test

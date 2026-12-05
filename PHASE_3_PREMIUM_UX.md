@@ -1,0 +1,7 @@
+# Phase 3 — Premium immersive UX/UI
+
+Reference: Scroll the Bible official help and store listing (one-verse flow, on-demand study, daily reading habit). Direct landing-page open was unavailable during this implementation; earlier competitive analysis is a repository report, not a new live visual audit.
+
+AYATI retains its original forest/ivory/gold palette, Amiri, Lora and Manrope fonts, original geometric emblem, and all canonical content. New common editorial surfaces and headings unify the secondary views. The reader uses a safe-area-aware viewport and compact position indicator, clear study CTA, lightweight ornamental divider, and a dedicated reading preferences sheet for text size, translation, appearance and focus. No change to Quran data, footnotes, tafsir availability or audio rights. No remote image dependency. Mobile navigation remains four destinations, with Settings reachable from all secondary screens. Journey uses real local daily-history counts for the last seven days, not sample data. Reduced motion remains respected.
+
+Verification includes all prior content, unit and browser tests, plus in-reader preference persistence, exact text after font/theme changes, navigation across all five screens and screenshot capture. Browser screenshots are evidence for review, not proof of a human visual audit or native device testing. No paid services or deployment. Phase 3 is a focused UI upgrade; complete corpus chunking and full virtualized reader remain pending.

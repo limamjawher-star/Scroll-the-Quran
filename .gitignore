@@ -1,0 +1,23 @@
+node_modules/
+.next/
+.next-*/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local build and browser test artifacts
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Generated per production build
+public/offline-assets.js
+
+# Generated source-identical reader packs
+public/data/reader/
+lib/quran/reader-pack-manifest.json
+
+# Generated verified chapter metadata and manifest
+lib/quran/reader-chapter-manifest.json

@@ -1,0 +1,40 @@
+name: AYATI offline reader verification
+on:
+  push:
+    branches: [phase-2-offline]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-offline-checks
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phase-2-offline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify all canonical content
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          git diff --exit-code -- data/quran/generated
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit tests, TypeScript and lint
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Build production offline manifest
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser regression including disconnected Quran reading
+        run: npx playwright test

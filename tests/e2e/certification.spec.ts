@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+import arabic from '../../data/quran/generated/tanzil-arabic-v1.1.json';
+
+test('keyboard modal navigation and focus restoration',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/?autostart=1');
+  const opener=page.getByRole('button',{name:'Select Surah',exact:true});
+  await opener.click();
+  const dialog=page.getByRole('dialog',{name:'Choose a Surah'});
+  await expect(dialog).toBeVisible();
+  const close=dialog.getByRole('button',{name:'Cancel',exact:true});
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  expect(await dialog.evaluate(el=>el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Tab');
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+test('discovery uses bounded pages and exact canonical search',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/?autostart=1');
+  await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Discover',exact:true}).click();
+  await expect(page.locator('main article')).toHaveCount(18);
+  await page.getByRole('button',{name:'Next',exact:true}).click();
+  await expect(page.locator('main article')).toHaveCount(18);
+  await page.getByRole('searchbox',{name:'Discover',exact:true}).fill('2:255');
+  await expect(page.locator('main article')).toHaveCount(1);
+  await expect(page.locator('main article [lang="ar"]')).toHaveText(arabic.ayahs.find(a=>a.id==='2:255')!.arabicText);
+  await page.getByRole('button',{name:'Read in Flow',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Select Surah',exact:true})).toContainText('2:255');
+});
+test('private reflection survives reload, independently of language',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/?autostart=1');
+  const card=page.locator('article[data-ayah-id="1:1"]');
+  await card.getByRole('button',{name:'Reflect 1:1',exact:true}).filter({visible:true}).click();
+  await page.getByLabel('Private Reflection',{exact:true}).fill('Personal test reflection');
+  await page.getByRole('button',{name:'Save Reflection',exact:true}).click();
+  await expect(page.getByText('Reflection saved locally',{exact:true})).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').reflections?.some((r:{body:string})=>r.body==='Personal test reflection')??false)).toBe(true);
+  await page.reload();
+  await card.getByRole('button',{name:'Reflect 1:1',exact:true}).filter({visible:true}).click();
+  await expect(page.getByLabel('Private Reflection',{exact:true})).toHaveValue('Personal test reflection');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Settings',exact:true}).click();
+  await page.getByRole('tablist',{name:'Interface Language'}).getByRole('tab',{name:'العربية',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'اقرأ',exact:true}).click();
+  await expect(card.locator('[lang="ar"]')).toHaveText(arabic.ayahs[0].arabicText);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2)).toBe(true);
+});

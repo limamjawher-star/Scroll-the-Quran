@@ -1,0 +1,41 @@
+name: AYATI official source acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase-2-source-acquisition]
+    paths:
+      - '.github/workflows/acquire-tanzil.yml'
+      - 'scripts/content/acquire-tanzil.mjs'
+      - 'scripts/content/validate-tanzil-metadata.mjs'
+      - 'scripts/content/build-tanzil-arabic-bundle.mjs'
+permissions:
+  contents: write
+concurrency:
+  group: ayati-tanzil-acquisition
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.ref == 'refs/heads/phase-2-source-acquisition'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify local content tools
+        run: node --test tests/content/*.test.mjs
+      - name: Acquire pinned official source files
+        run: node scripts/content/acquire-tanzil.mjs
+      - name: Validate metadata and build reader staging bundle
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+      - name: Commit source and generated files to development branch
+        run: |
+          git add -- data/quran/sources/tanzil/quran-uthmani.txt data/quran/sources/tanzil/quran-data.xml data/quran/manifests/tanzil-uthmani-v1.1.manifest.json data/quran/manifests/tanzil-metadata-v1.0.manifest.json data/quran/generated/tanzil-metadata.json data/quran/generated/tanzil-arabic-v1.1.json
+          if git diff --cached --quiet; then
+            echo 'Official source files already present'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: validate and package pinned Tanzil content'
+          git push origin HEAD:refs/heads/phase-2-source-acquisition

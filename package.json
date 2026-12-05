@@ -11,7 +11,14 @@
     "test": "npm run test:content && npm run test:unit",
     "clean": "next clean",
     "test:content": "node --test tests/content/*.test.mjs",
-    "test:unit": "tsx --test tests/unit/*.test.ts"
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "predev": "node scripts/build-reader-packs.mjs",
+    "prebuild": "node scripts/build-reader-packs.mjs",
+    "pretypecheck": "node scripts/build-reader-packs.mjs",
+    "prelint": "node scripts/build-reader-packs.mjs",
+    "pretest": "node scripts/build-reader-packs.mjs",
+    "pretest:unit": "node scripts/build-reader-packs.mjs",
+    "pretest:content": "node scripts/build-reader-packs.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

@@ -17,7 +17,7 @@ import { OfflineReadiness } from '@/components/pwa/OfflineReadiness';
 import type { Locale } from '@/lib/i18n/types';
 import type { ArabicFontScale, ThemePreference } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
-import { TANZIL_SOURCE, TRANSLATION_TERMS } from '@/lib/quran/verified-provider';
+import { TANZIL_SOURCE, TRANSLATION_TERMS } from '@/lib/quran/source-info';
 
 export function SettingsView() {
   const {

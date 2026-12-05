@@ -13,3 +13,7 @@ test-results/
 
 # Generated per production build
 public/offline-assets.js
+
+# Generated source-identical reader packs
+public/data/reader/
+lib/quran/reader-pack-manifest.json

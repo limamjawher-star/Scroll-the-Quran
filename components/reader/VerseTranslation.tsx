@@ -1,7 +1,7 @@
 'use client';
 
 import { useAyati } from '@/components/providers/AyatiProvider';
-import { TANZIL_SOURCE, TRANSLATION_EDITIONS } from '@/lib/quran/verified-provider';
+import { TANZIL_SOURCE, TRANSLATION_EDITIONS } from '@/lib/quran/source-info';
 import type { Locale } from '@/lib/i18n/types';
 import type { AyatiLocalSnapshot } from '@/lib/storage/types';
 import type { AyahRecord } from '@/lib/quran/types';

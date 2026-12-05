@@ -4,7 +4,8 @@ const BUILD = self.AYATI_OFFLINE_BUILD;
 if (!BUILD || !/^[a-f0-9]{32}$/.test(BUILD.version) || !Array.isArray(BUILD.assets)) throw new Error('Invalid offline build manifest');
 const CACHE = 'ayati-offline-v2-' + BUILD.version;
 const ALLOWED = new Set(BUILD.assets);
-if (!ALLOWED.has('/') || !BUILD.assets.every(p=>p==='/' || p==='/manifest.webmanifest' || /^\/(?:icon\.svg|apple-touch-icon\.png|pwa-[a-z0-9-]+\.png)$/.test(p) || /^\/_next\/static\/[a-zA-Z0-9_./-]+$/.test(p))) throw new Error('Invalid offline asset allowlist');
+const PACK=/^\/data\/reader\/(?:arabic|english|french)-([a-f0-9]{64})\.json$/;
+if (!ALLOWED.has('/') || !BUILD.assets.every(p=>p==='/' || p==='/manifest.webmanifest' || /^\/(?:icon\.svg|apple-touch-icon\.png|pwa-[a-z0-9-]+\.png)$/.test(p) || PACK.test(p) || /^\/_next\/static\/[a-zA-Z0-9_./-]+$/.test(p))) throw new Error('Invalid offline asset allowlist');
 
 async function ready() {
   const cache = await caches.open(CACHE);
@@ -18,8 +19,15 @@ self.addEventListener('install', event=>{
       // Limit concurrency to avoid flooding mobile connections.
       for(let i=0;i<BUILD.assets.length;i+=6){
         await Promise.all(BUILD.assets.slice(i,i+6).map(async path=>{
-          const response=await fetch(path,{cache:'reload',credentials:'same-origin',redirect:'error'});
+          const expected=PACK.exec(path);
+          const response=await fetch(path,{cache:expected?'force-cache':'reload',credentials:'same-origin',redirect:'error'});
           if(!response.ok || response.type==='opaque') throw new Error('Missing offline asset: '+path);
+          if(expected){
+            const bytes=await response.clone().arrayBuffer();
+            const digest=await crypto.subtle.digest('SHA-256',bytes);
+            const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+            if(actual!==expected[1])throw Error('Offline Quran data checksum mismatch');
+          }
           await cache.put(path,response);
         }));
       }

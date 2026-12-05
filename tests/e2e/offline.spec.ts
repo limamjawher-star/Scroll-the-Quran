@@ -42,7 +42,8 @@ test('complete offline cache permits disconnected reload, Quran navigation and p
   expect(cached.names).toContain('unrelated-app-test');
   expect(cached.paths).toContain('/');
   expect(cached.paths.some(p=>p.endsWith('.woff2'))).toBe(true);
-  expect(cached.paths.every(p=>p==='/'||p==='/manifest.webmanifest'||p.startsWith('/_next/static/')||p.endsWith('.png')||p==='/icon.svg')).toBe(true);
+  expect(cached.paths.filter(p=>/^\/data\/reader\/(?:arabic|english|french)-[a-f0-9]{64}\.json$/.test(p))).toHaveLength(3);
+  expect(cached.paths.every(p=>p==='/'||p==='/manifest.webmanifest'||/^\/data\/reader\/(?:arabic|english|french)-[a-f0-9]{64}\.json$/.test(p)||p.startsWith('/_next/static/')||p.endsWith('.png')||p==='/icon.svg')).toBe(true);
   // A removed asset must make readiness false, not silently claim full offline support.
   await page.evaluate(async()=>{
     const name=(await caches.keys()).find(n=>n.startsWith('ayati-offline-v2-'))!;

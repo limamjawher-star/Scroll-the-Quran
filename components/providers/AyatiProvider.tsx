@@ -15,11 +15,7 @@ import { applyLibraryAction, type LibraryAction } from '@/lib/domain/library';
 import { dictionaries } from '@/lib/i18n/dictionaries';
 import { getDirection } from '@/lib/i18n/helpers';
 import type { Dictionary, Direction, Locale } from '@/lib/i18n/types';
-import {
-  getQuranContentAdapter,
-  type AyahRecord,
-  type QuranContentAdapter,
-} from '@/lib/quran';
+import type { AyahRecord, QuranContentAdapter } from '@/lib/quran/types';
 import {
   calculateGoalCompletionPercent,
   calculateReadingStreak,
@@ -93,8 +89,7 @@ interface AyatiContextValue {
 
 const AyatiContext = createContext<AyatiContextValue | null>(null);
 
-export function AyatiProvider({ children }: { children: React.ReactNode }) {
-  const adapter = useMemo(() => getQuranContentAdapter(), []);
+export function AyatiProvider({ children, adapter }: { children: React.ReactNode; adapter: QuranContentAdapter }) {
   const [snapshot, setSnapshot] = useState<AyatiLocalSnapshot>(() =>
     createDefaultSnapshot()
   );

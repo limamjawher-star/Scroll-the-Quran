@@ -1,5 +1,6 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useSyncExternalStore} from 'react';
+import dynamic from 'next/dynamic';
 import {AyatiProvider} from './AyatiProvider';
 import {AppShell} from '@/components/layout/AppShell';
 import {BrandMark} from '@/components/ui/BrandMark';
@@ -8,7 +9,19 @@ import {recordBootstrapStart} from '@/lib/quran/startup-metrics';
 import type {QuranContentAdapter} from '@/lib/quran/types';
 import type {Locale} from '@/lib/i18n/types';
 
+const ProgressiveStartup=dynamic(()=>import('./ProgressiveStartup').then(m=>m.ProgressiveStartup),{ssr:false,loading:()=> <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>});
+
+const subscribeMode=(notify:()=>void)=>{window.addEventListener('popstate',notify);return()=>window.removeEventListener('popstate',notify);};
+const readMode=()=>new URLSearchParams(window.location.search).get('progressive')==='1';
+const serverMode=():boolean|null=>null;
+
 export function ReaderBootstrap(){
+ const progressive=useSyncExternalStore(subscribeMode,readMode,serverMode);
+ if(progressive===null)return <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>;
+ return progressive?<ProgressiveStartup/>:<FullReaderBootstrap/>;
+}
+
+function FullReaderBootstrap(){
  const [state,setState]=useState<{adapter?:QuranContentAdapter;failed?:boolean}>({});
  const [attempt,setAttempt]=useState(0);
  const [locale,setLocale]=useState<Locale>('en');

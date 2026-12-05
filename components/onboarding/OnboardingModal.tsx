@@ -5,7 +5,7 @@ import { ShieldCheck } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { BrandMark } from '@/components/ui/BrandMark';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import type { Locale } from '@/lib/i18n/types';
 import type { ThemePreference } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
@@ -20,7 +20,7 @@ export function OnboardingModal() {
     setLocale,
     setTheme,
     updatePreferences,
-  } = useAyati();
+  } = useReaderAyati();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
 

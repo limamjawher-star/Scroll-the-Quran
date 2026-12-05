@@ -1,6 +1,6 @@
 'use client';
 
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { Sheet } from '@/components/ui/Sheet';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import type { ArabicFontScale, ThemePreference } from '@/lib/storage/types';
@@ -14,7 +14,7 @@ export function ReadingPreferences({
   onClose: () => void;
 }) {
   const { locale, t, snapshot, updatePreferences, setArabicFontScale, setTheme } =
-    useAyati();
+    useReaderAyati();
   const p = snapshot.preferences;
   const labels = {
     en: {

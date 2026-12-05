@@ -16,7 +16,7 @@ import {
   Share2,
   SlidersHorizontal,
 } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import type { AyahRecord, SurahMetadata } from '@/lib/quran/types';
 import type { Locale, Dictionary } from '@/lib/i18n/types';
 import type { ArabicFontScale, AyatiLocalSnapshot } from '@/lib/storage/types';
@@ -57,7 +57,8 @@ export function ImmersiveReader() {
     getReflectionForAyah,
     updatePreferences,
     setActiveSection,
-  } = useAyati();
+    requestCompleteContent,
+  } = useReaderAyati();
 
   const surah = adapter.getSurah(activeSurahNumber) ?? adapter.listSurahs()[0];
   const ayahs = useMemo(
@@ -254,7 +255,7 @@ export function ImmersiveReader() {
                 type="button"
                 aria-label={listenLabel}
                 aria-expanded={recitationOpen}
-                onClick={() => setRecitationOpen((v) => !v)}
+                onClick={() => recitationOpen?setRecitationOpen(false):requestCompleteContent(()=>setRecitationOpen(true))}
                 className="grid h-11 w-11 place-items-center rounded-xl text-[#286652] transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#D6B981] dark:hover:bg-[#1E2421] dark:focus-visible:ring-[#D6B981]"
               >
                 <Headphones className="h-[18px] w-[18px]" />

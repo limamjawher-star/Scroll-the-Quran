@@ -1,13 +1,13 @@
 'use client';
 
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { TANZIL_SOURCE, TRANSLATION_EDITIONS } from '@/lib/quran/source-info';
 import type { Locale } from '@/lib/i18n/types';
 import type { AyatiLocalSnapshot } from '@/lib/storage/types';
 import type { AyahRecord } from '@/lib/quran/types';
 
 export function QuranSourceCredit() {
-  const { locale } = useAyati();
+  const { locale } = useReaderAyati();
   return <QuranSourceCreditDisplay locale={locale} />;
 }
 
@@ -31,7 +31,7 @@ export function QuranSourceCreditDisplay({ locale }: { locale: Locale }) {
 }
 
 export function VerseTranslation({ ayah, className }: { ayah: AyahRecord; className?: string }) {
-  const { locale, snapshot } = useAyati();
+  const { locale, snapshot } = useReaderAyati();
   return (
     <VerseTranslationDisplay
       ayah={ayah}

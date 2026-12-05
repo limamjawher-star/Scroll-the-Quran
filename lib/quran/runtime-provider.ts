@@ -52,6 +52,24 @@ registry.push({
   offlineCachingPolicy:'On-demand local chapter if verified; otherwise external publisher link.',integrationPhase:'Phase 4 (source-gated viewer)',activeInPhase1:false,
 });
 
+export function buildVerifiedAyahRecord(a:Arabic['ayahs'][number],en:English['records'][number],fr:French['records'][number]):AyahRecord{
+  return {
+      id:a.id,surahNumber:a.surahNumber,ayahNumber:a.ayahNumber,juzNumber:a.juzNumber,pageNumber:a.pageNumber,
+      arabicText:a.arabicText,translation:{en:en.translation,fr:fr.translation,ar:''},
+      translationFootnotes:{en:en.footnotes,fr:fr.footnotes},translationSourceId:'quranenc',
+      themes:[],tafsir:{sourceId:'unavailable',sourceName:'',excerpt:unavailable,verificationStatus:'placeholder'},
+      words:[],contextSummary:unavailable,relatedAyahIds:[],audioDurationSeconds:0,
+      verificationStatus:'verified',placeholderNotice:noText,
+    };
+}
+export function buildSurahMetadata(surahs:Arabic['surahs']):SurahMetadata[]{
+  return surahs.map(s=>({
+      number:s.number, arabicName:s.arabicName, transliteration:s.transliteration,
+      localizedName:{en:s.transliteration,ar:s.arabicName,fr:s.transliteration},
+      revelationPlace:s.revelationPlace==='meccan'?'meccan':'medinan',
+      totalAyahCount:s.ayahCount,phase1SlotCount:s.ayahCount,juzStart:s.juzStart,themes:[],
+    }));
+}
 export class RuntimeQuranContentAdapter implements QuranContentAdapter {
   readonly adapterId='ayati-tanzil-quranenc-v1';
   readonly verificationStatus='verified' as const;
@@ -64,12 +82,7 @@ export class RuntimeQuranContentAdapter implements QuranContentAdapter {
   constructor(private readonly packs:ReaderPacks) {
     const {arabic,english,french}=packs;
     if (arabic.surahs.length!==114 || arabic.ayahs.length!==6236 || english.records.length!==6236 || french.records.length!==6236) throw new Error('Required Quran content is incomplete');
-    this.surahs=arabic.surahs.map(s=>({
-      number:s.number, arabicName:s.arabicName, transliteration:s.transliteration,
-      localizedName:{en:s.transliteration,ar:s.arabicName,fr:s.transliteration},
-      revelationPlace:s.revelationPlace==='meccan'?'meccan':'medinan',
-      totalAyahCount:s.ayahCount,phase1SlotCount:s.ayahCount,juzStart:s.juzStart,themes:[],
-    }));
+    this.surahs=buildSurahMetadata(arabic.surahs);
     // Check every source reference before making the adapter available, but
     // instantiate rich records only when requested by a reader or search.
     for(let i=0;i<arabic.ayahs.length;i++){
@@ -82,14 +95,7 @@ export class RuntimeQuranContentAdapter implements QuranContentAdapter {
     const cached=this.records.get(i);if(cached)return cached;
     const {arabic,english,french}=this.packs;
     const a=arabic.ayahs[i],en=english.records[i],fr=french.records[i];
-    const record:AyahRecord={
-      id:a.id,surahNumber:a.surahNumber,ayahNumber:a.ayahNumber,juzNumber:a.juzNumber,pageNumber:a.pageNumber,
-      arabicText:a.arabicText,translation:{en:en.translation,fr:fr.translation,ar:''},
-      translationFootnotes:{en:en.footnotes,fr:fr.footnotes},translationSourceId:'quranenc',
-      themes:[],tafsir:{sourceId:'unavailable',sourceName:'',excerpt:unavailable,verificationStatus:'placeholder'},
-      words:[],contextSummary:unavailable,relatedAyahIds:[],audioDurationSeconds:0,
-      verificationStatus:'verified',placeholderNotice:noText,
-    };
+    const record=buildVerifiedAyahRecord(a,en,fr);
     this.records.set(i,record);return record;
   }
   private references?: CanonicalReference[];

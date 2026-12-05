@@ -16,6 +16,9 @@ import { dictionaries } from '@/lib/i18n/dictionaries';
 import { getDirection } from '@/lib/i18n/helpers';
 import type { Dictionary, Direction, Locale } from '@/lib/i18n/types';
 import type { AyahRecord, QuranContentAdapter } from '@/lib/quran/types';
+import {isChapterContent,loadChapterReaderContent,type ReaderContent} from '@/lib/quran/chapter-reader-content';
+import {referenceCatalog} from '@/lib/quran/reference-catalog';
+import type {ChapterSession} from './ChapterReaderBootstrap';
 import {
   calculateGoalCompletionPercent,
   calculateReadingStreak,
@@ -50,7 +53,10 @@ interface AyatiContextValue {
   hydrated: boolean;
   persistenceError: boolean;
   libraryAction: (action: LibraryAction) => void;
-  adapter: QuranContentAdapter;
+  adapter: ReaderContent;
+  contentStatus: 'idle'|'loading'|'error';
+  requestCompleteContent: (ready:()=>void)=>void;
+  dismissContentError: ()=>void;
   snapshot: AyatiLocalSnapshot;
   locale: Locale;
   direction: Direction;
@@ -95,15 +101,50 @@ interface AyatiContextValue {
 
 const AyatiContext = createContext<AyatiContextValue | null>(null);
 
-export function AyatiProvider({ children, adapter }: { children: React.ReactNode; adapter: QuranContentAdapter }) {
+export function AyatiProvider({ children, adapter: initialAdapter, chapterSession }: { children: React.ReactNode; adapter: ReaderContent; chapterSession?:ChapterSession }) {
+  const [adapter,setAdapter]=useState<ReaderContent>(initialAdapter);
+  const [contentStatus,setContentStatus]=useState<'idle'|'loading'|'error'>('idle');
+  const pendingContent=useRef<AbortController|null>(null);
+  const cancelContent=useCallback(()=>{
+    pendingContent.current?.abort();
+    pendingContent.current=null;
+    setContentStatus('idle');
+  },[]);
+  useEffect(()=>()=>{pendingContent.current?.abort();pendingContent.current=null;},[]);
+  const runContentRequest=useCallback((load:(signal:AbortSignal)=>Promise<ReaderContent>,ready:()=>void)=>{
+    pendingContent.current?.abort();
+    const controller=new AbortController();
+    pendingContent.current=controller;
+    setContentStatus('loading');
+    const timer=window.setTimeout(()=>{
+      if(pendingContent.current===controller){pendingContent.current=null;controller.abort();setContentStatus('error');}
+    },30000);
+    void load(controller.signal).then(next=>{
+      if(pendingContent.current!==controller||controller.signal.aborted)return;
+      pendingContent.current=null;
+      setAdapter(next);
+      setContentStatus('idle');
+      ready();
+    }).catch(()=>{
+      if(pendingContent.current!==controller)return;
+      pendingContent.current=null;
+      setContentStatus('error');
+    }).finally(()=>window.clearTimeout(timer));
+  },[]);
+  const requestCompleteContent=useCallback((ready:()=>void)=>{
+    if(!isChapterContent(adapter)){cancelContent();ready();return;}
+    if(!chapterSession){setContentStatus('error');return;}
+    runContentRequest(signal=>chapterSession.repository.getCompleteAdapter(signal),ready);
+  },[adapter,chapterSession,cancelContent,runContentRequest]);
+  const references=useMemo(()=>referenceCatalog(adapter),[adapter]);
   const [snapshot, setSnapshot] = useState<AyatiLocalSnapshot>(() =>
-    createDefaultSnapshot()
+    chapterSession?.load.snapshot??createDefaultSnapshot()
   );
   const [hydrated, setHydrated] = useState(false);
   const [persistenceError, setPersistenceError] = useState(false);
   const [activeSection, setActiveSectionState] = useState<AppSection>('read');
-  const [activeSurahNumber, setActiveSurahNumber] = useState<number>(1);
-  const [activeAyahNumber, setActiveAyahNumber] = useState<number>(1);
+  const [activeSurahNumber, setActiveSurahNumber] = useState<number>(chapterSession?Number(chapterSession.id.split(':')[0]):1);
+  const [activeAyahNumber, setActiveAyahNumber] = useState<number>(chapterSession?Number(chapterSession.id.split(':')[1]):1);
   const [studyOpen, setStudyOpen] = useState(false);
   const [studyAyahId, setStudyAyahId] = useState<string>('1:1');
   const [studyTab, setStudyTab] = useState<StudyTabId>('tafsir');
@@ -134,9 +175,9 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
   );
 
   const setActiveSection = useCallback((section: AppSection) => {
-    setStudyOpen(false);
-    setActiveSectionState(section);
-  }, []);
+    const ready=()=>{setStudyOpen(false);setActiveSectionState(section);};
+    if(section==='read'){cancelContent();ready();}else requestCompleteContent(ready);
+  }, [cancelContent,requestCompleteContent]);
 
   const systemPrefersDark = useSyncExternalStore(
     useCallback((callback: () => void) => {
@@ -155,7 +196,7 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     const autoStart = params.get('autostart') === '1';
 
     const hydrateStart = safePerfNow();
-    void loadLocalSnapshotDetailed().then((loadResult) => {
+    void (chapterSession?Promise.resolve(chapterSession.load):loadLocalSnapshotDetailed()).then((loadResult) => {
       if (!active) return;
       recordSnapshotHydration(safePerfNow() - hydrateStart);
       const loaded = loadResult.snapshot;
@@ -171,14 +212,15 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
         : loaded;
 
       const requested = params.get('ayah');
+      const initialReferences=referenceCatalog(initialAdapter);
       const shared =
         requested && /^[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(requested)
-          ? adapter.getAyahById(requested)
+          ? initialReferences.getReference(requested)
           : undefined;
       const position =
         shared ??
-        adapter.getAyahById(nextLoaded.progress.lastAyahId) ??
-        adapter.getAyahsBySurah(1)[0];
+        initialReferences.getReference(nextLoaded.progress.lastAyahId) ??
+        initialReferences.getReference('1:1')!;
 
       const positionChanged =
         position.surahNumber !== nextLoaded.progress.lastSurahNumber ||
@@ -216,18 +258,20 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
       }
     });
 
-    // Register lightweight PWA service worker in production builds
-    if (
-      process.env.NODE_ENV === 'production' &&
-      'serviceWorker' in navigator
-    ) {
-      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => undefined);
-    }
-
     return () => {
       active = false;
     };
-  }, [adapter]);
+  }, [initialAdapter,chapterSession]);
+
+  // Chapter mode must not trigger the full offline pack in the background.
+  // Existing installed workers are left alone; normal registration resumes
+  // when the complete adapter is explicitly requested.
+  const completeContent=!isChapterContent(adapter);
+  useEffect(()=>{
+    if(completeContent&&process.env.NODE_ENV==='production'&&'serviceWorker' in navigator){
+      navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>undefined);
+    }
+  },[completeContent]);
 
   const locale = snapshot.preferences.locale;
   const direction = getDirection(locale);
@@ -290,7 +334,7 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
 
   const setCurrentAyahInView = useCallback(
     (surahNumber: number, ayahNumber: number) => {
-      if (!hasHydratedRef.current || !adapter.getAyahById(`${surahNumber}:${ayahNumber}`)) return;
+      if (!hasHydratedRef.current || pendingContent.current || !adapter.getAyahById(`${surahNumber}:${ayahNumber}`)) return;
       setActiveSurahNumber(surahNumber);
       setActiveAyahNumber(ayahNumber);
       const ayahId = `${surahNumber}:${ayahNumber}`;
@@ -303,52 +347,36 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     [adapter, commitSnapshot, studyOpen]
   );
 
-  const selectSurah = useCallback(
-    (surahNumber: number, ayahNumber = 1) => {
-      if (!adapter.getAyahById(`${surahNumber}:${ayahNumber}`)) return;
+  const navigateTo=useCallback((surahNumber:number,ayahNumber:number,openStudy=false)=>{
+    if(!hasHydratedRef.current)return;
+    const id=surahNumber+':'+ayahNumber;
+    if(!references.getReference(id))return;
+    const ready=()=>{
       setActiveSurahNumber(surahNumber);
       setActiveAyahNumber(ayahNumber);
-      setStudyAyahId(`${surahNumber}:${ayahNumber}`);
-      setActiveSection('read');
-      if (!hasHydratedRef.current) return;
-      void commitSnapshot((prev) => ({
-        ...prev,
-        progress: recordAyahRead(prev.progress, surahNumber, ayahNumber),
-      }));
-    },
-    [adapter, commitSnapshot, setActiveSection]
-  );
+      setStudyAyahId(id);
+      setActiveSectionState('read');
+      setStudyOpen(openStudy);
+      void commitSnapshot(prev=>({...prev,progress:recordAyahRead(prev.progress,surahNumber,ayahNumber)}));
+    };
+    if(openStudy&&isChapterContent(adapter)){requestCompleteContent(ready);return;}
+    if(adapter.getAyahById(id)){cancelContent();ready();return;}
+    if(chapterSession&&isChapterContent(adapter)){
+      runContentRequest(signal=>loadChapterReaderContent(chapterSession.repository,surahNumber,signal),ready);
+    }
+  },[adapter,references,chapterSession,commitSnapshot,cancelContent,requestCompleteContent,runContentRequest]);
 
-  const jumpToAyah = useCallback(
-    (ayahId: string, openStudy = false) => {
-      const target = adapter.getAyahById(ayahId);
-      if (!target) return;
-      setActiveSurahNumber(target.surahNumber);
-      setActiveAyahNumber(target.ayahNumber);
-      setStudyAyahId(target.id);
-      setActiveSection('read');
-      if (hasHydratedRef.current) {
-        void commitSnapshot((prev) => ({
-          ...prev,
-          progress: recordAyahRead(
-            prev.progress,
-            target.surahNumber,
-            target.ayahNumber
-          ),
-        }));
-      }
-      if (openStudy) {
-        setStudyOpen(true);
-      }
-    },
-    [adapter, commitSnapshot, setActiveSection]
-  );
+  const selectSurah=useCallback((surahNumber:number,ayahNumber=1)=>navigateTo(surahNumber,ayahNumber),[navigateTo]);
 
-  const openDeepStudy = useCallback((ayahId: string, tab: StudyTabId = 'tafsir') => {
-    setStudyAyahId(ayahId);
-    setStudyTab(tab);
-    setStudyOpen(true);
-  }, []);
+  const jumpToAyah=useCallback((ayahId:string,openStudy=false)=>{
+    const target=references.getReference(ayahId);
+    if(target)navigateTo(target.surahNumber,target.ayahNumber,openStudy);
+  },[references,navigateTo]);
+
+  const openDeepStudy=useCallback((ayahId:string,tab:StudyTabId='tafsir')=>{
+    if(!references.getReference(ayahId))return;
+    requestCompleteContent(()=>{setStudyAyahId(ayahId);setStudyTab(tab);setStudyOpen(true);});
+  },[references,requestCompleteContent]);
 
   const closeDeepStudy = useCallback(() => {
     setStudyOpen(false);
@@ -597,7 +625,7 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
   const activeAyah = useMemo(() => {
     return (
       adapter.getAyahById(`${activeSurahNumber}:${activeAyahNumber}`) ??
-      adapter.getAyahsBySurah(1)[0]
+      adapter.getAyahsBySurah(isChapterContent(adapter)?adapter.surahNumber:1)[0]
     );
   }, [adapter, activeSurahNumber, activeAyahNumber]);
 
@@ -617,6 +645,9 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     persistenceError,
     libraryAction,
     adapter,
+    contentStatus,
+    requestCompleteContent,
+    dismissContentError:cancelContent,
     snapshot,
     locale,
     direction,
@@ -662,10 +693,17 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
   return <AyatiContext.Provider value={value}>{children}</AyatiContext.Provider>;
 }
 
-export function useAyati(): AyatiContextValue {
+export function useReaderAyati(): AyatiContextValue {
   const ctx = useContext(AyatiContext);
   if (!ctx) {
     throw new Error('useAyati must be used within an AyatiProvider');
   }
   return ctx;
+}
+
+/** Whole-Quran consumers mount only after the explicit complete-content transition. */
+export function useAyati(): Omit<AyatiContextValue,'adapter'>&{adapter:QuranContentAdapter}{
+ const ctx=useReaderAyati();
+ if(isChapterContent(ctx.adapter))throw Error('Complete Quran content required for this feature');
+ return {...ctx,adapter:ctx.adapter};
 }

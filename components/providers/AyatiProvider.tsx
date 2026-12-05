@@ -10,6 +10,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { applyRestorePreview, type RestorePreview } from '@/lib/domain/restore';
 import { applyLibraryAction, type LibraryAction } from '@/lib/domain/library';
 import { dictionaries } from '@/lib/i18n/dictionaries';
 import { getDirection } from '@/lib/i18n/helpers';
@@ -83,6 +84,7 @@ interface AyatiContextValue {
   getReflectionForAyah: (ayahId: string) => ReflectionEntry | undefined;
   startOrAdvancePlan: (planId: string, maxSessions: number) => void;
   exportLocalDataJson: () => string;
+  restorePreview: (preview: RestorePreview) => void;
   resetAllLocalData: () => Promise<void>;
   todayReadCount: number;
   dailyGoalPercent: number;
@@ -429,6 +431,11 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
 
   const libraryAction=useCallback((action:LibraryAction)=>{if(!hasHydratedRef.current)return;const now=new Date();setSnapshot(prev=>applyLibraryAction(prev,adapter,action,now));},[adapter]);
 
+  const restorePreview=useCallback((preview:RestorePreview)=>{
+    if(!hasHydratedRef.current)return;
+    setSnapshot(current=>applyRestorePreview(current,preview));
+  },[]);
+
   const exportLocalDataJson = useCallback(() => {
     return JSON.stringify(snapshot, null, 2);
   }, [snapshot]);
@@ -499,6 +506,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
     getReflectionForAyah,
     startOrAdvancePlan,
     exportLocalDataJson,
+    restorePreview,
     resetAllLocalData,
     todayReadCount,
     dailyGoalPercent,

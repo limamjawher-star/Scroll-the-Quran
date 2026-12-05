@@ -11,6 +11,7 @@ import {
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PWAInstallControl } from '@/components/pwa/PWAInstallControl';
+import { RestoreBackupPanel } from './RestoreBackupPanel';
 import { CloudBackupPanel } from './CloudBackupPanel';
 import { OfflineReadiness } from '@/components/pwa/OfflineReadiness';
 import type { Locale } from '@/lib/i18n/types';
@@ -278,6 +279,7 @@ export function SettingsView() {
         <a href={TRANSLATION_TERMS} target="_blank" rel="noreferrer" className="text-xs underline">QuranEnc — publication terms / feedback</a>
       </section>
 
+      <RestoreBackupPanel />
       <CloudBackupPanel />
       {/* Privacy, Local Storage & Sync Blueprint */}
       <section className="space-y-5 ayati-surface rounded-3xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]">

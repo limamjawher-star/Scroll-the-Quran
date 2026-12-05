@@ -94,3 +94,18 @@ html.dark { --ayati-paper: #161A18; --ayati-panel: #1B211E; --ayati-line: #303A3
 .ayati-scroll-hide:focus-visible { outline: 2px solid var(--ayati-accent); outline-offset: -2px; }
 @media (min-width: 768px) { .ayati-reader { height: 100dvh; } }
 @media (prefers-reduced-motion: reduce) { .ayati-reader *, .ayati-mobile-nav * { transition-duration: 0s !important; } }
+
+/* Native rendering window. Keep canonical DOM order, search and keyboard access.
+   A skipped article still occupies at least one viewport, and remembers its last
+   natural size when rendered. Never cap the height of an actual long ayah.
+   Unsupported browsers use the original full rendering path. */
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 0px) {
+  .ayati-reader-feed[data-render-strategy="native-window"] .ayati-reader-article[data-render-priority="distant"] {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 0px;
+  }
+  .ayati-reader-feed[data-render-strategy="native-window"] .ayati-reader-article[data-render-priority="near"],
+  .ayati-reader-feed[data-render-strategy="native-window"] .ayati-reader-article:focus-within {
+    content-visibility: visible;
+  }
+}

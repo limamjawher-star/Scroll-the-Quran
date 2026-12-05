@@ -95,9 +95,9 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
   }
   getMaterializedRecordCount(){return this.records.size;}
   private getSearchIndex(): string[] {
-    return this.searchIndex ??= this.getAllAyahs().map(a=>{
+    return this.searchIndex ??= arabic.ayahs.map((a,i)=>{
       const s=arabic.surahs[a.surahNumber-1];
-      return normalizeSearch([s.arabicName,s.transliteration,s.englishName,a.arabicText,a.translation.en,a.translation.fr].join(' '));
+      return normalizeSearch([s.arabicName,s.transliteration,s.englishName,a.arabicText,english.records[i].translation,french.records[i].translation].join(' '));
     });
   }
   getSourceRegistry(){return registry;}
@@ -120,7 +120,7 @@ export class VerifiedQuranContentAdapter implements QuranContentAdapter {
     const juz=/^(?:juz|جزء|juzʼ|juz')\s+(\d+)$/.exec(q);
     if(juz)return arabic.ayahs.flatMap((a,i)=>a.juzNumber===Number(juz[1])?[this.recordAt(i)]:[]);
     const index=this.getSearchIndex();
-    return this.getAllAyahs().filter((_,i)=>index[i].includes(q));
+    return index.flatMap((key,i)=>key.includes(q)?[this.recordAt(i)]:[]);
   }
   listReadingPlans(){return READING_PLANS;}
 }

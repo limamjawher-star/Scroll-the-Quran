@@ -136,7 +136,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
           }
         : loaded;
 
-      const position = adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAllAyahs()[0];
+      const position = adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAyahsBySurah(1)[0];
       setSnapshot({ ...nextLoaded, progress: { ...nextLoaded.progress, lastSurahNumber: position.surahNumber, lastAyahNumber: position.ayahNumber, lastAyahId: position.id } });
       setActiveSurahNumber(position.surahNumber);
       setActiveAyahNumber(position.ayahNumber);
@@ -452,7 +452,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
   const activeAyah = useMemo(() => {
     return (
       adapter.getAyahById(`${activeSurahNumber}:${activeAyahNumber}`) ??
-      adapter.getAllAyahs()[0]
+      adapter.getAyahsBySurah(1)[0]
     );
   }, [adapter, activeSurahNumber, activeAyahNumber]);
 

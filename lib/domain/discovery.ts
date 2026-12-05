@@ -15,13 +15,12 @@ export type SearchLanguage='all'|'en'|'fr'|'ar';
 const normalized=(s:string)=>s.normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u08d3-\u08ff\u06d6-\u06ed\u0640]/gu,'').toLowerCase().trim();
 export function discoverAyahs(adapter:QuranContentAdapter,query:string,language:SearchLanguage='all',topic?:TopicId):AyahRecord[]{
  const selected=TOPICS.find(t=>t.id===topic);
- const corpus=adapter.getAllAyahs();
  const matches=(ayah:AyahRecord,term:string,lang:SearchLanguage)=>{
   const q=normalized(term);
   const fields=lang==='all'?[ayah.arabicText,ayah.translation.en,ayah.translation.fr]:[lang==='ar'?ayah.arabicText:ayah.translation[lang]];
   return fields.some(f=>normalized(f).includes(q));
  };
- let results=query.trim()?adapter.searchAyahs(query):corpus;
+ let results=query.trim()?adapter.searchAyahs(query):adapter.getAllAyahs();
  // Canonical references and metadata navigation remain independent of translation filters.
  const q=query.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0));
  if(query.trim()&&language!=='all'&&!/^(?:\d+(?::\d+)?|(?:juz|جزء)\s+\d+)$/i.test(q))results=results.filter(a=>matches(a,query,language));
@@ -39,20 +38,18 @@ export function goalSuggestion(progress:ReadingProgress,current:number,date=new 
 }
 
 export function readingSuggestions(adapter:QuranContentAdapter,snapshot:AyatiLocalSnapshot,date=new Date()){
- const all=adapter.getAllAyahs();
- const current=adapter.getAyahById(snapshot.progress.lastAyahId)??all[0];
- const index=all.findIndex(a=>a.id===current.id);
+ const current=adapter.getAyahById(snapshot.progress.lastAyahId)??adapter.getAyahsBySurah(1)[0];
  const today=new Set(snapshot.progress.dailyHistory[getLocalDateKey(date)]??[]);
  const goal=Math.max(1,Math.min(20,snapshot.preferences.dailyAyahGoal||5));
  const remaining=Math.max(0,goal-today.size);
- let start=Math.max(0,index);
- while(start<all.length&&today.has(all[start].id))start++;
- // Keep the suggested passage consecutive; stop before a previously visited ayah.
+ const next=(a:AyahRecord)=>adapter.getAyahById(a.surahNumber+':'+(a.ayahNumber+1))??adapter.getAyahById((a.surahNumber+1)+':1');
+ let start:AyahRecord|undefined=current;
+ while(start&&today.has(start.id))start=next(start);
  const sequence:AyahRecord[]=[];
- for(let i=start;i<all.length&&sequence.length<remaining;i++){
-  if(today.has(all[i].id))break;
-  sequence.push(all[i]);
+ for(let a=start;a&&sequence.length<remaining;a=next(a)){
+  if(today.has(a.id))break;
+  sequence.push(a);
  }
  const bookmark=snapshot.bookmarks.find(b=>adapter.getAyahById(b.ayahId));
- return {current,remaining,sequence,bookmark:bookmark?adapter.getAyahById(bookmark.ayahId):undefined,finished: start>=all.length};
+ return {current,remaining,sequence,bookmark:bookmark?adapter.getAyahById(bookmark.ayahId):undefined,finished: !start};
 }

@@ -11,10 +11,12 @@ import {
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { QuranSourceCredit, VerseTranslation } from '@/components/reader/VerseTranslation';
 import { cn } from '@/lib/utils';
+import { discoverAyahs, readingSuggestions, TOPICS, type TopicId, type SearchLanguage } from '@/lib/domain/discovery';
 
 export function DiscoverView() {
   const {
     adapter,
+    snapshot,
     locale,
     t,
     jumpToAyah,
@@ -25,13 +27,21 @@ export function DiscoverView() {
 
   const [query, setQuery] = useState('');
   const [page,setPage]=useState(0);
+  const [topic,setTopic]=useState<TopicId|undefined>();
+  const [language,setLanguage]=useState<SearchLanguage>('all');
   const deferredQuery=useDeferredValue(query);
-  const results=useMemo(()=>adapter.searchAyahs(deferredQuery),[adapter,deferredQuery]);
+  const results=useMemo(()=>discoverAyahs(adapter,deferredQuery,language,topic),[adapter,deferredQuery,language,topic]);
   const pageCount=Math.max(1,Math.ceil(results.length/18));
   const currentPage=Math.min(page,pageCount-1);
   const searchLabel = locale === 'ar' ? 'ابحث بالنص أو اسم السورة أو رقم الآية' : locale === 'fr' ? 'Rechercher le texte, une sourate ou une référence' : 'Search text, surah name, or ayah reference';
   const nextLabel=locale==='ar'?'التالي':locale==='fr'?'Suivant':'Next';
   const previousLabel=locale==='ar'?'السابق':locale==='fr'?'Précédent':'Previous';
+  const suggestions=useMemo(()=>readingSuggestions(adapter,snapshot),[adapter,snapshot]);
+  const labels={
+   en:{resume:'Continue reading',saved:'Revisit saved ayah',topic:'Explore by words',all:'All',language:'Search language',note:'Literal text matches in the Quran and published translations, not a scholarly thematic classification.',clear:'Clear filters'},
+   fr:{resume:'Reprendre la lecture',saved:'Revoir un verset enregistré',topic:'Explorer par mots',all:'Tous',language:'Langue de recherche',note:'Correspondances textuelles du Coran et des traductions publiées, pas une classification thématique savante.',clear:'Effacer les filtres'},
+   ar:{resume:'تابع القراءة',saved:'راجع آية محفوظة',topic:'استكشف بالكلمات',all:'الكل',language:'لغة البحث',note:'مطابقات نصية في القرآن والترجمات المنشورة، وليست تصنيفاً موضوعياً تفسيرياً.',clear:'مسح الفلاتر'},
+  }[locale];
 
 
   return (
@@ -46,6 +56,10 @@ export function DiscoverView() {
         </p>
       </header>
 
+      {!query&&!topic&&<section className="mt-6 grid gap-3 sm:grid-cols-2">
+        <button type="button" onClick={()=>jumpToAyah(suggestions.current.id,false)} className="rounded-3xl bg-[#102C26] p-5 text-start text-[#F7F4EB]"><span className="text-xs text-[#D6B981]">{labels.resume}</span><span className="mt-2 block text-lg font-semibold">{adapter.getSurah(suggestions.current.surahNumber)?.localizedName[locale]} · {suggestions.current.id}</span><ArrowUpRight className="mt-3 h-4 w-4"/></button>
+        {suggestions.bookmark&&<button type="button" onClick={()=>jumpToAyah(suggestions.bookmark!.id,false)} className="ayati-surface rounded-3xl p-5 text-start"><span className="text-xs opacity-75">{labels.saved}</span><span className="mt-2 block text-lg font-semibold">{suggestions.bookmark.id}</span><Bookmark className="mt-3 h-4 w-4"/></button>}
+      </section>}
       {/* Search & Interactive Theme Filters */}
       <div className="mt-7 space-y-4">
         <div className="relative max-w-xl">
@@ -73,6 +87,15 @@ export function DiscoverView() {
           )}
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <label className="flex items-center gap-2 text-xs font-medium">{labels.language}<select value={language} onChange={e=>{setLanguage(e.target.value as SearchLanguage);setPage(0);}} className="min-h-11 rounded-xl border border-[#D8D1BE] bg-transparent px-3"><option value="all">{labels.all}</option><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select></label>
+          {(topic||language!=='all'||query)&&<button type="button" onClick={()=>{setTopic(undefined);setLanguage('all');setQuery('');setPage(0);}} className="min-h-11 text-xs underline">{labels.clear}</button>}
+        </div>
+        <section aria-label={labels.topic} className="space-y-2">
+          <h2 className="text-sm font-semibold">{labels.topic}</h2>
+          <div className="flex flex-wrap gap-2">{TOPICS.map(item=><button key={item.id} type="button" aria-pressed={topic===item.id} onClick={()=>{setTopic(v=>v===item.id?undefined:item.id);setPage(0);}} className={cn('min-h-11 rounded-full border px-4 text-xs font-medium',topic===item.id?'border-[#286652] bg-[#286652] text-white':'border-[#D8D1BE] dark:border-[#3B4841]')}>{item.labels[locale]}</button>)}</div>
+          <p className="text-xs leading-relaxed opacity-80">{labels.note}</p>
+        </section>
         <p className="text-xs font-medium text-[#64766F] dark:text-[#8E9D96]">
           <span aria-live="polite" className="tabular-nums">{results.length}</span>{' '}
           {t.discover.resultsCount}

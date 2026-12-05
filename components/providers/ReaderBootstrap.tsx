@@ -11,14 +11,16 @@ import type {Locale} from '@/lib/i18n/types';
 
 const ProgressiveStartup=dynamic(()=>import('./ProgressiveStartup').then(m=>m.ProgressiveStartup),{ssr:false,loading:()=> <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>});
 
+const ChapterReaderBootstrap=dynamic(()=>import('./ChapterReaderBootstrap').then(m=>m.ChapterReaderBootstrap),{ssr:false,loading:()=> <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>});
+
 const subscribeMode=(notify:()=>void)=>{window.addEventListener('popstate',notify);return()=>window.removeEventListener('popstate',notify);};
-const readMode=()=>new URLSearchParams(window.location.search).get('progressive')==='1';
-const serverMode=():boolean|null=>null;
+const readMode=()=>{const params=new URLSearchParams(window.location.search);return params.get('chapters')==='1'?'chapters':params.get('progressive')==='1'?'progressive':'full';};
+const serverMode=():string|null=>null;
 
 export function ReaderBootstrap(){
  const progressive=useSyncExternalStore(subscribeMode,readMode,serverMode);
  if(progressive===null)return <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>;
- return progressive?<ProgressiveStartup/>:<FullReaderBootstrap/>;
+ return progressive==='chapters'?<ChapterReaderBootstrap/>:progressive==='progressive'?<ProgressiveStartup/>:<FullReaderBootstrap/>;
 }
 
 function FullReaderBootstrap(){

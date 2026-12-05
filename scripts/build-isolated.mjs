@@ -45,6 +45,7 @@ let exitCode = 0;
 try {
   runCommand(process.execPath, ['scripts/build-reader-packs.mjs'], env);
   runCommand(process.execPath, ['scripts/build-study-manifest.mjs'], env);
+  runCommand(process.execPath, ['scripts/build-reader-chapters.mjs'], env);
   runCommand('npx', ['next', 'build'], env);
   runCommand(process.execPath, ['scripts/build-offline-manifest.mjs'], env);
 } catch (error) {

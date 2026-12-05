@@ -499,6 +499,7 @@ export function SettingsView() {
               >
                 {sectionLabels.directory}
               </Link>
+              <button type="button" onClick={()=>window.location.assign('/?progressive=1')} className="inline-flex min-h-11 items-center rounded-lg font-medium text-[#286652] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#D6B981] dark:focus-visible:ring-[#D6B981]">{locale==='ar'?'بدء القراءة التدريجي (تجريبي)':locale==='fr'?'Démarrage progressif (expérimental)':'Progressive startup (experimental)'}</button>
               <Link href="/read-preview" prefetch={false} className="inline-flex min-h-11 items-center rounded-lg font-medium text-[#286652] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#D6B981] dark:focus-visible:ring-[#D6B981]">{locale==='ar'?'معاينة القارئ السريع (عبر الإنترنت)':locale==='fr'?'Lecteur rapide (aperçu en ligne)':'Progressive reader (online preview)'}</Link>
             </div>
           </div>

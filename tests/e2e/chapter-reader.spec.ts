@@ -10,7 +10,7 @@ async function choose(page:Page,id:string){
  await page.getByRole('searchbox',{name:'Choose a Surah'}).fill(id);
  await page.getByRole('button',{name:'Jump to ayah '+id,exact:true}).click();
 }
-test('immersive chapter mode reads and bookmarks before full corpus is requested; Saved upgrades explicitly',async({page})=>{
+test('immersive chapter mode reads and bookmarks before full corpus is requested; Saved stays chapter-scoped',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  const paths:string[]=[];const errors:string[]=[];
  page.on('request',r=>paths.push(new URL(r.url()).pathname));
@@ -29,7 +29,7 @@ test('immersive chapter mode reads and bookmarks before full corpus is requested
  expect(paths.some(p=>p.includes('/chapters/ar/2-'))).toBe(true);
  await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Saved',exact:true}).click();
  await expect(page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Saved',exact:true})).toHaveAttribute('aria-current','page');
- expect(paths.filter(p=>whole.test(p))).toHaveLength(3);
+ expect(paths.filter(p=>whole.test(p))).toEqual([]);
  await expect(page.locator('main article').first()).toContainText('2:1');
  await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Read',exact:true}).click();
  await expect(selector(page)).toContainText('2:1');

@@ -14,13 +14,13 @@
     "clean": "next clean",
     "test:content": "node --test tests/content/*.test.mjs",
     "test:unit": "tsx --test tests/unit/*.test.ts",
-    "predev": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "prebuild": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "pretypecheck": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "prelint": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "pretest": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "pretest:unit": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs",
-    "pretest:content": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs"
+    "predev": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "prebuild": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "pretypecheck": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "prelint": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "pretest": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "pretest:unit": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs",
+    "pretest:content": "node scripts/build-reader-packs.mjs && node scripts/build-study-manifest.mjs && node scripts/build-reader-chapters.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.1",

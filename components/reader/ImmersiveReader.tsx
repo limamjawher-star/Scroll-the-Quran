@@ -17,7 +17,9 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { useAyati } from '@/components/providers/AyatiProvider';
-import type { ArabicFontScale } from '@/lib/storage/types';
+import type { AyahRecord, SurahMetadata } from '@/lib/quran/types';
+import type { Locale, Dictionary } from '@/lib/i18n/types';
+import type { ArabicFontScale, AyatiLocalSnapshot } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
@@ -166,7 +168,7 @@ export function ImmersiveReader() {
   }, [activeAyahNumber, scrollToAyahNumber, studyOpen, surahPickerOpen, preferencesOpen]);
 
   const [copyError,setCopyError]=useState(false);
-  const handleCopyReference = async (ayahId: string) => {
+  const handleCopyReference = useCallback(async (ayahId: string) => {
     const label = `${surah.localizedName[locale]} (${ayahId}) — AYATI`;
     setCopyError(false);
     try {
@@ -177,7 +179,7 @@ export function ImmersiveReader() {
     } catch {
       setCopyError(true);
     }
-  };
+  },[surah,locale]);
 
   const preferenceLabel=locale==='ar'?'تفضيلات القراءة':locale==='fr'?'Préférences de lecture':'Reading preferences';
 
@@ -357,6 +359,34 @@ export function ImmersiveReader() {
                 data-ayah-id={ayah.id}
                 className="ayati-reader-article relative flex snap-start flex-col items-center justify-center px-5 py-8 sm:px-14 md:px-20 lg:px-24"
               >
+                <VerseBody ayah={ayah} surah={surah} locale={locale} t={t} preferences={snapshot.preferences} bookmarked={bookmarked} hasReflection={hasReflection} isCopied={isCopied} openDeepStudy={openDeepStudy} toggleBookmark={toggleBookmark} scrollToAyahNumber={scrollToAyahNumber} handleCopyReference={handleCopyReference}/>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Docked Deep Study Split-Pane */}
+      <ReadingPreferences open={preferencesOpen} onClose={()=>setPreferencesOpen(false)} />
+      <DeepStudyDesktopDock />
+
+      {/* Surah Selection Sheet */}
+      <SurahPickerSheet
+        open={surahPickerOpen}
+        onClose={() => setSurahPickerOpen(false)}
+      />
+    </div>
+  );
+}
+
+type VerseBodyProps={
+  ayah:AyahRecord;surah:SurahMetadata;locale:Locale;t:Dictionary;
+  preferences:AyatiLocalSnapshot['preferences'];bookmarked:boolean;hasReflection:boolean;isCopied:boolean;
+  openDeepStudy:(id:string,tab:'tafsir'|'reflect')=>void;toggleBookmark:(ayah:AyahRecord)=>void;
+  scrollToAyahNumber:(n:number)=>void;handleCopyReference:(id:string)=>Promise<void>;
+};
+const VerseBody=React.memo(function VerseBody({ayah,surah,locale,t,preferences,bookmarked,hasReflection,isCopied,openDeepStudy,toggleBookmark,scrollToAyahNumber,handleCopyReference}:VerseBodyProps){
+ return <>
                 <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
                   {/* Quiet Unboxed Structural Reference (Zero-Pill Discipline) */}
                   <div className="mb-5 flex flex-wrap items-center justify-center gap-2 text-xs font-medium tracking-wide text-[#5B6D66] dark:text-[#96A49E]">
@@ -364,9 +394,9 @@ export function ImmersiveReader() {
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">
                       {t.reader.ayahLabel} {ayah.ayahNumber} {t.reader.ofLabel}{' '}
-                      {ayahs.length}
+                      {surah.totalAyahCount}
                     </span>
-                    {!snapshot.preferences.focusMode && (
+                    {!preferences.focusMode && (
                       <>
                         <span aria-hidden="true">·</span>
                         <span>
@@ -384,7 +414,7 @@ export function ImmersiveReader() {
                     translate="no"
                     className={cn(
                       'quran-script w-full text-center font-normal text-[#102C26] dark:text-[#F6F2E7]',
-                      ARABIC_SCALE_CLASSES[snapshot.preferences.arabicFontScale]
+                      ARABIC_SCALE_CLASSES[preferences.arabicFontScale]
                     )}
                   >
                     {ayah.arabicText}
@@ -459,7 +489,7 @@ export function ImmersiveReader() {
                   </div>
 
                   {/* Subtle Next Ayah Advance Cue */}
-                  {(ayah.ayahNumber < ayahs.length || surah.number < 114) && (
+                  {(ayah.ayahNumber < surah.totalAyahCount || surah.number < 114) && (
                     <button
                       type="button"
                       onClick={() => scrollToAyahNumber(ayah.ayahNumber + 1)}
@@ -523,21 +553,5 @@ export function ImmersiveReader() {
                     )}
                   </button>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Desktop Docked Deep Study Split-Pane */}
-      <ReadingPreferences open={preferencesOpen} onClose={()=>setPreferencesOpen(false)} />
-      <DeepStudyDesktopDock />
-
-      {/* Surah Selection Sheet */}
-      <SurahPickerSheet
-        open={surahPickerOpen}
-        onClose={() => setSurahPickerOpen(false)}
-      />
-    </div>
-  );
-}
+ </>;
+});

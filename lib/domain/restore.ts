@@ -93,6 +93,14 @@ export function parseRestoreFile(text:string,adapter:QuranContentAdapter):Restor
  return {progress,bookmarks,reflections,planEnrollments,library:{plans,reviews,collections}};
 }
 
+// Object property insertion order is not a semantic change in a JSON backup.
+function canonicalJson(value:unknown):string{
+ return JSON.stringify(value,(_key,v:unknown)=>{
+  if(!v||typeof v!=='object'||Array.isArray(v))return v;
+  const row=v as Record<string,unknown>;
+  return Object.fromEntries(Object.keys(row).sort().map(k=>[k,row[k]]));
+ });
+}
 export function previewRestore(base:AyatiLocalSnapshot,incoming:RestoreData,choice:ConflictChoice):RestorePreview{
  const conflicts:RestoreConflict[]=[];
  const merge=<T>(local:T[],remote:T[],key:(r:T)=>string,kind:RestoreConflict['kind']):T[]=>{
@@ -100,7 +108,7 @@ export function previewRestore(base:AyatiLocalSnapshot,incoming:RestoreData,choi
   for(const row of remote){
    const id=key(row),old=map.get(id);
    if(old===undefined)map.set(id,row);
-   else if(JSON.stringify(old)!==JSON.stringify(row)){
+   else if(canonicalJson(old)!==canonicalJson(row)){
     conflicts.push({kind,key:id});if(choice==='incoming')map.set(id,row);
    }
   }

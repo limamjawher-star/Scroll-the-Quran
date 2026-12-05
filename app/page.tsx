@@ -1,10 +1,2 @@
-import { AyatiProvider } from '@/components/providers/AyatiProvider';
-import { AppShell } from '@/components/layout/AppShell';
-
-export default function HomePage() {
-  return (
-    <AyatiProvider>
-      <AppShell />
-    </AyatiProvider>
-  );
-}
+import {ReaderBootstrap} from '@/components/providers/ReaderBootstrap';
+export default function HomePage(){return <ReaderBootstrap/>;}

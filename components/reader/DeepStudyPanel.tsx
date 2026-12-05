@@ -5,7 +5,8 @@ import { X } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { DeepStudyContent } from './DeepStudyContent';
+import dynamic from 'next/dynamic';
+const DeepStudyContent = dynamic(() => import('./DeepStudyContent').then(m=>m.DeepStudyContent),{loading:()=> <div role="status" aria-label="Loading" className="mx-auto my-8 h-2 w-24 rounded-full bg-[#D8D1BE]"/>});
 
 /**
  * Mobile & Tablet bottom sheet for Deep Study.

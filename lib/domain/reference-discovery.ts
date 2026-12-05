@@ -1,10 +1,12 @@
 import {normalizeSearch} from '../quran/runtime-provider';
 import {referenceCatalog,type ReferenceSource} from '../quran/reference-catalog';
-import type {TopicId} from './discovery';
+import type {TopicId,SearchLanguage} from './discovery';
 
 /** undefined means complete textual search is required; [] is a valid empty reference result. */
-export function referenceDiscovery(source:ReferenceSource,query:string,topic?:TopicId):string[]|undefined{
+export function referenceDiscovery(source:ReferenceSource,query:string,topic?:TopicId,language:SearchLanguage='all'):string[]|undefined{
  if(topic)return undefined;
+ const raw=query.trim().replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6f0));
+ if(raw&&language!=='all'&&!/^(?:\d+(?::\d+)?|(?:juz|جزء)\s+\d+)$/i.test(raw))return undefined;
  const q=normalizeSearch(query);
  const refs=referenceCatalog(source);
  if(!query.trim())return refs.listReferences().map(a=>a.id);

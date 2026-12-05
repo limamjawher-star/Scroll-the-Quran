@@ -42,7 +42,7 @@ export function DiscoverView() {
   const [topic, setTopic] = useState<TopicId | undefined>();
   const [language, setLanguage] = useState<SearchLanguage>('all');
   const deferredQuery = useDeferredValue(query);
-  const referenceIds=useMemo(()=>referenceDiscovery(adapter,deferredQuery,topic),[adapter,deferredQuery,topic]);
+  const referenceIds=useMemo(()=>referenceDiscovery(adapter,deferredQuery,topic,language),[adapter,deferredQuery,topic,language]);
   const search=useCompleteSearch(referenceIds===undefined);
   const results=useMemo(()=>referenceIds===undefined&&search.adapter?discoverAyahs(search.adapter,deferredQuery,language,topic):undefined,[referenceIds,search.adapter,deferredQuery,language,topic]);
   const total=referenceIds?.length??results?.length;

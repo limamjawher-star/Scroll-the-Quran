@@ -35,7 +35,7 @@ test('Saved, review reveal and Journey remain chapter-scoped; exact and full lex
  await practice.getByLabel('Ayah reference').fill('114:6');
  await practice.getByRole('button',{name:'Add to review',exact:true}).click();
  await expect(practice.getByText('Due for review: 2')).toBeVisible();
- await practice.getByRole('button',{name:'Remove review 1:1',exact:true}).evaluate(el=>{el.closest('details')!.open=true;});
+ await practice.locator('details > summary').click();
  await practice.getByRole('button',{name:'Remove review 1:1',exact:true}).click();
  await practice.getByRole('button',{name:'Reveal ayah',exact:true}).click();
  await expect(practice.locator('[lang="ar"]')).toHaveText(arabic.ayahs.at(-1)!.arabicText);

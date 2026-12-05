@@ -11,6 +11,7 @@ import {
 import { useAyati } from '@/components/providers/AyatiProvider';
 import { QuranSourceCredit, VerseTranslation } from '@/components/reader/VerseTranslation';
 import { cn } from '@/lib/utils';
+import { SourceStudyAssistant } from './SourceStudyAssistant';
 import { discoverAyahs, readingSuggestions, TOPICS, type TopicId, type SearchLanguage } from '@/lib/domain/discovery';
 
 export function DiscoverView() {
@@ -56,6 +57,7 @@ export function DiscoverView() {
         </p>
       </header>
 
+      <SourceStudyAssistant />
       {!query&&!topic&&<section className="mt-6 grid gap-3 sm:grid-cols-2">
         <button type="button" onClick={()=>jumpToAyah(suggestions.current.id,false)} className="rounded-3xl bg-[#102C26] p-5 text-start text-[#F7F4EB]"><span className="text-xs text-[#D6B981]">{labels.resume}</span><span className="mt-2 block text-lg font-semibold">{adapter.getSurah(suggestions.current.surahNumber)?.localizedName[locale]} · {suggestions.current.id}</span><ArrowUpRight className="mt-3 h-4 w-4"/></button>
         {suggestions.bookmark&&<button type="button" onClick={()=>jumpToAyah(suggestions.bookmark!.id,false)} className="ayati-surface rounded-3xl p-5 text-start"><span className="text-xs opacity-75">{labels.saved}</span><span className="mt-2 block text-lg font-semibold">{suggestions.bookmark.id}</span><Bookmark className="mt-3 h-4 w-4"/></button>}

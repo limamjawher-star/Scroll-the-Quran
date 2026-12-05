@@ -39,7 +39,7 @@ export function ProgressiveStartup(){
    document.documentElement.dir=preferences.locale==='ar'?'rtl':'ltr';
    document.documentElement.classList.toggle('dark',preferences.theme==='dark'||(preferences.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));
    setStage({kind:'early',passage});
-  }).catch(()=>{if(active)setStage({kind:'fallback'});}).finally(()=>window.clearTimeout(timer));
+  }).catch(()=>{if(active&&!controller.signal.aborted)setStage({kind:'fallback'});}).finally(()=>window.clearTimeout(timer));
   return()=>{active=false;window.clearTimeout(timer);controller.abort();};
  },[]);
  useEffect(()=>{

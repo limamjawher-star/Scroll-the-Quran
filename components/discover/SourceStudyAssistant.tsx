@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect,useState } from 'react';
 import { BookOpenText, ChevronDown } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import {
   retrieveStudySources,
   type StudyLanguage,
@@ -12,15 +12,50 @@ import {
 import { QuranSourceCreditDisplay } from '@/components/reader/VerseTranslation';
 import { TafsirStudy } from '@/components/reader/TafsirStudy';
 import { TRANSLATION_EDITIONS } from '@/lib/quran/source-info';
+import {isChapterContent} from '@/lib/quran/chapter-reader-content';
+import {normalizeSearch} from '@/lib/quran/runtime-provider';
+import {referenceCatalog} from '@/lib/quran/reference-catalog';
+import {loadVerseSelection} from '@/lib/quran/load-verse-selection';
+import {VerifiedContentStatus} from '@/components/ui/VerifiedContentStatus';
 import { cn } from '@/lib/utils';
 
 export function SourceStudyAssistant() {
-  const { adapter, locale, jumpToAyah } = useAyati();
+  const { adapter, repository, locale, jumpToAyah } = useReaderAyati();
   const [expanded, setExpanded] = useState(false);
   const [mode, setMode] = useState<StudyMode>('reference');
   const [language, setLanguage] = useState<StudyLanguage>(locale);
   const [input, setInput] = useState('');
-  const [result, setResult] = useState<StudyResult | null>(null);
+  const [request,setRequest]=useState<{mode:StudyMode;input:string;language:StudyLanguage}>();
+  const [settled,setSettled]=useState<{request:NonNullable<typeof request>;result?:StudyResult}>();
+  const result=settled?.request===request?settled?.result:null;
+  const failed=!!request&&settled?.request===request&&!result;
+  useEffect(()=>{
+    if(!request)return;
+    const controller=new AbortController();let active=true;
+    const timer=window.setTimeout(()=>{controller.abort();if(active)setSettled({request});},60000);
+    const run=async():Promise<StudyResult>=>{
+      if(!isChapterContent(adapter))return retrieveStudySources(adapter,request.mode,request.input,request.language);
+      const invalid:StudyResult={status:'invalid',matches:[],total:0};
+      const query=normalizeSearch(request.input);
+      if(request.input.length>160||!query)return invalid;
+      if(request.mode==='reference'){
+        const match=/^([1-9]\\d{0,2})\\s*:\\s*([1-9]\\d{0,2})$/.exec(query);
+        if(!match)return invalid;
+        const id=match[1]+':'+match[2];
+        if(!referenceCatalog(adapter).getReference(id))return {status:'empty',matches:[],total:0};
+        const rows=await loadVerseSelection(adapter,repository,[id],controller.signal);
+        const ayah=rows.get(id);
+        if(!ayah)throw Error('Verified verse unavailable');
+        return {status:'found',matches:[ayah],total:1};
+      }
+      if(query.length<2||!/[\\p{L}]/u.test(query))return invalid;
+      if(!repository)throw Error('Complete search unavailable');
+      const complete=await repository.getCompleteAdapter(controller.signal);
+      return retrieveStudySources(complete,request.mode,request.input,request.language);
+    };
+    void run().then(result=>{if(active&&!controller.signal.aborted)setSettled({request,result});}).catch(()=>{if(active&&!controller.signal.aborted)setSettled({request});}).finally(()=>window.clearTimeout(timer));
+    return()=>{active=false;controller.abort();window.clearTimeout(timer);};
+  },[request,adapter,repository]);
   const [commentary, setCommentary] = useState<string | null>(null);
 
   const labels = {
@@ -92,7 +127,7 @@ export function SourceStudyAssistant() {
 
   const reset = () => {
     setInput('');
-    setResult(null);
+    setRequest(undefined);
     setCommentary(null);
   };
 
@@ -144,7 +179,7 @@ export function SourceStudyAssistant() {
             onSubmit={(e) => {
               e.preventDefault();
               setCommentary(null);
-              setResult(retrieveStudySources(adapter, mode, input, language));
+              setRequest({mode,input,language});
             }}
           >
             <div className="flex flex-wrap gap-2" role="group" aria-label={labels.title}>
@@ -174,7 +209,7 @@ export function SourceStudyAssistant() {
                   value={language}
                   onChange={(e) => {
                     setLanguage(e.target.value as StudyLanguage);
-                    setResult(null);
+                    setRequest(undefined);
                     setCommentary(null);
                   }}
                   className="ayati-select mt-1 block min-h-11 w-full rounded-xl border px-3 text-sm"
@@ -193,7 +228,7 @@ export function SourceStudyAssistant() {
                   value={input}
                   onChange={(e) => {
                     setInput(e.target.value);
-                    setResult(null);
+                    setRequest(undefined);
                     setCommentary(null);
                   }}
                   placeholder={
@@ -223,6 +258,7 @@ export function SourceStudyAssistant() {
             </div>
           </form>
 
+          {request&&!result&&<VerifiedContentStatus error={failed} retry={()=>setRequest({...request})}/>}
           {result && (
             <div className="space-y-4 border-t border-[#E6DFCD] pt-4 dark:border-[#29322D]" data-testid="study-results">
               <p

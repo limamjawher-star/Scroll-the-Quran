@@ -1,10 +1,11 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, Check } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useAyati } from '@/components/providers/AyatiProvider';
-import { getLocalDateKey, calculatePlanProgressPercent } from '@/lib/domain/journey';
+import { getLocalDateKey } from '@/lib/domain/journey';
 import { cn } from '@/lib/utils';
+import { ReadingPlans } from './ReadingPlans';
 import { goalSuggestion, readingSuggestions } from '@/lib/domain/discovery';
 
 const GOAL_OPTIONS = [3, 5, 10, 20] as const;
@@ -19,11 +20,9 @@ export function JourneyView() {
     dailyGoalPercent,
     currentStreak,
     updatePreferences,
-    startOrAdvancePlan,
     selectSurah,
   } = useAyati();
 
-  const plans = adapter.listReadingPlans();
   const goalReached = todayReadCount >= snapshot.preferences.dailyAyahGoal;
   const weekly=Array.from({length:7},(_,i)=>{const date=new Date();date.setDate(date.getDate()-6+i);const key=getLocalDateKey(date);return {key,label:new Intl.DateTimeFormat(locale,{weekday:'short'}).format(date),count:snapshot.progress.dailyHistory[key]?.length??0};});
   const weekLabel=locale==='ar'?'آخر ٧ أيام':locale==='fr'?'Les 7 derniers jours':'Last 7 days';
@@ -158,158 +157,7 @@ export function JourneyView() {
         <div className="flex items-center justify-between gap-3"><h2 className="text-sm font-semibold">{weekLabel}</h2><span className="text-xs text-[#5B6D66] dark:text-[#96A49E]">{weekly.reduce((sum,d)=>sum+d.count,0)} {t.journey.ayahsUnit}</span></div>
         <div className="mt-5 grid grid-cols-7 gap-2">{weekly.map(d=><div key={d.key} className="flex min-w-0 flex-col items-center gap-2" aria-label={d.label+': '+d.count}><span className="text-xs tabular-nums">{d.count}</span><div className="flex h-16 w-full max-w-10 items-end overflow-hidden rounded-lg bg-[#EFECE1] dark:bg-[#303A34]"><div className="w-full rounded-md bg-[#286652] dark:bg-[#D6B981]" style={{height:(d.count/maxDay*100)+'%'}}/></div><span className="truncate text-[10px] text-[#5B6D66] dark:text-[#96A49E]">{d.label}</span></div>)}</div>
       </section>
-      {/* Structured Reading Plans */}
-      <section aria-label={t.journey.plansHeading} className="space-y-5">
-        <div className="space-y-1">
-          <h2 className="text-xl font-semibold tracking-tight text-[#102C26] dark:text-[#F7F4EB]">
-            {t.journey.plansHeading}
-          </h2>
-          <p className="text-sm text-[#54665F] dark:text-[#9AA8A2]">
-            {t.journey.plansSubtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {plans.map((plan) => {
-            const enrollment = snapshot.planEnrollments.find(
-              (e) => e.planId === plan.id
-            );
-            const completed = enrollment?.completedSessions ?? 0;
-            const percent = calculatePlanProgressPercent(
-              enrollment,
-              plan.totalSessions
-            );
-            const isComplete = completed >= plan.totalSessions;
-            const targetSurah =
-              plan.surahNumbers[completed % plan.surahNumbers.length] ?? 1;
-
-            return (
-              <article
-                key={plan.id}
-                className="flex flex-col justify-between ayati-surface rounded-2xl p-6 dark:border-[#28312D] dark:bg-[#1B211E]"
-              >
-                <div>
-                  <p className="text-xs font-medium text-[#5B6D66] dark:text-[#96A49E]">
-                    <span className="tabular-nums">{plan.totalSessions}</span>{' '}
-                    {t.journey.daysUnit}
-                    <span aria-hidden="true"> · </span>
-                    <span className="tabular-nums">
-                      ~{plan.estimatedMinutesPerDay} min
-                    </span>
-                  </p>
-
-                  <h3 className="mt-2 text-base font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-                    {plan.title[locale]}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[#4D5E58] dark:text-[#A4B2AC]">
-                    {plan.description[locale]}
-                  </p>
-
-                  {/* Progress Bar */}
-                  <div className="mt-5 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs tabular-nums text-[#5B6D66] dark:text-[#96A49E]">
-                      <span>
-                        {completed} / {plan.totalSessions}{' '}
-                        {t.journey.dayProgress}
-                      </span>
-                      <span>{percent}%</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8E2D2] dark:bg-[#27302C]">
-                      <div
-                        className="h-full rounded-full bg-[#286652] transition-[width] duration-300 dark:bg-[#D6B981]"
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#EAE4D4] pt-4 dark:border-[#262E2A]">
-                  <button
-                    type="button"
-                    onClick={() => selectSurah(targetSurah, 1)}
-                    className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#102C26] px-4 py-2 text-xs font-semibold text-[#F7F4EB] transition-colors hover:bg-[#286652] whitespace-nowrap shrink-0 dark:bg-[#D6B981] dark:text-[#102C26] dark:hover:bg-[#E2CA99]"
-                  >
-                    <span>
-                      {enrollment ? t.journey.resumePlan : t.journey.startPlan}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-
-                  {!isComplete ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        startOrAdvancePlan(plan.id, plan.totalSessions)
-                      }
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#D8D1BE] px-3.5 py-2 text-xs font-semibold text-[#102C26] transition-colors hover:bg-[#EFECE1] whitespace-nowrap shrink-0 dark:border-[#2E3833] dark:text-[#F2EFE6] dark:hover:bg-[#242C28]"
-                    >
-                      +1
-                    </button>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#286652] dark:text-[#D6B981]">
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      {t.journey.completedLabel}
-                    </span>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Transparent Freemium Model Preview (Zero Active Payments in Phase 1) */}
-      <section
-        aria-label={t.journey.plusHeading}
-        className="ayati-surface rounded-3xl p-6 sm:p-8 dark:border-[#28312D] dark:bg-[#1B211E]"
-      >
-        <div className="max-w-2xl space-y-1.5">
-          <h2 className="text-lg font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-            {t.journey.plusHeading}
-          </h2>
-          <p className="text-sm text-[#54665F] dark:text-[#9AA8A2]">
-            {t.journey.plusSubtitle}
-          </p>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="space-y-3 border-t border-[#E6E0CE] pt-4 dark:border-[#28312D]">
-            <div className="flex items-baseline justify-between">
-              <h3 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-                {t.journey.freeTierTitle}
-              </h3>
-              <span className="text-xs font-semibold tabular-nums text-[#286652] dark:text-[#D6B981]">
-                $0
-              </span>
-            </div>
-            <ul className="space-y-2 text-sm text-[#455650] dark:text-[#AEBBB5]">
-              <li>Complete Quran reading & vertical scroll flow</li>
-              <li>Verified translations, essential tafsir & recitations</li>
-              <li>Bookmarks, private reflections, progress & basic plans</li>
-            </ul>
-          </div>
-
-          <div className="space-y-3 border-t border-[#E6E0CE] pt-4 dark:border-[#28312D]">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-                {t.journey.plusTierTitle}
-              </h3>
-              <span className="text-xs font-medium tabular-nums text-[#5B6D66] dark:text-[#96A49E]">
-                {t.journey.plusPriceMonthly} · {t.journey.plusPriceAnnual}
-              </span>
-            </div>
-            <ul className="space-y-2 text-sm text-[#455650] dark:text-[#AEBBB5]">
-              <li>Advanced memorization & Arabic vocabulary revision</li>
-              <li>Personalized study journeys & advanced study notebooks</li>
-              <li>Optional source-grounded AI discovery (strictly verified)</li>
-            </ul>
-            <p className="pt-1 text-xs text-[#6B7B75] dark:text-[#8E9D96]">
-              {t.journey.plusComingSoon} · {t.journey.freeAlwaysNote}
-            </p>
-          </div>
-        </div>
-      </section>
+      <ReadingPlans />
     </div>
   );
 }

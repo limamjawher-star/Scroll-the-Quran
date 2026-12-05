@@ -1,3 +1,4 @@
+import { emptyLibrary, sanitizeLibrary } from '../domain/library';
 import type {
   AyatiLocalSnapshot,
   ReadingPlanEnrollment,
@@ -43,6 +44,7 @@ export function createDefaultSnapshot(nowIso = new Date().toISOString()): AyatiL
     bookmarks: [],
     reflections: [],
     planEnrollments: [],
+    library: emptyLibrary(),
   };
 }
 
@@ -77,6 +79,7 @@ export function sanitizeSnapshot(raw: unknown): AyatiLocalSnapshot {
 
   return {
     schemaVersion: 2,
+    library: sanitizeLibrary(candidate.library),
     preferences: {
       ...fallback.preferences,
       ...(candidate.preferences ?? {}),

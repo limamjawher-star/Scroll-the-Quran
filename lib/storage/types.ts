@@ -1,3 +1,4 @@
+import type { LibraryState } from '../domain/library';
 import type { Locale } from '../i18n/types';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
@@ -57,6 +58,7 @@ export interface ReadingPlanEnrollment {
 
 export interface AyatiLocalSnapshot {
   schemaVersion: number;
+  library?: LibraryState;
   preferences: UserPreferences;
   progress: ReadingProgress;
   bookmarks: SavedAyah[];

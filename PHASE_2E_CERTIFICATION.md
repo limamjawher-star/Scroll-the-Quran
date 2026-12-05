@@ -1,7 +1,0 @@
-# AYATI Phase 2E — Certification and performance
-
-Baseline (Phase 2D CI run 47419682841): main route 1.33 MB, first-load JS 1.43 MB, shared JS 103 KB, compiled offline assets 6,971,203 bytes, 43 offline resources. These are Next.js build-reported values, not measured network timing.
-
-Changes: lazy-load four secondary views, defer normalized search index creation until a text query, paginate search to 18 results, defer interactive search updates, replace linear viewport-article lookup with binary search (at most nine probes for a 286-ayah surah), index bookmarks/reflections, correct false clipboard success feedback, restore modal keyboard focus, contain tab navigation and respect reduced motion. Content source files and generated data bundles must remain byte-identical. No new infrastructure.
-
-Verification: run npm ci, npm test, npm run typecheck, npm run lint, npm run build, and Playwright tests on production build. Compare the reported initial JS and offline asset metrics, verify offline navigation and persistence, exact content and focus behavior. No claim of measured LCP or real-device battery improvement. Reader still renders the current surah; full virtualized rendering and per-language corpus chunking are future performance work. Physical-device PWA installation, two-deployment update verification, commercial recitation rights, full audible playback certification, embedded tafsir and word-study rights remain open. Technical tests do not replace qualified religious review.

@@ -1,3 +1,0 @@
-import {ImageResponse} from 'next/og';
-// Brand-only preview avoids truncating or rendering sacred Arabic text in a social thumbnail.
-export function GET(){return new ImageResponse(<div style={{display:'flex',width:'100%',height:'100%',background:'#102C26',color:'#F7F4EB',padding:76,flexDirection:'column',justifyContent:'center',alignItems:'flex-start'}}><div style={{display:'flex',fontSize:30,color:'#D6B981',letterSpacing:8}}>AYATI</div><div style={{display:'flex',fontSize:76,fontWeight:700,marginTop:32}}>Read. Understand. Reflect.</div><div style={{display:'flex',fontSize:30,marginTop:30,color:'#E4DCC6'}}>A quiet Quran reading companion.</div><div style={{display:'flex',height:4,width:125,background:'#D6B981',marginTop:48}}/></div>,{width:1200,height:630});}

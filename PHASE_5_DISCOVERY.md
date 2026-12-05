@@ -1,7 +1,0 @@
-# Phase 5: Local discovery and personalized journeys
-
-Discover includes resume and saved-passage shortcuts, Arabic/English/French search filters and four lexical topic shortcuts. Topic results are literal substring matches against original Tanzil Arabic and the published QuranEnc translations. Arabic matches are normalized for search only, not morphological or scholarly classification. The original verse and translation records remain unchanged and retain attribution. Results can include imperfect lexical matches; this is not an authoritative topical index.
-
-Journey suggests a canonical consecutive reading segment based on the last position and remaining local daily target; it never wraps at the end of the Quran. Suggestions reflect visited-ayah activity, not verified comprehension or spiritual merit. Daily goal suggestions require at least three active days among seven previous completed calendar days, use average unique daily visits including inactive days, and select the closest of 3/5/10/20. No automatic preference changes. No AI, private reflection processing, sensitive profiling or external personalization requests. Existing reading plans remain for Phase 6 refinement.
-
-Phase 5 developed independently from the Phase 3 main baseline while Phase 4 verification was in progress. Merge order and combined regression must be verified. Tests cover literal topic matches, reference navigation, daily target boundaries, saved references, insufficient history, and mobile filter/reading navigation. No paid services.

@@ -1,9 +1,0 @@
-# Phase 6 — Reading plans, memorization and personal library
-
-The 30-session completion plan follows canonical Tanzil juz boundaries. The 60/90-session variants partition the same ordered 6236 ayah references without omission or duplication; sessions are balanced by verse count, not time or text length. The seven-session introduction covers seven specified short surahs. Progress is explicit self-confirmation after opening a session; repeated or out-of-order actions cannot increment progress. Existing plan records are retained in local export rather than converted into confirmed sessions. Reader visit statistics remain navigation-based and are not proof of reading or understanding.
-
-Memorization practice hides the complete verse until the learner reveals the unchanged original Quran text, then uses self-assessed recall ratings. Again/difficult schedules next-day review; recalled advances through bounded 2/4/7/14/30-day intervals. No speech recognition, scoring of recitation, or certification of memorization. No private audio or AI calls.
-
-Custom collections group existing bookmarks independently of their built-in category. Removing a collection preserves the original bookmark. Removing a bookmark removes its custom memberships but does not silently delete its review schedule. Reflections can be searched by text/reference/surah and sorted by update date; deletion requires explicit confirmation. All features remain local, exportable and included in existing reset behavior. The additive state uses schema 2 and does not erase genuine prior reading activity or old plan records.
-
-CI gates: existing content regeneration, unit tests, TypeScript/lint, production build and combined browser regression including persistence. No changes to religious text or source datasets. Commercial content clearance and independent scholarly review remain outstanding.

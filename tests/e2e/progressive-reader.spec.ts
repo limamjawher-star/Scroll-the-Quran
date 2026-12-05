@@ -31,7 +31,8 @@ test('progressive preview resumes or opens a direct ayah, loads only selected ch
  expect(paths.some(p=>/^\/data\/reader\/(arabic|english|french)-/.test(p))).toBe(false);
  await expect(page.getByRole('link',{name:'Open full reader'})).toHaveAttribute('href','/?ayah=2%3A255');
  await page.getByRole('link',{name:'Open full reader'}).click();
- await expect(page.locator('article[data-ayah-id="2:255"]')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Select Surah',exact:true})).toContainText('2:255');
+ await expect(page.locator('article[data-ayah-id="2:255"] [lang="ar"]')).toHaveText(arabic.ayahs[index].arabicText);
 });
 test('tampered chapter fails closed and retry restores authentic direct verse',async({page})=>{
  let corrupt=true;
@@ -41,9 +42,11 @@ test('tampered chapter fails closed and retry restores authentic direct verse',a
   await route.fulfill({response,body});
  });
  await page.goto('/read-preview?ayah=2:255');
- await expect(page.getByRole('alert')).toContainText('No unverified text is shown');
+ await expect(page.getByRole('main').getByRole('alert')).toContainText('No unverified text is shown');
  await expect(page.locator('[data-preview-ayah]')).toHaveCount(0);
  corrupt=false;
  await page.getByRole('button',{name:'Try again',exact:true}).click();
  await expect(page.locator('[data-preview-ayah]')).toHaveAttribute('data-preview-ayah','2:255');
+ await expect(page.locator('[data-preview-ayah] p[lang="ar"]')).toHaveText(arabic.ayahs.find(a=>a.id==='2:255')!.arabicText);
+ await expect(page.getByRole('main').getByRole('alert')).toHaveCount(0);
 });

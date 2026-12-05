@@ -23,7 +23,7 @@ import type { ArabicFontScale, AyatiLocalSnapshot } from '@/lib/storage/types';
 import { cn } from '@/lib/utils';
 import { SurahPickerSheet } from './SurahPickerSheet';
 import { DeepStudyDesktopDock } from './DeepStudyPanel';
-import { QuranSourceCredit, VerseTranslation } from './VerseTranslation';
+import { QuranSourceCreditDisplay, VerseTranslationDisplay } from './VerseTranslation';
 import dynamic from 'next/dynamic';
 const RecitationPanel = dynamic(() => import('./RecitationPanel').then(m=>m.RecitationPanel));
 import { ReadingPreferences } from './ReadingPreferences';
@@ -420,8 +420,8 @@ const VerseBody=React.memo(function VerseBody({ayah,surah,locale,t,preferences,b
                     {ayah.arabicText}
                   </p>
 
-                  <VerseTranslation ayah={ayah} className="mt-7 max-w-xl font-serif text-base leading-[1.75] text-[#3B4C46] dark:text-[#BAC6C0] sm:text-lg" />
-                  <div className="mt-4"><QuranSourceCredit /></div>
+                  <VerseTranslationDisplay locale={locale} preferences={preferences} ayah={ayah} className="mt-7 max-w-xl font-serif text-base leading-[1.75] text-[#3B4C46] dark:text-[#BAC6C0] sm:text-lg" />
+                  <div className="mt-4"><QuranSourceCreditDisplay locale={locale} /></div>
 
                   {/* Primary Calm Study Trigger — Tap to Understand (Scroll the Bible signature) */}
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-2">

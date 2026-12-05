@@ -55,7 +55,7 @@ export function SurahPickerSheet({ open, onClose }: SurahPickerSheetProps) {
         {exact && <button type="button" className="w-full rounded-xl bg-[#286652] p-3 text-white" onClick={()=>{selectSurah(exact.surahNumber,exact.ayahNumber);onClose();}}>{jumpLabel} {exact.id}</button>}
         <label className="flex items-center justify-between gap-3 text-sm">
           {t.reader.juzLabel}
-          <select className="min-h-11 rounded-xl border border-[#DDD6C3] bg-transparent px-3" value="" onChange={e=>{if(!e.target.value)return;const target=adapter.getAllAyahs().find(a=>a.juzNumber===Number(e.target.value));if(target){selectSurah(target.surahNumber,target.ayahNumber);onClose();}}}>
+          <select className="min-h-11 rounded-xl border border-[#DDD6C3] bg-transparent px-3" value="" onChange={e=>{if(!e.target.value)return;const target=adapter.searchAyahs('juz '+e.target.value)[0];if(target){selectSurah(target.surahNumber,target.ayahNumber);onClose();}}}>
             <option value="">—</option>
             {Array.from({length:30},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}
           </select>

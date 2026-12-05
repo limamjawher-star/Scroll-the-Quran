@@ -32,9 +32,9 @@ test('custom collections and memorization review survive reload',async({page})=>
  await nav.getByRole('button',{name:'Saved',exact:true}).click();
  await page.getByLabel('Collection name',{exact:true}).fill('Personal reading');
  await page.getByRole('button',{name:'Create collection',exact:true}).click();
- await page.getByLabel('Custom collections',{exact:true}).selectOption('');
+ await page.getByRole('combobox',{name:'Custom collections',exact:true}).selectOption('');
  await page.getByRole('button',{name:'Add or remove from collection Personal reading 1:1',exact:true}).click();
- await page.getByLabel('Custom collections',{exact:true}).selectOption({label:'Personal reading (1)'});
+ await page.getByRole('combobox',{name:'Custom collections',exact:true}).selectOption({label:'Personal reading (1)'});
  await expect(page.locator('main article')).toHaveCount(1);
  await page.getByRole('button',{name:'Add to review',exact:true}).click();
  await page.getByRole('tab',{name:'Practice',exact:true}).click();
@@ -47,7 +47,7 @@ test('custom collections and memorization review survive reload',async({page})=>
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').library?.reviews?.[0]?.reviews??0)).toBe(1);
  await page.reload();
  await nav.getByRole('button',{name:'Saved',exact:true}).click();
- await page.getByLabel('Custom collections',{exact:true}).selectOption({label:'Personal reading (1)'});
+ await page.getByRole('combobox',{name:'Custom collections',exact:true}).selectOption({label:'Personal reading (1)'});
  await expect(page.locator('main article')).toHaveCount(1);
  await page.getByRole('tab',{name:'Practice',exact:true}).click();
  await expect(practice.getByText('Due for review: 0')).toBeVisible();

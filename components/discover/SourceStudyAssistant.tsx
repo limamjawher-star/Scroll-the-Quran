@@ -39,7 +39,7 @@ export function SourceStudyAssistant() {
       const query=normalizeSearch(request.input);
       if(request.input.length>160||!query)return invalid;
       if(request.mode==='reference'){
-        const match=/^([1-9]\\d{0,2})\\s*:\\s*([1-9]\\d{0,2})$/.exec(query);
+        const match=/^([1-9]\d{0,2})\s*:\s*([1-9]\d{0,2})$/.exec(query);
         if(!match)return invalid;
         const id=match[1]+':'+match[2];
         if(!referenceCatalog(adapter).getReference(id))return {status:'empty',matches:[],total:0};
@@ -48,7 +48,7 @@ export function SourceStudyAssistant() {
         if(!ayah)throw Error('Verified verse unavailable');
         return {status:'found',matches:[ayah],total:1};
       }
-      if(query.length<2||!/[\\p{L}]/u.test(query))return invalid;
+      if(query.length<2||!/[\p{L}]/u.test(query))return invalid;
       if(!repository)throw Error('Complete search unavailable');
       const complete=await repository.getCompleteAdapter(controller.signal);
       return retrieveStudySources(complete,request.mode,request.input,request.language);

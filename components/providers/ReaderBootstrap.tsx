@@ -4,6 +4,7 @@ import {AyatiProvider} from './AyatiProvider';
 import {AppShell} from '@/components/layout/AppShell';
 import {BrandMark} from '@/components/ui/BrandMark';
 import {loadReaderAdapter} from '@/lib/quran/load-reader-packs';
+import {recordBootstrapStart} from '@/lib/quran/startup-metrics';
 import type {QuranContentAdapter} from '@/lib/quran/types';
 import type {Locale} from '@/lib/i18n/types';
 
@@ -12,6 +13,7 @@ export function ReaderBootstrap(){
  const [attempt,setAttempt]=useState(0);
  const [locale,setLocale]=useState<Locale>('en');
  useEffect(()=>{
+  recordBootstrapStart();
   const controller=new AbortController();
   const timer=window.setTimeout(()=>controller.abort(),60000);
   // Read only the display language; the full provider hydrates after content verification.
@@ -31,13 +33,13 @@ export function ReaderBootstrap(){
   ar:{loading:'جارٍ تجهيز قارئ القرآن…',description:'التحقق من النص العربي والترجمات المنشورة.',error:'تعذر التحقق من المحتوى أو تنزيله. لن يُعرض محتوى ناقص.',retry:'حاول مرة أخرى'},
  }[locale];
  if(state.adapter)return <AyatiProvider adapter={state.adapter}><AppShell/></AyatiProvider>;
- return <main className="flex min-h-dvh items-center justify-center bg-[#F7F4EB] px-6 text-[#102C26]" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
+ return <main className="flex min-h-dvh items-center justify-center bg-[#F7F4EB] px-6 text-[#102C26] dark:bg-[#161A18] dark:text-[#F2EFE6]" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
   <div className="w-full max-w-sm space-y-5 text-center">
    <div className="flex justify-center"><BrandMark size="md"/></div>
-   <h1 className="font-serif text-3xl">AYATI</h1>
+   <h1 className="font-serif text-3xl tracking-tight">AYATI</h1>
    <p role={state.failed?'alert':'status'} data-testid="reader-bootstrap-status" className="text-sm font-semibold">{state.failed?labels.error:labels.loading}</p>
-   {!state.failed&&<><div aria-hidden="true" className="mx-auto h-1.5 w-24 animate-pulse rounded-full bg-[#286652] motion-reduce:animate-none"/><p className="text-xs opacity-75">{labels.description}</p></>}
-   {state.failed&&<button type="button" onClick={()=>{setState({});setAttempt(v=>v+1);}} className="min-h-11 rounded-xl bg-[#102C26] px-5 text-sm font-semibold text-white">{labels.retry}</button>}
+   {!state.failed&&<><div aria-hidden="true" className="mx-auto h-1.5 w-24 animate-pulse rounded-full bg-[#286652] dark:bg-[#D6B981] motion-reduce:animate-none"/><p className="text-xs text-[#54665F] dark:text-[#9AA8A2]">{labels.description}</p></>}
+   {state.failed&&<button type="button" onClick={()=>{setState({});setAttempt(v=>v+1);}} className="min-h-11 rounded-xl bg-[#102C26] px-5 text-sm font-semibold text-[#F7F4EB] transition-colors hover:bg-[#286652] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:bg-[#D6B981] dark:text-[#102C26] dark:hover:bg-[#E2CA99] dark:focus-visible:ring-[#D6B981]">{labels.retry}</button>}
   </div>
  </main>;
 }

@@ -56,6 +56,21 @@ export interface ReadingPlanEnrollment {
   lastSessionAt: string;
 }
 
+export interface DeletionTombstones {
+  bookmarks: Record<string, string>;
+  reflections: Record<string, string>;
+  reviews: Record<string, string>;
+  collections: Record<string, string>;
+}
+
+export interface PersistenceWriteResult {
+  ok: boolean;
+  indexedDbSaved: boolean;
+  localStorageSaved: boolean;
+  superseded?: boolean;
+  error?: string;
+}
+
 export interface AyatiLocalSnapshot {
   schemaVersion: number;
   library?: LibraryState;
@@ -64,6 +79,7 @@ export interface AyatiLocalSnapshot {
   bookmarks: SavedAyah[];
   reflections: ReflectionEntry[];
   planEnrollments: ReadingPlanEnrollment[];
+  deletions?: DeletionTombstones;
   /** Retained historical development progress; excluded from Quran reading totals. */
   legacyPlaceholderProgress?: ReadingProgress;
   legacyPlaceholderPlans?: ReadingPlanEnrollment[];

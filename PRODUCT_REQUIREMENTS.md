@@ -3,44 +3,40 @@
 ## 1. Product Identity
 - **Name**: AYATI (آياتي)
 - **Tagline**: Read. Understand. Reflect.
-- **Category**: Global B2C micro-SaaS, mobile-first Quran reading, study, and habit-building PWA.
-- **Mission**: Help Muslims replace mindless social media scrolling with meaningful Quran reading, understanding, and reflection.
+- **Category**: Global B2C mobile-first Quran reading, study, and habit-building PWA.
+- **Mission**: Help Muslims replace mindless social media scrolling with calm, meaningful Quran reading, understanding, and reflection.
 
-## 2. Target Audience & Core Principles
-- Everyday Muslim readers seeking a calm, low-friction daily Quran habit (2–15 minutes/day).
-- Readers who want authentic Arabic script alongside clear translations, structured tafsir, and word-by-word exploration without cluttered super-app interfaces.
-- **Zero-Barrier Reading**: Registration is never required before reading the Quran.
-- **Zero-Paywall Scripture**: Complete Quran reading, basic translations, essential tafsir, recitations, bookmarks, progress, and basic reading plans remain permanently free.
-- **Scholarly Integrity**: Zero AI-generated or reconstructed Quranic text, translations, or fabricated tafsir.
+## 2. Core Principles
+- **Zero-Barrier Reading**: Registration is never required to read, search, bookmark, or reflect.
+- **Zero-Paywall Scripture**: Complete Quran reading (`114` surahs / `6,236` ayahs), English/French translations, essential Al-Muyassar tafsir, bookmarks, collections, reading progress, reading plans, and local memorization review remain free regardless of future billing status.
+- **Scholarly Integrity**: Zero AI-generated Quranic text, translations, or fabricated religious commentary. `SourceStudyAssistant` uses deterministic canonical/phrase lookup only.
 
 ## 3. Navigation Architecture
-Primary destinations (4 tabs on mobile bottom bar; rail on tablet; sidebar on desktop):
-1. **Read** — Primary full-viewport vertical ayah reader + Surah picker + Deep Study.
-2. **Discover** — Instant search and theme-based passage exploration (`Mercy`, `Guidance`, `Patience`, `Gratitude`, `Reflection`, `Tranquility`).
-3. **Journey** — Daily reading ring, streak tracking, daily ayah target adjuster, guided reading plans, and transparent Free/Plus comparison.
-4. **Saved** — Bookmarked ayahs with collection organization (`Favorites`, `Deep Study`, `Memorize`) and private reflections journal.
-- **Settings** — Accessible from reader header (mobile) and sidebar utility footer (tablet/desktop): theme, language (`EN`/`AR`/`FR`), Arabic scale, display toggles, onboarding replay, PWA install, source registry, and local data export/reset.
+Primary destinations (mobile bottom bar, tablet rail, desktop sidebar):
+1. **Read** — Full-viewport vertical ayah scroll feed (`ImmersiveReader`), Surah/Juz/ayah picker (`SurahPickerSheet`), reading preferences, gated recitation preview, and Deep Study panel (`Tafsir`, `Word Study`, `Context`, `Reflect`).
+2. **Discover** — Multilingual full-text/reference search (`all`/`ar`/`en`/`fr`), literal lexical topic filters, continue-reading/bookmark shortcuts, and deterministic `SourceStudyAssistant`.
+3. **Journey** — 7-day reading bar chart, adaptive daily goal suggestions, and 4 structured reading plans (`7`, `30`, `60`, `90` days).
+4. **Saved** — Bookmarks with standard & up to `50` custom collections, searchable/sortable private reflections journal, and self-assessed spaced-repetition memorization (`Memorization`).
+- **Settings** — Theme (`Light`, `Midnight`, `System`), language (`EN`/`AR` RTL/`FR`), Arabic font scale, translation language/toggle, focus mode, onboarding replay, PWA install & offline readiness, source registry, local JSON export/restore merge (`RestoreBackupPanel`), staged/disabled cloud backup panel (`CloudBackupPanel`), and links to `/about`, `/quran`, and `/pricing`.
 
-## 4. Functional Requirements (Phase 1 vs. Upcoming Phases)
+## 4. Functional Status Summary (Through Phase 12A)
 
-| Capability | Phase 1 Status | Target Phase |
+| Capability | Current Status | Notes |
 |---|---|---|
-| Vertical snap ayah reader & scrubber rail | Implemented (placeholder corpus) | Phase 2 (verified Tanzil text) |
-| Surah directory & quick switcher | Implemented (11 structural surahs) | Phase 2 (all 114 surahs) |
-| Deep Study (Tafsir, Words, Context, Reflect) | Implemented (placeholders + real local reflections) | Phase 2 (verified tafsir & morphology) |
-| Audio recitation player | Interactive UI scaffold (pending verified audio) | Phase 2 |
-| Discover search & thematic filtering | Implemented | Phase 2 (full-text verified index) |
-| Journey goals, streaks, and reading plans | Implemented & persisted locally | Phase 3 (cloud sync) |
-| Saved ayahs, collections & private reflections | Implemented & persisted in IndexedDB | Phase 3 (optional encrypted/RLS sync) |
-| Optional 3-step onboarding | Implemented (non-blocking, skippable) | Complete |
-| EN / AR / FR localization + full RTL | Implemented | Expandable to additional locales |
-| Light / Dark / System themes | Implemented | Complete |
-| PWA manifest, icons & shell service worker | Implemented | Phase 2 (authorized offline caching) |
-| Optional Supabase Auth & Sync | Schema & adapter blueprint only | Phase 3 |
-| Provider-independent AYATI Plus billing | Entitlement engine & transparent preview only | Phase 4+ |
+| Vertical ayah reader, Surah/Juz picker & keyboard nav | Implemented & Tested | `114` surahs, `6,236` ayahs; verified Tanzil + QuranEnc packs |
+| Deep Study (`Al-Muyassar` tafsir & `Corpus v0.4` morphology) | Implemented (Pending Clearance) | Works on-demand; commercial rights & scholarly audit pending (Phase 13A) |
+| Audio recitation preview | Preview (Disabled by Default) | External Al Quran Cloud CDN via `NEXT_PUBLIC_RECITATION_PREVIEW` |
+| Discover search & deterministic `SourceStudyAssistant` | Implemented & Tested | Zero generative AI; literal source retrieval only |
+| Journey charts, adaptive goals & 4 reading plans | Implemented & Tested | Local persistence (`IndexedDB` v2 + `localStorage`) |
+| Saved collections, reflections & spaced repetition | Implemented (E2E timing polish pending) | Works locally; `library.spec.ts` persistence timing in Phase 12E |
+| Multilingual EN / AR (RTL) / FR + Light / Midnight themes | Implemented & Tested | Dark-mode `<select>` & badge contrast fixed in Phase 12A |
+| Offline PWA core reader cache | Partial | Core shell + `5.27 MB` packs cached; `15 MB` study packs & audio uncached |
+| Local JSON export & restore merge | Implemented & Tested | Up to `4 MiB` merge; lacks deletion tombstones |
+| Public web routes (`/about`, `/quran`, `/quran/[surah]/[ayah]`, `/social-card`) | Implemented (`noindex`) | Crawling & indexing disabled until Phase 13D launch |
+| Supabase Cloud Auth & Backup (`phase7-backups.sql`) | Staged / Blocked | Disabled (`NEXT_PUBLIC_AYATI_CLOUD_PREVIEW="false"`); awaiting Supabase slot |
+| AYATI Plus checkout & entitlements ($3.99/mo, $24.99/yr) | Planned / Inactive | `/pricing` informational comparison only (`BILLING_ACTIVATED = false`) |
 
 ## 5. Non-Functional Requirements
-- **Responsive Viewports**: Verified across `360×800`, `390×844`, `430×932`, `768×1024`, `1024×768`, `1440×900`, and `1920×1080`.
-- **Accessibility**: Minimum `44×44px` touch targets on mobile, semantic landmarks, keyboard navigation (`ArrowUp`/`ArrowDown`, `Escape`), WCAG AA contrast, and `prefers-reduced-motion` support.
-- **Zero Clipping**: Arabic Quranic text never truncates or clips across any font scale or viewport.
-- **Zero Budget**: Runs locally with zero paid services or external API credentials.
+- **Responsive Viewports**: Tested across mobile (`360×800`, `390×844`, `430×932`), tablet (`768×1024`, `1024×768`), and desktop (`1440×900`, `1920×1080`) with zero horizontal overflow.
+- **Accessibility**: `>=44×44px` touch targets, visible focus rings, `color-scheme` + `.ayati-select` dark/light option contrast, keyboard navigation (`ArrowUp`/`ArrowDown`, `Escape`), and `prefers-reduced-motion` support.
+- **Zero Budget**: Runs locally and in non-commercial previews at USD 0 with zero paid APIs or active billing.

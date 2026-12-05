@@ -21,6 +21,7 @@
 
 @layer base {
   html {
+    color-scheme: light;
     background-color: #F7F4EB;
     color: #102C26;
     -webkit-font-smoothing: antialiased;
@@ -29,6 +30,7 @@
   }
 
   html.dark {
+    color-scheme: dark;
     background-color: #161A18;
     color: #F2EFE6;
   }
@@ -39,6 +41,72 @@
     color: inherit;
     overflow-x: hidden;
   }
+}
+
+/* Reusable accessible styling for native select and text input controls in light and Midnight dark modes */
+.ayati-select,
+.ayati-input {
+  background-color: #FBF9F4;
+  color: #102C26;
+  border-color: #D8D1BE;
+  text-align: start;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.ayati-select:hover:not(:disabled),
+.ayati-input:hover:not(:disabled) {
+  border-color: #286652;
+}
+
+.ayati-select:focus-visible,
+.ayati-input:focus-visible,
+.ayati-input:focus {
+  outline: 2px solid #286652;
+  outline-offset: 2px;
+  border-color: #286652;
+}
+
+.ayati-select:disabled,
+.ayati-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ayati-select option {
+  background-color: #FBF9F4;
+  color: #102C26;
+}
+
+.ayati-select option:disabled {
+  color: #768680;
+}
+
+html.dark .ayati-select,
+html.dark .ayati-input {
+  background-color: #1B211E;
+  color: #F2EFE6;
+  border-color: #303A34;
+}
+
+html.dark .ayati-select:hover:not(:disabled),
+html.dark .ayati-input:hover:not(:disabled) {
+  border-color: #D6B981;
+}
+
+html.dark .ayati-select:focus-visible,
+html.dark .ayati-input:focus-visible,
+html.dark .ayati-input:focus {
+  outline-color: #D6B981;
+  border-color: #D6B981;
+}
+
+html.dark .ayati-select option {
+  background-color: #1B211E;
+  color: #F2EFE6;
+}
+
+html.dark .ayati-select option:disabled {
+  color: #7F8E88;
 }
 
 /* Arabic Quranic script typography — always preserves RTL and generous line height */
@@ -77,23 +145,63 @@
 }
 
 /* AYATI editorial system: shared calm surfaces, no remote artwork. */
-:root { --ayati-paper: #F7F4EB; --ayati-panel: #FBF9F4; --ayati-line: #E2DCCB; --ayati-ink: #102C26; --ayati-accent: #286652; --ayati-gold: #D6B981; --ayati-nav-height: calc(68px + env(safe-area-inset-bottom, 0px)); }
-html.dark { --ayati-paper: #161A18; --ayati-panel: #1B211E; --ayati-line: #303A34; --ayati-ink: #F2EFE6; --ayati-accent: #D6B981; }
-.ayati-surface { background: var(--ayati-panel); border: 1px solid var(--ayati-line); box-shadow: 0 3px 18px rgb(16 44 38 / 3%); }
-.ayati-editorial-page { padding-top: clamp(1.5rem, 5vw, 3.75rem); }
-.ayati-editorial-heading { font-family: var(--font-lora), Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.2; letter-spacing: -.035em; }
-.ayati-reader { height: calc(100dvh - var(--ayati-nav-height)); background: radial-gradient(ellipse at 50% 38%, rgb(214 185 129 / 7%), transparent 62%), var(--ayati-paper); }
+:root {
+  --ayati-paper: #F7F4EB;
+  --ayati-panel: #FBF9F4;
+  --ayati-panel-muted: #EFECE1;
+  --ayati-line: #E2DCCB;
+  --ayati-ink: #102C26;
+  --ayati-muted-ink: #54665F;
+  --ayati-accent: #286652;
+  --ayati-gold: #D6B981;
+  --ayati-nav-height: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+html.dark {
+  --ayati-paper: #161A18;
+  --ayati-panel: #1B211E;
+  --ayati-panel-muted: #222A26;
+  --ayati-line: #303A34;
+  --ayati-ink: #F2EFE6;
+  --ayati-muted-ink: #9AA8A2;
+  --ayati-accent: #D6B981;
+}
+.ayati-surface {
+  background: var(--ayati-panel);
+  border: 1px solid var(--ayati-line);
+  box-shadow: 0 2px 14px rgb(16 44 38 / 3%);
+}
+html.dark .ayati-surface {
+  box-shadow: 0 2px 16px rgb(0 0 0 / 18%);
+}
+.ayati-editorial-page { padding-top: clamp(1.5rem, 4.5vw, 3.25rem); }
+.ayati-editorial-heading {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.ayati-reader {
+  height: calc(100dvh - var(--ayati-nav-height));
+  background: radial-gradient(ellipse at 50% 36%, rgb(214 185 129 / 6%), transparent 60%), var(--ayati-paper);
+}
 .ayati-reader-article { min-height: 100%; overflow-wrap: anywhere; }
 .ayati-reader-feed { overscroll-behavior-y: contain; scroll-padding: 0; }
 .ayati-reader-ornament { display: flex; align-items: center; gap: 10px; color: var(--ayati-accent); }
 .ayati-reader-ornament::before, .ayati-reader-ornament::after { content: ""; height: 1px; width: 28px; background: var(--ayati-line); }
 .ayati-reader-ornament span { width: 7px; height: 7px; border: 1px solid currentColor; transform: rotate(45deg); }
-.ayati-mobile-nav { min-height: var(--ayati-nav-height); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -6px 24px rgb(16 44 38 / 4%); }
+.ayati-mobile-nav { min-height: var(--ayati-nav-height); padding-bottom: env(safe-area-inset-bottom, 0px); box-shadow: 0 -4px 18px rgb(16 44 38 / 4%); }
 .ayati-mobile-nav button[aria-current="page"] .ayati-nav-icon { background: rgb(40 102 82 / 11%); }
-.dark .ayati-mobile-nav button[aria-current="page"] .ayati-nav-icon { background: rgb(214 185 129 / 12%); }
+.dark .ayati-mobile-nav button[aria-current="page"] .ayati-nav-icon { background: rgb(214 185 129 / 14%); }
 .ayati-scroll-hide:focus-visible { outline: 2px solid var(--ayati-accent); outline-offset: -2px; }
 @media (min-width: 768px) { .ayati-reader { height: 100dvh; } }
-@media (prefers-reduced-motion: reduce) { .ayati-reader *, .ayati-mobile-nav * { transition-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .ayati-reader *, .ayati-mobile-nav *, .ayati-select, .ayati-input {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
 
 /* Native rendering window. Keep canonical DOM order, search and keyboard access.
    A skipped article still occupies at least one viewport, and remembers its last

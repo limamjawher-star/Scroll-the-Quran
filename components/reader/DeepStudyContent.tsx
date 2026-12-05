@@ -41,27 +41,36 @@ export function DeepStudyContent() {
     next:adapter.getAyahById(ayah.surahNumber+':'+(ayah.ayahNumber+1))??adapter.getAyahById((ayah.surahNumber+1)+':1'),
   };
   const labels={
-    en:{previous:'Previous study verse',next:'Next study verse',context:'Quran location',surah:'Surah',page:'Mushaf page',place:'Surah classification',contextNote:'These are published structural metadata, not a verse-specific account of revelation.',historical:'Historical context requires a verified source and is not yet available.',tafsir:'Published Arabic commentary',external:'Read the scholarly commentary at its publisher. Embedded editions remain unavailable until provenance is verified.',read:'Open in reader'},
-    fr:{previous:'Verset précédent à étudier',next:'Verset suivant à étudier',context:'Repères coraniques',surah:'Sourate',page:'Page du Mushaf',place:'Classification de la sourate',contextNote:'Métadonnées structurelles publiées, et non récit de la révélation du verset.',historical:'Le contexte historique nécessite une source vérifiée et reste indisponible.',tafsir:'Commentaire arabe publié',external:'Consultez le commentaire chez son éditeur. Les éditions intégrées attendent la vérification de leur provenance.',read:'Ouvrir dans le lecteur'},
-    ar:{previous:'الآية السابقة للدراسة',next:'الآية التالية للدراسة',context:'موضع الآية في المصحف',surah:'السورة',page:'صفحة المصحف',place:'تصنيف السورة',contextNote:'هذه بيانات موضعية منشورة وليست سبب نزول خاصاً بالآية.',historical:'سياق النزول يحتاج إلى مصدر موثّق ولم يتوفر بعد.',tafsir:'التفسير العربي المنشور',external:'اقرأ التفسير من ناشره. النص المدمج ينتظر التحقق من مصدر الإصدار.',read:'افتح في القارئ'},
+    en:{previous:'Previous study verse',next:'Next study verse',context:'Quran location',surah:'Surah',page:'Mushaf page',place:'Surah classification',contextNote:'These are published structural metadata, not a verse-specific account of revelation.',historical:'Historical context requires a verified source and is not yet available.',tafsir:'Published Arabic commentary',external:'Read the scholarly commentary at its publisher. Embedded editions remain unavailable until provenance is verified.',read:'Open in reader',saveError:'Could not save your reflection locally. Your draft stays in this editor.'},
+    fr:{previous:'Verset précédent à étudier',next:'Verset suivant à étudier',context:'Repères coraniques',surah:'Sourate',page:'Page du Mushaf',place:'Classification de la sourate',contextNote:'Métadonnées structurelles publiées, et non récit de la révélation du verset.',historical:'Le contexte historique nécessite une source vérifiée et reste indisponible.',tafsir:'Commentaire arabe publié',external:'Consultez le commentaire chez son éditeur. Les éditions intégrées attendent la vérification de leur provenance.',read:'Ouvrir dans le lecteur',saveError:'Impossible d’enregistrer votre réflexion localement. Votre brouillon reste affiché.'},
+    ar:{previous:'الآية السابقة للدراسة',next:'الآية التالية للدراسة',context:'موضع الآية في المصحف',surah:'السورة',page:'صفحة المصحف',place:'تصنيف السورة',contextNote:'هذه بيانات موضعية منشورة وليست سبب نزول خاصاً بالآية.',historical:'سياق النزول يحتاج إلى مصدر موثّق ولم يتوفر بعد.',tafsir:'التفسير العربي المنشور',external:'اقرأ التفسير من ناشره. النص المدمج ينتظر التحقق من مصدر الإصدار.',read:'افتح في القارئ',saveError:'تعذر حفظ تأملك محلياً. تبقى مسودتك في المحرر.'},
   }[locale];
 
   const [draftByAyah, setDraftByAyah] = useState<Record<string, string>>({});
   const [savedForAyahId, setSavedForAyahId] = useState<string | null>(null);
+  const [saveErrorForAyahId, setSaveErrorForAyahId] = useState<string | null>(null);
 
   const draft = draftByAyah[ayah.id] ?? existingReflection?.body ?? '';
   const savedFeedback = savedForAyahId === ayah.id;
+  const saveErrorFeedback = saveErrorForAyahId === ayah.id;
 
   const setDraft = (next: string) => {
+    setSaveErrorForAyahId((cur) => (cur === ayah.id ? null : cur));
     setDraftByAyah((prev) => ({ ...prev, [ayah.id]: next }));
   };
 
   const saved = isBookmarked(ayah.id);
 
-  const handleSaveReflection = (e: React.FormEvent) => {
+  const handleSaveReflection = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim()) return;
-    saveReflection(ayah, draft);
+    setSaveErrorForAyahId(null);
+    const ok = await saveReflection(ayah, draft);
+    if (!ok) {
+      setSavedForAyahId(null);
+      setSaveErrorForAyahId(ayah.id);
+      return;
+    }
     setSavedForAyahId(ayah.id);
     window.setTimeout(() => {
       setSavedForAyahId((cur) => (cur === ayah.id ? null : cur));
@@ -116,9 +125,31 @@ export function DeepStudyContent() {
       </div>
 
       <nav className="grid grid-cols-[auto_1fr_auto] items-center gap-2" aria-label={t.study.title}>
-        <button type="button" disabled={!adjacent.previous} aria-label={labels.previous} onClick={()=>adjacent.previous&&openDeepStudy(adjacent.previous.id,studyTab)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs disabled:opacity-40 dark:border-[#3B4841]">{adjacent.previous?.id??'—'}</button>
-        <button type="button" onClick={()=>jumpToAyah(ayah.id)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs font-semibold dark:border-[#3B4841]">{labels.read} · {ayah.id}</button>
-        <button type="button" disabled={!adjacent.next} aria-label={labels.next} onClick={()=>adjacent.next&&openDeepStudy(adjacent.next.id,studyTab)} className="min-h-11 rounded-xl border border-[#D8D1BE] px-3 text-xs disabled:opacity-40 dark:border-[#3B4841]">{adjacent.next?.id??'—'}</button>
+        <button
+          type="button"
+          disabled={!adjacent.previous}
+          aria-label={labels.previous}
+          onClick={() => adjacent.previous && openDeepStudy(adjacent.previous.id, studyTab)}
+          className="min-h-11 rounded-xl border border-[#D8D1BE] bg-[#FBF9F4] px-3.5 text-xs font-medium tabular-nums text-[#102C26] transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#303A34] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:hover:bg-[#242C28] dark:focus-visible:ring-[#D6B981]"
+        >
+          {adjacent.previous?.id ?? '—'}
+        </button>
+        <button
+          type="button"
+          onClick={() => jumpToAyah(ayah.id)}
+          className="min-h-11 rounded-xl border border-[#D8D1BE] bg-[#FBF9F4] px-3 text-xs font-semibold tabular-nums text-[#102C26] transition-colors hover:border-[#286652] hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:border-[#303A34] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:hover:border-[#D6B981] dark:hover:bg-[#242C28] dark:focus-visible:ring-[#D6B981]"
+        >
+          {labels.read} · {ayah.id}
+        </button>
+        <button
+          type="button"
+          disabled={!adjacent.next}
+          aria-label={labels.next}
+          onClick={() => adjacent.next && openDeepStudy(adjacent.next.id, studyTab)}
+          className="min-h-11 rounded-xl border border-[#D8D1BE] bg-[#FBF9F4] px-3.5 text-xs font-medium tabular-nums text-[#102C26] transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#303A34] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:hover:bg-[#242C28] dark:focus-visible:ring-[#D6B981]"
+        >
+          {adjacent.next?.id ?? '—'}
+        </button>
       </nav>
       {/* Study Mode Switcher */}
       <SegmentedControl<StudyTabId>
@@ -134,17 +165,48 @@ export function DeepStudyContent() {
         ]}
       />
 
-      {studyTab==='tafsir'&&<TafsirStudy key={ayah.id} ayah={ayah}/>}
-      {studyTab==='words'&&<WordStudy key={ayah.id} ayah={ayah}/>}
-      {studyTab==='context'&&<section className="ayati-surface space-y-3 rounded-2xl p-4" aria-label={labels.context}>
-        <h3 className="font-semibold">{labels.context}</h3>
-        <dl className="grid grid-cols-2 gap-3 text-sm">
-          {[[labels.surah,surah?.localizedName[locale]??ayah.surahNumber],[t.reader.ayahLabel,ayah.id],[t.reader.juzLabel,ayah.juzNumber],[labels.page,ayah.pageNumber],[labels.place,surah?.revelationPlace==='meccan'?t.reader.meccan:t.reader.medinan]].map(([label,value])=><div key={label} className="rounded-xl border border-[#D8D1BE] p-3 dark:border-[#3B4841]"><dt className="text-xs opacity-80">{label}</dt><dd className="mt-1 font-semibold">{value}</dd></div>)}
-        </dl>
-        <p className="text-xs leading-relaxed">{labels.contextNote}</p>
-        <a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noreferrer" className="text-xs underline">Tanzil Quran Metadata v1.0</a>
-        <p className="border-t border-[#D8D1BE] pt-3 text-xs dark:border-[#3B4841]">{labels.historical}</p>
-      </section>}
+      {studyTab === 'tafsir' && <TafsirStudy key={ayah.id} ayah={ayah} />}
+      {studyTab === 'words' && <WordStudy key={ayah.id} ayah={ayah} />}
+      {studyTab === 'context' && (
+        <section className="ayati-surface space-y-4 rounded-2xl p-5" aria-label={labels.context}>
+          <h3 className="text-sm font-semibold text-[#102C26] dark:text-[#F7F4EB]">
+            {labels.context}
+          </h3>
+          <dl className="divide-y divide-[#EAE4D4] border-y border-[#EAE4D4] text-sm dark:divide-[#262E2A] dark:border-[#262E2A]">
+            {[
+              [labels.surah, surah?.localizedName[locale] ?? ayah.surahNumber],
+              [t.reader.ayahLabel, ayah.id],
+              [t.reader.juzLabel, ayah.juzNumber],
+              [labels.page, ayah.pageNumber],
+              [
+                labels.place,
+                surah?.revelationPlace === 'meccan' ? t.reader.meccan : t.reader.medinan,
+              ],
+            ].map(([label, value]) => (
+              <div key={label} className="flex items-center justify-between gap-4 py-2.5">
+                <dt className="text-xs text-[#54665F] dark:text-[#9AA8A2]">{label}</dt>
+                <dd className="font-semibold tabular-nums text-[#102C26] dark:text-[#F7F4EB]">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs leading-relaxed text-[#54665F] dark:text-[#9AA8A2]">
+            {labels.contextNote}
+          </p>
+          <a
+            href="https://tanzil.net/docs/quran_metadata"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-block rounded text-xs font-medium text-[#286652] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#D6B981] dark:focus-visible:ring-[#D6B981]"
+          >
+            Tanzil Quran Metadata v1.0
+          </a>
+          <p className="border-t border-[#EAE4D4] pt-3 text-xs leading-relaxed text-[#54665F] dark:border-[#262E2A] dark:text-[#9AA8A2]">
+            {labels.historical}
+          </p>
+        </section>
+      )}
 
       {/* Tab 4: Private Reflection */}
       {studyTab === 'reflect' && (
@@ -170,7 +232,7 @@ export function DeepStudyContent() {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={t.study.reflectPlaceholder}
-              className="w-full resize-none rounded-2xl border border-[#DDD6C3] bg-[#FBF9F4] p-4 text-sm leading-relaxed text-[#102C26] placeholder:text-[#7A8A84] focus:border-[#286652] focus:outline-none focus:ring-2 focus:ring-[#286652]/20 dark:border-[#2B3430] dark:bg-[#1B211E] dark:text-[#F2EFE6] dark:placeholder:text-[#7E8D87] dark:focus:border-[#D6B981]"
+              className="ayati-input w-full resize-none rounded-2xl border p-4 text-sm leading-relaxed placeholder:text-[#7A8A84] dark:placeholder:text-[#7E8D87]"
             />
           </div>
 
@@ -179,7 +241,7 @@ export function DeepStudyContent() {
               <button
                 type="submit"
                 disabled={!draft.trim()}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#102C26] px-5 py-2.5 text-sm font-semibold text-[#F7F4EB] transition-colors hover:bg-[#286652] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 dark:bg-[#D6B981] dark:text-[#102C26] dark:hover:bg-[#E2CA99]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#102C26] px-5 py-2.5 text-sm font-semibold text-[#F7F4EB] transition-colors hover:bg-[#286652] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0 dark:bg-[#D6B981] dark:text-[#102C26] dark:hover:bg-[#E2CA99] dark:focus-visible:ring-[#D6B981]"
               >
                 {savedFeedback ? (
                   <>
@@ -201,7 +263,7 @@ export function DeepStudyContent() {
                     deleteReflection(ayah.id);
                     setDraft('');
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#8B3A3A] transition-colors hover:bg-[#8B3A3A]/10 whitespace-nowrap shrink-0 dark:text-[#E08A8A]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#8B3A3A] transition-colors hover:bg-[#8B3A3A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B3A3A] whitespace-nowrap shrink-0 dark:text-[#E08A8A]"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {t.study.reflectDelete}
@@ -209,6 +271,12 @@ export function DeepStudyContent() {
               )}
             </div>
           </div>
+
+          {saveErrorFeedback && (
+            <p role="alert" className="text-xs font-medium text-[#8B3A3A] dark:text-[#E08A8A]">
+              {labels.saveError}
+            </p>
+          )}
         </form>
       )}
     </div>

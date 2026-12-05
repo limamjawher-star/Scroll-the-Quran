@@ -25,10 +25,15 @@ import {
 } from '@/lib/domain/journey';
 import {
   createDefaultSnapshot,
-  loadLocalSnapshot,
-  resetLocalSnapshot,
+  loadLocalSnapshotDetailed,
+  resetLocalSnapshotDetailed,
   saveLocalSnapshot,
 } from '@/lib/storage/indexeddb';
+import { recordSnapshotHydration, safePerfNow } from '@/lib/quran/startup-metrics';
+import {
+  clearDeletionTombstone,
+  recordDeletionTombstone,
+} from '@/lib/storage/tombstones';
 import type {
   ArabicFontScale,
   AyatiLocalSnapshot,
@@ -43,6 +48,7 @@ export type StudyTabId = 'tafsir' | 'words' | 'context' | 'reflect';
 
 interface AyatiContextValue {
   hydrated: boolean;
+  persistenceError: boolean;
   libraryAction: (action: LibraryAction) => void;
   adapter: QuranContentAdapter;
   snapshot: AyatiLocalSnapshot;
@@ -75,12 +81,12 @@ interface AyatiContextValue {
   toggleBookmark: (ayah: AyahRecord, collection?: BookmarkCollection) => void;
   updateBookmarkCollection: (ayahId: string, collection: BookmarkCollection) => void;
   isBookmarked: (ayahId: string) => boolean;
-  saveReflection: (ayah: AyahRecord, body: string) => void;
+  saveReflection: (ayah: AyahRecord, body: string) => Promise<boolean>;
   deleteReflection: (ayahId: string) => void;
   getReflectionForAyah: (ayahId: string) => ReflectionEntry | undefined;
   startOrAdvancePlan: (planId: string, maxSessions: number) => void;
   exportLocalDataJson: () => string;
-  restorePreview: (preview: RestorePreview) => void;
+  restorePreview: (preview: RestorePreview) => Promise<boolean>;
   resetAllLocalData: () => Promise<void>;
   todayReadCount: number;
   dailyGoalPercent: number;
@@ -94,7 +100,8 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     createDefaultSnapshot()
   );
   const [hydrated, setHydrated] = useState(false);
-  const [activeSection, setActiveSection] = useState<AppSection>('read');
+  const [persistenceError, setPersistenceError] = useState(false);
+  const [activeSection, setActiveSectionState] = useState<AppSection>('read');
   const [activeSurahNumber, setActiveSurahNumber] = useState<number>(1);
   const [activeAyahNumber, setActiveAyahNumber] = useState<number>(1);
   const [studyOpen, setStudyOpen] = useState(false);
@@ -102,6 +109,34 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
   const [studyTab, setStudyTab] = useState<StudyTabId>('tafsir');
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const hasHydratedRef = useRef(false);
+  const latestSnapshotRef = useRef<AyatiLocalSnapshot>(snapshot);
+
+  const commitSnapshot = useCallback(
+    (updater: (prev: AyatiLocalSnapshot) => AyatiLocalSnapshot): Promise<boolean> => {
+      if (!hasHydratedRef.current) {
+        return Promise.resolve(false);
+      }
+      const prev = latestSnapshotRef.current;
+      const next = updater(prev);
+      if (next === prev) {
+        return Promise.resolve(true);
+      }
+      latestSnapshotRef.current = next;
+      setSnapshot(next);
+      return saveLocalSnapshot(next).then((res) => {
+        if (!res.superseded) {
+          setPersistenceError(!res.ok);
+        }
+        return res.ok;
+      });
+    },
+    []
+  );
+
+  const setActiveSection = useCallback((section: AppSection) => {
+    setStudyOpen(false);
+    setActiveSectionState(section);
+  }, []);
 
   const systemPrefersDark = useSyncExternalStore(
     useCallback((callback: () => void) => {
@@ -119,9 +154,13 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     const params = new URLSearchParams(window.location.search);
     const autoStart = params.get('autostart') === '1';
 
-    void loadLocalSnapshot().then((loaded) => {
+    const hydrateStart = safePerfNow();
+    void loadLocalSnapshotDetailed().then((loadResult) => {
       if (!active) return;
-      const nextLoaded: AyatiLocalSnapshot = autoStart
+      recordSnapshotHydration(safePerfNow() - hydrateStart);
+      const loaded = loadResult.snapshot;
+      const shouldSetAutostart = autoStart && !loaded.preferences.onboardingPromptDismissed;
+      const nextLoaded: AyatiLocalSnapshot = shouldSetAutostart
         ? {
             ...loaded,
             preferences: {
@@ -131,15 +170,50 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
           }
         : loaded;
 
-      const requested=params.get('ayah');
-      const shared=requested&&/^[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(requested)?adapter.getAyahById(requested):undefined;
-      const position = shared ?? adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAyahsBySurah(1)[0];
-      setSnapshot({ ...nextLoaded, progress: { ...nextLoaded.progress, lastSurahNumber: position.surahNumber, lastAyahNumber: position.ayahNumber, lastAyahId: position.id } });
+      const requested = params.get('ayah');
+      const shared =
+        requested && /^[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(requested)
+          ? adapter.getAyahById(requested)
+          : undefined;
+      const position =
+        shared ??
+        adapter.getAyahById(nextLoaded.progress.lastAyahId) ??
+        adapter.getAyahsBySurah(1)[0];
+
+      const positionChanged =
+        position.surahNumber !== nextLoaded.progress.lastSurahNumber ||
+        position.ayahNumber !== nextLoaded.progress.lastAyahNumber ||
+        position.id !== nextLoaded.progress.lastAyahId;
+
+      const initialSnapshot: AyatiLocalSnapshot = positionChanged
+        ? {
+            ...nextLoaded,
+            progress: {
+              ...nextLoaded.progress,
+              lastSurahNumber: position.surahNumber,
+              lastAyahNumber: position.ayahNumber,
+              lastAyahId: position.id,
+            },
+          }
+        : nextLoaded;
+
+      latestSnapshotRef.current = initialSnapshot;
+      setSnapshot(initialSnapshot);
       setActiveSurahNumber(position.surahNumber);
       setActiveAyahNumber(position.ayahNumber);
       setStudyAyahId(position.id);
       hasHydratedRef.current = true;
       setHydrated(true);
+
+      if (loadResult.readFailed) {
+        setPersistenceError(true);
+      } else if (shouldSetAutostart || (shared && positionChanged)) {
+        void saveLocalSnapshot(initialSnapshot).then((res) => {
+          if (!res.superseded && active) {
+            setPersistenceError(!res.ok);
+          }
+        });
+      }
     });
 
     // Register lightweight PWA service worker in production builds
@@ -154,12 +228,6 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
       active = false;
     };
   }, [adapter]);
-
-  // Persist snapshot changes once hydrated
-  useEffect(() => {
-    if (!hasHydratedRef.current) return;
-    void saveLocalSnapshot(snapshot);
-  }, [snapshot]);
 
   const locale = snapshot.preferences.locale;
   const direction = getDirection(locale);
@@ -186,7 +254,8 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
 
   const updatePreferences = useCallback(
     (patch: Partial<AyatiLocalSnapshot['preferences']>) => {
-      setSnapshot((prev) => ({
+      if (!hasHydratedRef.current) return;
+      void commitSnapshot((prev) => ({
         ...prev,
         preferences: {
           ...prev.preferences,
@@ -195,7 +264,7 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
         },
       }));
     },
-    []
+    [commitSnapshot]
   );
 
   const setLocale = useCallback(
@@ -226,12 +295,12 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
       setActiveAyahNumber(ayahNumber);
       const ayahId = `${surahNumber}:${ayahNumber}`;
       setStudyAyahId((current) => (studyOpen ? current : ayahId));
-      setSnapshot((prev) => ({
+      void commitSnapshot((prev) => ({
         ...prev,
         progress: recordAyahRead(prev.progress, surahNumber, ayahNumber),
       }));
     },
-    [adapter, studyOpen]
+    [adapter, commitSnapshot, studyOpen]
   );
 
   const selectSurah = useCallback(
@@ -241,12 +310,13 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
       setActiveAyahNumber(ayahNumber);
       setStudyAyahId(`${surahNumber}:${ayahNumber}`);
       setActiveSection('read');
-      setSnapshot((prev) => ({
+      if (!hasHydratedRef.current) return;
+      void commitSnapshot((prev) => ({
         ...prev,
         progress: recordAyahRead(prev.progress, surahNumber, ayahNumber),
       }));
     },
-    [adapter]
+    [adapter, commitSnapshot, setActiveSection]
   );
 
   const jumpToAyah = useCallback(
@@ -257,19 +327,21 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
       setActiveAyahNumber(target.ayahNumber);
       setStudyAyahId(target.id);
       setActiveSection('read');
-      setSnapshot((prev) => ({
-        ...prev,
-        progress: recordAyahRead(
-          prev.progress,
-          target.surahNumber,
-          target.ayahNumber
-        ),
-      }));
+      if (hasHydratedRef.current) {
+        void commitSnapshot((prev) => ({
+          ...prev,
+          progress: recordAyahRead(
+            prev.progress,
+            target.surahNumber,
+            target.ayahNumber
+          ),
+        }));
+      }
       if (openStudy) {
         setStudyOpen(true);
       }
     },
-    [adapter]
+    [adapter, commitSnapshot, setActiveSection]
   );
 
   const openDeepStudy = useCallback((ayahId: string, tab: StudyTabId = 'tafsir') => {
@@ -303,21 +375,45 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
     updatePreferences({ onboardingPromptDismissed: true });
   }, [updatePreferences]);
 
-  const bookmarkedIds=useMemo(()=>new Set(snapshot.bookmarks.map(item=>item.ayahId)),[snapshot.bookmarks]);
-  const isBookmarked=useCallback((ayahId:string)=>bookmarkedIds.has(ayahId),[bookmarkedIds]);
+  const bookmarkedIds = useMemo(
+    () => new Set(snapshot.bookmarks.map((item) => item.ayahId)),
+    [snapshot.bookmarks]
+  );
+  const isBookmarked = useCallback(
+    (ayahId: string) => bookmarkedIds.has(ayahId),
+    [bookmarkedIds]
+  );
 
   const toggleBookmark = useCallback(
     (ayah: AyahRecord, collection: BookmarkCollection = 'favorites') => {
-      setSnapshot((prev) => {
+      if (!hasHydratedRef.current) return;
+      const now = new Date().toISOString();
+      void commitSnapshot((prev) => {
         const exists = prev.bookmarks.some((b) => b.ayahId === ayah.id);
         if (exists) {
+          const nextDeletions = recordDeletionTombstone(
+            prev.deletions,
+            'bookmarks',
+            ayah.id,
+            now
+          );
           return {
             ...prev,
             bookmarks: prev.bookmarks.filter((b) => b.ayahId !== ayah.id),
-            library: prev.library ? {...prev.library,collections:prev.library.collections.map(c=>({...c,ayahIds:c.ayahIds.filter(id=>id!==ayah.id)}))}:undefined,
+            library: prev.library
+              ? {
+                  ...prev.library,
+                  collections: prev.library.collections.map((c) => ({
+                    ...c,
+                    ayahIds: c.ayahIds.filter((id) => id !== ayah.id),
+                  })),
+                }
+              : undefined,
+            deletions: nextDeletions,
           };
         }
-        return {
+        const nextDeletions = clearDeletionTombstone(prev.deletions, 'bookmarks', ayah.id);
+        const out: AyatiLocalSnapshot = {
           ...prev,
           bookmarks: [
             {
@@ -325,75 +421,107 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
               surahNumber: ayah.surahNumber,
               ayahNumber: ayah.ayahNumber,
               collection,
-              createdAt: new Date().toISOString(),
+              createdAt: now,
             },
             ...prev.bookmarks,
           ],
         };
+        if (nextDeletions) out.deletions = nextDeletions;
+        else delete out.deletions;
+        return out;
       });
     },
-    []
+    [commitSnapshot]
   );
 
   const updateBookmarkCollection = useCallback(
     (ayahId: string, collection: BookmarkCollection) => {
-      setSnapshot((prev) => ({
-        ...prev,
-        bookmarks: prev.bookmarks.map((b) =>
-          b.ayahId === ayahId ? { ...b, collection } : b
-        ),
-      }));
-    },
-    []
-  );
-
-  const saveReflection = useCallback((ayah: AyahRecord, body: string) => {
-    const trimmed = body.trim();
-    if (!trimmed) return;
-    const now = new Date().toISOString();
-
-    setSnapshot((prev) => {
-      const existing = prev.reflections.find((r) => r.ayahId === ayah.id);
-      if (existing) {
+      if (!hasHydratedRef.current) return;
+      void commitSnapshot((prev) => {
+        if (!prev.bookmarks.some((b) => b.ayahId === ayahId && b.collection !== collection)) {
+          return prev;
+        }
         return {
           ...prev,
-          reflections: prev.reflections.map((r) =>
-            r.ayahId === ayah.id ? { ...r, body: trimmed, updatedAt: now } : r
+          bookmarks: prev.bookmarks.map((b) =>
+            b.ayahId === ayahId ? { ...b, collection } : b
           ),
         };
-      }
-      return {
-        ...prev,
-        reflections: [
-          {
-            id: `ref-${ayah.id}-${Date.now()}`,
-            ayahId: ayah.id,
-            surahNumber: ayah.surahNumber,
-            ayahNumber: ayah.ayahNumber,
-            body: trimmed,
-            createdAt: now,
-            updatedAt: now,
-          },
-          ...prev.reflections,
-        ],
-      };
-    });
-  }, []);
+      });
+    },
+    [commitSnapshot]
+  );
 
-  const deleteReflection = useCallback((ayahId: string) => {
-    setSnapshot((prev) => ({
-      ...prev,
-      reflections: prev.reflections.filter((r) => r.ayahId !== ayahId),
-    }));
-  }, []);
+  const saveReflection = useCallback(
+    async (ayah: AyahRecord, body: string): Promise<boolean> => {
+      if (!hasHydratedRef.current) return false;
+      const trimmed = body.trim();
+      if (!trimmed) return false;
+      const now = new Date().toISOString();
 
-  const reflectionIndex=useMemo(()=>new Map(snapshot.reflections.map(r=>[r.ayahId,r])),[snapshot.reflections]);
-  const getReflectionForAyah=useCallback((ayahId:string)=>reflectionIndex.get(ayahId),[reflectionIndex]);
+      return commitSnapshot((prev) => {
+        const existing = prev.reflections.find((r) => r.ayahId === ayah.id);
+        const nextDeletions = clearDeletionTombstone(prev.deletions, 'reflections', ayah.id);
+        const out: AyatiLocalSnapshot = existing
+          ? {
+              ...prev,
+              reflections: prev.reflections.map((r) =>
+                r.ayahId === ayah.id ? { ...r, body: trimmed, updatedAt: now } : r
+              ),
+            }
+          : {
+              ...prev,
+              reflections: [
+                {
+                  id: `ref-${ayah.id}-${Date.now()}`,
+                  ayahId: ayah.id,
+                  surahNumber: ayah.surahNumber,
+                  ayahNumber: ayah.ayahNumber,
+                  body: trimmed,
+                  createdAt: now,
+                  updatedAt: now,
+                },
+                ...prev.reflections,
+              ],
+            };
+        if (nextDeletions) out.deletions = nextDeletions;
+        else delete out.deletions;
+        return out;
+      });
+    },
+    [commitSnapshot]
+  );
+
+  const deleteReflection = useCallback(
+    (ayahId: string) => {
+      if (!hasHydratedRef.current) return;
+      const now = new Date().toISOString();
+      void commitSnapshot((prev) => {
+        if (!prev.reflections.some((r) => r.ayahId === ayahId)) return prev;
+        return {
+          ...prev,
+          reflections: prev.reflections.filter((r) => r.ayahId !== ayahId),
+          deletions: recordDeletionTombstone(prev.deletions, 'reflections', ayahId, now),
+        };
+      });
+    },
+    [commitSnapshot]
+  );
+
+  const reflectionIndex = useMemo(
+    () => new Map(snapshot.reflections.map((r) => [r.ayahId, r])),
+    [snapshot.reflections]
+  );
+  const getReflectionForAyah = useCallback(
+    (ayahId: string) => reflectionIndex.get(ayahId),
+    [reflectionIndex]
+  );
 
   const startOrAdvancePlan = useCallback(
     (planId: string, maxSessions: number) => {
+      if (!hasHydratedRef.current) return;
       const now = new Date().toISOString();
-      setSnapshot((prev) => {
+      void commitSnapshot((prev) => {
         const existing = prev.planEnrollments.find((p) => p.planId === planId);
         if (!existing) {
           return {
@@ -423,23 +551,43 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
         };
       });
     },
-    []
+    [commitSnapshot]
   );
 
-  const libraryAction=useCallback((action:LibraryAction)=>{if(!hasHydratedRef.current)return;const now=new Date();setSnapshot(prev=>applyLibraryAction(prev,adapter,action,now));},[adapter]);
+  const libraryAction = useCallback(
+    (action: LibraryAction) => {
+      if (!hasHydratedRef.current) return;
+      const now = new Date();
+      void commitSnapshot((prev) => applyLibraryAction(prev, adapter, action, now));
+    },
+    [adapter, commitSnapshot]
+  );
 
-  const restorePreview=useCallback((preview:RestorePreview)=>{
-    if(!hasHydratedRef.current)return;
-    setSnapshot(current=>applyRestorePreview(current,preview));
-  },[]);
+  const restorePreview = useCallback(
+    async (preview: RestorePreview): Promise<boolean> => {
+      if (!hasHydratedRef.current) return false;
+      const baseSnapshot = latestSnapshotRef.current;
+      const next = applyRestorePreview(baseSnapshot, preview);
+      if (next === baseSnapshot) return false;
+      const ok = await commitSnapshot(() => next);
+      if (!ok && latestSnapshotRef.current === next) {
+        latestSnapshotRef.current = baseSnapshot;
+        setSnapshot(baseSnapshot);
+      }
+      return ok;
+    },
+    [commitSnapshot]
+  );
 
   const exportLocalDataJson = useCallback(() => {
     return JSON.stringify(snapshot, null, 2);
   }, [snapshot]);
 
   const resetAllLocalData = useCallback(async () => {
-    const fresh = await resetLocalSnapshot();
+    const { snapshot: fresh, writeResult } = await resetLocalSnapshotDetailed();
+    latestSnapshotRef.current = fresh;
     setSnapshot(fresh);
+    setPersistenceError(!writeResult.ok);
     setActiveSurahNumber(1);
     setActiveAyahNumber(1);
     setStudyAyahId('1:1');
@@ -466,6 +614,7 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
 
   const value: AyatiContextValue = {
     hydrated,
+    persistenceError,
     libraryAction,
     adapter,
     snapshot,

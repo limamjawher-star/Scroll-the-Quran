@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "provider": "QuranEnc (Encyclopedia of the Noble Quran)",
+  "providerUrl": "https://quranenc.com/en",
+  "apiDocsUrl": "https://quranenc.com/en/home/api",
+  "editionKey": "french_rashid",
+  "languageIsoCode": "fr",
+  "direction": "ltr",
+  "title": "French Translation - Rachid Maach",
+  "description": "Translated by Rashid Ma’ash",
+  "version": "1.0.3",
+  "lastUpdateUnix": 1782043143,
+  "lastUpdateHeader": "2026-06-21 14:59:03 (v1.0.3-csv.1)",
+  "sourceUrl": "https://quranenc.com/downloads/csv/french_rashid_v1.0.3-csv.1.csv",
+  "browseUrl": "https://quranenc.com/en/browse/french_rashid",
+  "checkUpdatesUrl": "https://quranenc.com/check/french_rashid/v1.0.3-csv.1",
+  "licenseAssessment": {
+    "publishedTermsSummary": "QuranEnc publishes free electronic editions expressly for use in smart devices, applications, and systems with attribution, verbatim text preservation, and update tracking. No SPDX commercial license identifier is embedded in the dataset.",
+    "freeTierStatus": "permitted-with-attribution",
+    "commercialMonetizationStatus": "written-confirmation-recommended-before-phase4-paid-launch",
+    "attributionRequired": "French Translation - Rachid Maach — Source: QuranEnc.com (https://quranenc.com/en/browse/french_rashid)",
+    "verbatimNoticePreserved": true
+  },
+  "sourceHeaderNotice": "Translation Info:\r\n#---------------------------\r\n# Translation of the meanings of the Noble Qur'an\r\n# Language: French\r\n# Translation ID: french_rashid\r\n# Source: https://quranenc.com\r\n# URL: https://quranenc.com/en/browse/french_rashid\r\n# Last update: 2026-06-21 14:59:03 (v1.0.3-csv.1)\r\n# Check for updates: https://quranenc.com/check/french_rashid/v1.0.3-csv.1\r\n# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!\r\n#---------------------------",
+  "sha256": "1ac7ffc1711fa1fa4fc77bb690bd4d682bfd119b0f5d30724125e62196e0aff7",
+  "byteLength": 1290648,
+  "surahCount": 114,
+  "ayahCount": 6236,
+  "firstReference": "1:1",
+  "lastReference": "114:6",
+  "nonEmptyFootnotesCount": 1330,
+  "verifiedAt": "2026-12-04T17:26:29.908Z",
+  "integrityScope": "Local pinned SHA-256, structural 114-surah / 6,236-ayah completeness, and verbatim footnote checks only; not independent religious authentication.",
+  "apiCrossCheck": {
+    "verifiedSurahs": [
+      1,
+      114
+    ],
+    "mismatches": 0
+  }
+}

@@ -27,13 +27,14 @@ AYATI balances the frictionless, calm negative space of **Scroll the Bible** wit
 - **Tabular Numerals**: All Surah/Ayah references, counters, streaks, and progress figures use `tabular-nums`.
 
 ## 4. Responsive Layout Rules
-- **Mobile (`360px`–`767px`)**: Compact 56px top bar + 56px bottom tab bar (well under 15% aggregate sticky height), full-height snap ayah frames, `44×44px` minimum hitboxes, rounded-t-3xl bottom sheets.
+- **Mobile (`360px`–`767px`)**: Compact 56px top bar + 60px bottom tab bar (under 15% aggregate sticky height on 800px+), full-height snap ayah frames, `44×44px` minimum hitboxes, rounded-t-3xl bottom sheets, and 2-column responsive segmented grids (`responsiveGrid`) for longer 4-option word labels (`Arabic Script Size`) plus `2×2` non-pill topic selector cards.
 - **Tablet (`768px`–`1023px`)**: Start-edge 76px icon rail + wide vertical reader canvas + edge scrubber/action rails.
 - **Desktop (`1024px`–`1920px+`)**: 236px start-edge editorial sidebar + centered vertical reader + optional 420px docked Deep Study split-pane inspector (`>=1280px`).
 - **Logical RTL Spacing**: Uses CSS logical utilities (`start-*`, `end-*`, `ps-*`, `pe-*`, `border-s`, `border-e`) so switching to `العربية` mirrors layout structure cleanly without broken margins.
+- **Form & Control Tokens**: Shared `.ayati-input` and `.ayati-select` utility classes in `app/globals.css` enforce `color-scheme` parity, hairline borders, and Midnight dark-mode contrast across views.
 
 ## 5. Motion & Accessibility
 - Routine transitions settle within `150–220ms` using `cubic-bezier(0.16, 1, 0.3, 1)` on compositor-only properties (`transform`, `opacity`).
 - Honors `prefers-reduced-motion`.
 - Visible `focus-visible` rings in Emerald (light) / Muted Gold (dark).
-- Zero `window.alert` or `window.confirm` dialogs; destructive local resets use inline confirmation controls.
+- Zero `window.alert` or `window.confirm` dialogs; destructive local resets and reflection deletions use inline confirmation controls.

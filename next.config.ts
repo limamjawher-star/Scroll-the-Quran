@@ -1,25 +1,36 @@
 import type {NextConfig} from 'next';
+import {resolveNextDistDir} from './lib/build/next-dist-dir.mjs';
+import {buildSecurityHeaders} from './lib/security/headers';
+
+const distDir = resolveNextDistDir();
 
 const nextConfig: NextConfig = {
+  ...(distDir !== '.next' ? {distDir} : {}),
   reactStrictMode: true,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  poweredByHeader: false,
   typescript: {
     ignoreBuildErrors: false,
   },
-  // Allow access to remote image placeholder.
-  images: {
-    remotePatterns: [
+  async headers() {
+    return [
       {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**', // This allows any path under the hostname
+        source: '/(.*)',
+        headers: buildSecurityHeaders(),
       },
-    ],
+      {
+        source: '/data/reader/:pack',
+        headers: [
+          {key: 'Cache-Control', value: 'public, max-age=31536000, immutable'},
+        ],
+      },
+      {
+        source: '/sw.js',
+        headers: [
+          {key: 'Cache-Control', value: 'public, max-age=0, must-revalidate'},
+        ],
+      },
+    ];
   },
-  async headers(){return [{source:'/data/reader/:pack',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]}];},
   output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {

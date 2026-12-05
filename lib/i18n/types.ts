@@ -106,6 +106,7 @@ export interface Dictionary {
     streakLabel: string;
     daysUnit: string;
     totalReadLabel: string;
+    totalCorpusOutOf: string;
     ayahsUnit: string;
     adjustGoal: string;
     plansHeading: string;

@@ -1,0 +1,55 @@
+name: AYATI Phase 12 security and study integrity verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ayati-phase12-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_RECITATION_PREVIEW: 'true'
+      NEXT_PUBLIC_AYATI_CLOUD_PREVIEW: 'false'
+      AYATI_PUBLIC_INDEXING: 'false'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Verify pinned Quran, translation, and study sources
+        run: |
+          node scripts/content/validate-tanzil-metadata.mjs
+          node scripts/content/build-tanzil-arabic-bundle.mjs
+          python3 scripts/content/build-quranenc-bundles.py
+          python3 scripts/content/verify-muyassar.py
+          node scripts/build-reader-packs.mjs
+          node scripts/build-study-manifest.mjs --check
+          git diff --exit-code -- data/quran/generated lib/quran/reader-pack-manifest.json lib/quran/study-pack-manifest.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Unit, content, typecheck, and lint verification
+        run: |
+          npm test
+          npm run typecheck
+          npm run lint
+      - name: Production build and reader bundle budget
+        run: |
+          set -o pipefail
+          npm run build | tee /tmp/ayati-build.log
+          node scripts/check-reader-size.mjs /tmp/ayati-build.log
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser security and study integrity verification
+        run: npx playwright test tests/e2e/security-headers.spec.ts tests/e2e/study-integrity.spec.ts tests/e2e/deep-study.spec.ts

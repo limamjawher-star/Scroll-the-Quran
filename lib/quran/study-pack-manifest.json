@@ -1,0 +1,2312 @@
+{
+  "schemaVersion": 1,
+  "resources": {
+    "tafsir": {
+      "resourceType": "tafsir",
+      "sourceId": "arabic_moyassar",
+      "version": "1.0.1",
+      "provider": "QuranEnc.com",
+      "publisher": "King Fahd Complex for Printing the Holy Quran in Madinah",
+      "coverageVerses": 6236,
+      "chapterCount": 114,
+      "maxChapterBytes": 262144,
+      "chapters": [
+        {
+          "resourceType": "tafsir",
+          "surah": 1,
+          "path": "/data/study/tafsir/arabic_moyassar/1.json",
+          "bytes": 4626,
+          "sha256": "db2d343b52b38fa3a308df71c21f1f6d8b8b31c63403a9037a3fd4f48f97ebf6",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4bf12747431ac453516fcec156565f201106cac70a0df76c11c468ec6155e6f2"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 2,
+          "path": "/data/study/tafsir/arabic_moyassar/2.json",
+          "bytes": 165656,
+          "sha256": "1e78f74754c9239dd0230793da9579185a7400667fa210f5df1c76d8a77fe7a4",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "f6022e11ce6dca85cc3be2c8d537a8cbc7978ed29e24c0837120ca6acbe318a8"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 3,
+          "path": "/data/study/tafsir/arabic_moyassar/3.json",
+          "bytes": 94265,
+          "sha256": "a93344022c7ef3415868dbd246b4552c6635b38b07962b46ad73cfcab1d7d001",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "05607a77e5d6af613bcb03cb31c4c53bc062e2ef43ce69ad1491f559a2e97bbd"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 4,
+          "path": "/data/study/tafsir/arabic_moyassar/4.json",
+          "bytes": 93341,
+          "sha256": "746a415f339d8410a8d699c45463712da076928954cf7e89f39b556fb2ffe007",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "03f21bfe41c8b5d742e4ae335cc18b5a7324fc6a4b06728ff7072b7f5d38b515"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 5,
+          "path": "/data/study/tafsir/arabic_moyassar/5.json",
+          "bytes": 71105,
+          "sha256": "7cd4fd4512d933d27fd293b98da39e086264aa01bcdcdb60946f79c6808235b6",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "2d37c0a886d45249cef1b7d1e32445bb21bdb1410519ab1193f5341e4cb9c37c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 6,
+          "path": "/data/study/tafsir/arabic_moyassar/6.json",
+          "bytes": 85197,
+          "sha256": "ee1a7bda96209a9ac15acf6f830af17f2ba3809d307dd567f5c5b7b31b48160a",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "846ba99b90a9c89c67f8ad8fd2b912776029974ad6e273b3f41b9446c49e23c4"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 7,
+          "path": "/data/study/tafsir/arabic_moyassar/7.json",
+          "bytes": 95126,
+          "sha256": "8c86568cc7e1abb31df5a9ea6bab27aaa0c0bdb0b6be0b4619fcf4b07cdf2bc0",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "6fc9462787ebae0be9109c0b17f1921af35d780d7d4071d7badbe60eb8d7501d"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 8,
+          "path": "/data/study/tafsir/arabic_moyassar/8.json",
+          "bytes": 35849,
+          "sha256": "be89fb8639a35232a51fd3279f5ed3ed4a6ae7333977082606c13b3f04784b82",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "24fee857cd78c696d71b09eaa986516c834b2df6b543c719b19f0fbc27e92b72"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 9,
+          "path": "/data/study/tafsir/arabic_moyassar/9.json",
+          "bytes": 65169,
+          "sha256": "7ea7bafbdba1d00744ddd3a2ea9a1baf1dc6f2c562cdfbf9bc6f739c66ef976f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1f097a0d5d477dc489e50a44a50902bbbf9c8c6f02ba5f3f49eec66d8c9757ed"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 10,
+          "path": "/data/study/tafsir/arabic_moyassar/10.json",
+          "bytes": 49676,
+          "sha256": "3e5b8897e349203e564c58ff455ef33131f13085810113f179bfb891dc3247ce",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "0dc2c507c5db2ce96376510d704fd36209ed3139456166002f8963024819bf2c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 11,
+          "path": "/data/study/tafsir/arabic_moyassar/11.json",
+          "bytes": 52493,
+          "sha256": "2423c039354ef13b7f00d4f5db80c509d895aa25bc730a903aae371785b04663",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "448004b9e43aeaef2d00a88d8e58d76bac7ae20ed56805b0984096ceba7b2c79"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 12,
+          "path": "/data/study/tafsir/arabic_moyassar/12.json",
+          "bytes": 43873,
+          "sha256": "732d24f5836f9f76ff4485c3f53e9d487f0a7834ef1fe9c5493cf52fe3e81638",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "d21c1ca12941adc9f0fd2ac907093b2f0bb5f34d563ca9824a1c11649f4aced5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 13,
+          "path": "/data/study/tafsir/arabic_moyassar/13.json",
+          "bytes": 22530,
+          "sha256": "543052bb06a4350b096f0abb152ea5ff7159c96336ef2d76629b1568ff193765",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "c03dfc7c74437ae545bbedeb9815a6673d90b6ab68476a5488b009bf236d8410"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 14,
+          "path": "/data/study/tafsir/arabic_moyassar/14.json",
+          "bytes": 23793,
+          "sha256": "e783107c4c5cfd1679b918f6c3cc326eede31d14113913597f385a391dcaae09",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "12c3fc00caac3d3057549bf0b179e7a3bff880c5308000502d45b0c59240eec2"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 15,
+          "path": "/data/study/tafsir/arabic_moyassar/15.json",
+          "bytes": 33526,
+          "sha256": "93e98441b182330122352d35141c577c56051b7d0b9eb5e0d650dd7aedaaec3d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "abfb4996623434b8c7de3bce99014911e740d927a978247d642532186620524b"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 16,
+          "path": "/data/study/tafsir/arabic_moyassar/16.json",
+          "bytes": 57036,
+          "sha256": "4576937781092f75fd451cacf820fd59e1f87ba91576d1a2d5336dd4a68e6360",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1579a53470dfb6088880fc129b7922fa274680f4e9db2e86de87c6b6d7d09af3"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 17,
+          "path": "/data/study/tafsir/arabic_moyassar/17.json",
+          "bytes": 46012,
+          "sha256": "3d92650c8db006a1f4e95cfec6e894eae4530f4366210b89a27c0d15531992fe",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4b000af185a455671bfbd754ee8f0a1c33246fe5e5c262384306a6efe650cf06"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 18,
+          "path": "/data/study/tafsir/arabic_moyassar/18.json",
+          "bytes": 42970,
+          "sha256": "1812862c137fd6a55cc0fb7ffe45e6cf64d8b38c2770ec7df1919261d8f4950e",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "57c0cde57735bf63f0ec5633d2e9d4e992b1aa8317173582cce86ccecf9624f1"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 19,
+          "path": "/data/study/tafsir/arabic_moyassar/19.json",
+          "bytes": 26850,
+          "sha256": "ab5137df9c6b15d318151eddef920fcc6478ead88b67064b801c6ac70349d181",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "68d1ed82c5e70c38585104819d755e264a1f8a5d0c86121e83e3499e008716eb"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 20,
+          "path": "/data/study/tafsir/arabic_moyassar/20.json",
+          "bytes": 45778,
+          "sha256": "b2235b230f26191d3d6d0fa48b2b617eb718b7eb584cefbb886a59ddba057486",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "09b00974585f85a04f1be0b0c6a6ebbf574891417b933f8a4acc27e0f5c76f92"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 21,
+          "path": "/data/study/tafsir/arabic_moyassar/21.json",
+          "bytes": 38169,
+          "sha256": "880b3a612bf89da997ac750ac51eebe2b6b660078ffef2531d35d0322b789709",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e964f55345e880964167a9c3eae05fd5a81bbaeb2b95ccefdacb7405afaec049"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 22,
+          "path": "/data/study/tafsir/arabic_moyassar/22.json",
+          "bytes": 46974,
+          "sha256": "4a2b0bbd01bf73c24fd9a2baec9f5e56824fa286b4c27d610aa4003070b27aaa",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "a6496dab1a05bac9759d84d079b68fd007e9e6502dda9ab62167b7e872d5ba5a"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 23,
+          "path": "/data/study/tafsir/arabic_moyassar/23.json",
+          "bytes": 31606,
+          "sha256": "fd53396d60aa8a9ec2cf18c71394178d0ed04c06d4852b5cc40b97e8c3b470e7",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "be07e7a4011331d4b002d9ed9366d03bba2bc32e803c76e57da719d5e8b66844"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 24,
+          "path": "/data/study/tafsir/arabic_moyassar/24.json",
+          "bytes": 33641,
+          "sha256": "41013476f892dbed99f691d937a1dced2df495ca33a9e763cbc6038947b4ff1f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "29f1ab6bfaa8cdb3d15a26c0f000a198be3b1ddf5792907da02171fe5b4beba9"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 25,
+          "path": "/data/study/tafsir/arabic_moyassar/25.json",
+          "bytes": 35040,
+          "sha256": "beb056118067fe14608ca456eec5932cd195d59d46e7aa1ee5aff83d5e47ef81",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e02c0ac6cb6773b1be0db35ad5ba8d12a98420d7a99d23b34f9f29d1100fc6b5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 26,
+          "path": "/data/study/tafsir/arabic_moyassar/26.json",
+          "bytes": 90308,
+          "sha256": "5ff446b801a2e0ae54c59b67be8727030610d4732f860b2d179269b9cd4dc0ae",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "7498b0c6c022819dfe83f3d876ed3d08b920c743afd0ee09b483d5a494846126"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 27,
+          "path": "/data/study/tafsir/arabic_moyassar/27.json",
+          "bytes": 45726,
+          "sha256": "bc18bb0c5ffb257ac58c086041407c8d477a0a2f36676db36e9e1389294bf1a0",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "13fec85b7979de0728e04883113e39e5ac846c50ef84d3860460a821110d798e"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 28,
+          "path": "/data/study/tafsir/arabic_moyassar/28.json",
+          "bytes": 35878,
+          "sha256": "27b721c19651627d0aafd28d0d5dbe59fd45bae433d5dd97332b8192be2026f4",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e9c75d0ba5e5c99806febe0f953453f59b67c20a05af89116b51b40af1551705"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 29,
+          "path": "/data/study/tafsir/arabic_moyassar/29.json",
+          "bytes": 29358,
+          "sha256": "5120d950664f0daac5c305d558fd1b209fbc16565c582ded2bd07db068502b28",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "6d746b27ce6f33fc39db6cd761a33099d330c864f21b14146c731bd462cb8384"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 30,
+          "path": "/data/study/tafsir/arabic_moyassar/30.json",
+          "bytes": 26677,
+          "sha256": "ce748dfad76be90053274307c0f7f1e31258b17eeec10652cbb6f4fa2813291f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "015b294f2a7948c575210467598ad9d6e79e19498646a787a1951f3dc9345a2e"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 31,
+          "path": "/data/study/tafsir/arabic_moyassar/31.json",
+          "bytes": 14091,
+          "sha256": "db1c950a81dbb44f495d1ecafbfe2c70b9fe1df102409f155b97a1b1919c7c91",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "8b7069d94f2a35662ec1d34904adf95d11810948eb79f8b1cfbdfd5abf7fa189"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 32,
+          "path": "/data/study/tafsir/arabic_moyassar/32.json",
+          "bytes": 11765,
+          "sha256": "630795ec152083ea13442f154f996c94e0d66caad1d6b159caf1053bc4778b1e",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "5fcece011d3182ef2b4cf512c4951c1c1f16318a78928560a7bd08c7ca6f848e"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 33,
+          "path": "/data/study/tafsir/arabic_moyassar/33.json",
+          "bytes": 39681,
+          "sha256": "9f74aad628f7c4de4b5bb4215e18022b5a57a7d4f4faf387130563254c2b8db6",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "b50afa3cc07006d18b6f27bcf72de584c21fcbe78bff1bb2139bb82b4f110e0d"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 34,
+          "path": "/data/study/tafsir/arabic_moyassar/34.json",
+          "bytes": 24624,
+          "sha256": "066a58d81657779d814550d9ce8cf22cf43092a8162c52fe8152377d3a445ecf",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "9d95d25cec0cc8939001f77a78b6c94ff6d207003150726479b6e24eaa175504"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 35,
+          "path": "/data/study/tafsir/arabic_moyassar/35.json",
+          "bytes": 26458,
+          "sha256": "d1a15a480cbe5f3a3134aa31502ff6408cb1f37433b61fcd1bbbb6debd6bfb3a",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e1a3ad8362707a7608fe98ebfd7aada16ff8b433635dd70ad79311c8465d2dd1"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 36,
+          "path": "/data/study/tafsir/arabic_moyassar/36.json",
+          "bytes": 26771,
+          "sha256": "50d5be98a8fbce1605f994bc80b6cb0fd7edc15ba2fa756b591d3a19b976f393",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "6e4f2e90fd1e897475c59a1b25c07bce6656e164f234dc72582e971d5ff39e5c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 37,
+          "path": "/data/study/tafsir/arabic_moyassar/37.json",
+          "bytes": 53556,
+          "sha256": "66923eed241acae904984b27c40aa7566975329003aebb5a86c72daea1a35ea9",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "2852ca98d00b800f2348ad9700cd1c9a6d5ed7f528daf88b1ad8518297a3901d"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 38,
+          "path": "/data/study/tafsir/arabic_moyassar/38.json",
+          "bytes": 31002,
+          "sha256": "4b07eeeca7e282b5160c3b4daa3f39b7af32fc39819c758d05deec1ff2068bcf",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "77de5caedbe0b1b9f1ec7870a61ac99ca3442aa3b815edd12083570d161559ee"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 39,
+          "path": "/data/study/tafsir/arabic_moyassar/39.json",
+          "bytes": 36373,
+          "sha256": "78d9c593556a7b35a53b61d8b8a1b1e8ebba8357c7ac91d21335f84d040cc2e1",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "434344929260bdfb020ed897811b4a3c901d1ff5352abb16728030a7567c650f"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 40,
+          "path": "/data/study/tafsir/arabic_moyassar/40.json",
+          "bytes": 37588,
+          "sha256": "958aa5480f84fa32a1eb71b918bb3da26ec4ad174fb6227913852db05b5c8b9c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "12407c15bbecf363d857946ae642121bedc2bb7c630bf2e6e806c947fb1baa8c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 41,
+          "path": "/data/study/tafsir/arabic_moyassar/41.json",
+          "bytes": 25650,
+          "sha256": "c7f8c2ce3d2ef1351db50f352c7688b6cd5cc50889a43a2fd4ff2be019711ba7",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1816436a09f7842914383310803ebee8f7bc40668c3e5d60d7fc3cd69d22c718"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 42,
+          "path": "/data/study/tafsir/arabic_moyassar/42.json",
+          "bytes": 26139,
+          "sha256": "7557c3463d08d0811e467ccd299946c06a6caba63bd537bf0736aab17d8fe5e1",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "263c0d7bf5217e58b6ef4f9e2bc97fb9ed911fb96238a4e7fcad7add79af1c75"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 43,
+          "path": "/data/study/tafsir/arabic_moyassar/43.json",
+          "bytes": 36359,
+          "sha256": "eb9757beaab380a9a4e298423dd18418dbc3b16ef7d1ef7171bcd4e7f417a9da",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "2f862b8821083a8543c31c4132455b56008f4d929e25fc34292d39183e849ed8"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 44,
+          "path": "/data/study/tafsir/arabic_moyassar/44.json",
+          "bytes": 27316,
+          "sha256": "5b7f3f6a80a7b7b5ef88749f8a4387cdd5506f174c61db6567ea3f24c2193854",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "c690424f919a2b089433d1529d4bf0fcea367851067df501354e1eddab6acf65"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 45,
+          "path": "/data/study/tafsir/arabic_moyassar/45.json",
+          "bytes": 14701,
+          "sha256": "ea1dc4bf1ad57297e322768ff5550885d58349f34d88a2759401400e13b1fe67",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "9eb36b52585b44d91b3166f64ed1ed57747149db0f1903ae76e2e2afabedf218"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 46,
+          "path": "/data/study/tafsir/arabic_moyassar/46.json",
+          "bytes": 15383,
+          "sha256": "75cec5b2f58673011a1023c472aa296fd96b7591b23eabc431ddb79d5a73a09f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4e1d25a4883e6ea0c92aa813d7fcd9b177ecf30cbe6c20afa5e5188e7ba3204d"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 47,
+          "path": "/data/study/tafsir/arabic_moyassar/47.json",
+          "bytes": 19767,
+          "sha256": "268d0710caa6ea935c0d2f56be4af204f2a6e96121be5db8b67da70b1cd6021f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "de464ad49ca56add34082b3b36cf7665f0f065ae1b83853e7a24e26f2bfadad2"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 48,
+          "path": "/data/study/tafsir/arabic_moyassar/48.json",
+          "bytes": 20374,
+          "sha256": "72fc0994645b2c2a499fa465e7e1dc0349e61671c7ab6ec5295f1321057ed8fd",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e3608e1ce0224739e9a8066ab2f671e011328dbf4e7fa132cd10e164fe76f389"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 49,
+          "path": "/data/study/tafsir/arabic_moyassar/49.json",
+          "bytes": 9020,
+          "sha256": "2dc568908c92c2b1881019e9ffc01d03c1f673cd94725e702aba5c66b81b485c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1bb4a09bf607e1cdfba499a22d36ee077056544b8fb5f84d4fb2d752295b82eb"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 50,
+          "path": "/data/study/tafsir/arabic_moyassar/50.json",
+          "bytes": 14745,
+          "sha256": "13962034c533b2b03ca14b260034e17b52539bca9d2cde9db722441e8904ced8",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4d0b4358f3ccde765a35c7098bee0a976bf0768ded682329435e36aba4f66c05"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 51,
+          "path": "/data/study/tafsir/arabic_moyassar/51.json",
+          "bytes": 20916,
+          "sha256": "e830fe8f8dd5c1533d70b8a25b0f2317cc53cc001c45815f8c28f054d4cbc430",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "5702774eb3a1da412efcbc8012089e95057f4e96ffe11f6ffe10b4a39437d1f5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 52,
+          "path": "/data/study/tafsir/arabic_moyassar/52.json",
+          "bytes": 19580,
+          "sha256": "6f6e89efd103188fa9d9d62c6a9d4edaf1d9e493eff978384ec9d96d5ff0df50",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "840989959efc0d77fa9504683011937abadb67680d6941e0d787b93623db4293"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 53,
+          "path": "/data/study/tafsir/arabic_moyassar/53.json",
+          "bytes": 31064,
+          "sha256": "33484990b39f02eed370089b166141c1701847055746e381e622123b82d261fb",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "35ad5942435d1afd95118846d9b6cf0c2623656df40b1ef81065320f4c1c7ea5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 54,
+          "path": "/data/study/tafsir/arabic_moyassar/54.json",
+          "bytes": 16184,
+          "sha256": "75314bd7e949af5a33a0149b4f8d8baaddcda239262bebccec15b6350585ca04",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "108c5d2b3712b7e24d36316c2bb8d3bf6f12d4a7de661ef732fac38377c91b7e"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 55,
+          "path": "/data/study/tafsir/arabic_moyassar/55.json",
+          "bytes": 16941,
+          "sha256": "442d4451aa5acdb2a654aec3ce9d74a5a9a36fee516e9c70f017132123dfb5ca",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ae907bc38745757c73acee44c6a71b08ba63927f9ad18b10ef63c354f71aac71"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 56,
+          "path": "/data/study/tafsir/arabic_moyassar/56.json",
+          "bytes": 29746,
+          "sha256": "d48c52262be9c387e8c1d81f5ffbd5f1b121dfa39ed09624af6943d1be20da81",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "8ab5aea95faa8b0edf533468b711d7962ae11d9ba397cbd72dc4f128fea655d1"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 57,
+          "path": "/data/study/tafsir/arabic_moyassar/57.json",
+          "bytes": 14344,
+          "sha256": "0b7b7c770df928210162e0ef58c9ac5239295d3134afe5608cf03aa255379151",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "69c00cbd8c31ef3860ec033881be12baad9bbbb499aa3a4af38add0538053127"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 58,
+          "path": "/data/study/tafsir/arabic_moyassar/58.json",
+          "bytes": 12495,
+          "sha256": "3e885f9402ceb83c4e60045f7ec66a3738e4496dd3dc63c2db09b49aad5dc66c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "995a3ccce3ea9cdfdf9e375239d3bc233bcc047f65e7e2358d29b02cf1274893"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 59,
+          "path": "/data/study/tafsir/arabic_moyassar/59.json",
+          "bytes": 12576,
+          "sha256": "f1f226b9d845a7d19de5ce6069a9dc3265abf4cb2b51a0aaa4d17b038f191e7a",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4ede53ffbef91f2ba4e78528650d79f40a1919d36377b7659cb71fe97491f515"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 60,
+          "path": "/data/study/tafsir/arabic_moyassar/60.json",
+          "bytes": 8649,
+          "sha256": "2c41c222f18bf713b82bcbe31361bcb41f4eaddecfd077dece79fc0fc37a854c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "f8a311c626f0fb22632dd86604d31f7ae129d6d2cd01b7d44cbf1d9e3257f33c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 61,
+          "path": "/data/study/tafsir/arabic_moyassar/61.json",
+          "bytes": 6283,
+          "sha256": "f06f27b94641b147ffa560782ae1ddd3810a486e87683b01237aff9c3519d1f5",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "89abc84d7fe84c777dfa6423600d68654054be89c4532b813cde8975c31118fb"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 62,
+          "path": "/data/study/tafsir/arabic_moyassar/62.json",
+          "bytes": 5691,
+          "sha256": "455b9aadcb0098b7503ceb6cbad0f5d4e281d64197a6dca3d4f8613f028d988d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "789ba0144938aa24d3977d3a64d2744ac5d31ad1f8ffd4def82c86875bb73256"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 63,
+          "path": "/data/study/tafsir/arabic_moyassar/63.json",
+          "bytes": 5778,
+          "sha256": "feca713cec70f3a43e76565b52723824502a8c591f2e02bb8bdb0865581b22e0",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "26237fec6fc241f5214d3d238d127d8021de7f47f2aab9a17933bc997836d6a1"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 64,
+          "path": "/data/study/tafsir/arabic_moyassar/64.json",
+          "bytes": 7338,
+          "sha256": "2aab5e9cbe9d35dd90f2dc1e0917e3efab480b8c4cf741e213a41106811dac1d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "435d62661d2b29ade08facda6a762e277932f2433fb0470e37a66a18725033f0"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 65,
+          "path": "/data/study/tafsir/arabic_moyassar/65.json",
+          "bytes": 9502,
+          "sha256": "b2c0b4813b3ff2605f7770ae23e7af6a0f07a5588de4dcb3f5d7865a5c92fc5f",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "24816e4d0ae64d1a2ef828a0852756b64322817a5bc66ea3657468e92230ec79"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 66,
+          "path": "/data/study/tafsir/arabic_moyassar/66.json",
+          "bytes": 6928,
+          "sha256": "1225698e5693278f4ecd8f7898ef7f4d37565923d53dc423a426373b734d629b",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "34409b4aa16ebeef123099e0705e7bf7fe72e8a8dab3c8a229dac7a5b3fa9045"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 67,
+          "path": "/data/study/tafsir/arabic_moyassar/67.json",
+          "bytes": 13397,
+          "sha256": "f0620b8ed1a2b70f7c8a8356209b5273895d9624aed9e8f427c0866a4c6ac297",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1344e423a5d901dbe8a327976dd56a3c29dd6a92083c78d9dc5a50c2395185e5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 68,
+          "path": "/data/study/tafsir/arabic_moyassar/68.json",
+          "bytes": 33814,
+          "sha256": "52cdc7a749f6142fd639e6a301969209dd85c776eb94bdee39ae742e014a8ced",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "8384212c4f849e21b18cdfe2c1437e8d2a125c84ca6b9610737a44d9f6535f3c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 69,
+          "path": "/data/study/tafsir/arabic_moyassar/69.json",
+          "bytes": 29059,
+          "sha256": "a87621826c1835bdb74f27470414dd92324efdfdea00d9ca4faab2bb11f051f1",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "dd3b0a1af0d1604cdfb689e2590c2cba49f21eeaa3c1c7f143745e1fa174f751"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 70,
+          "path": "/data/study/tafsir/arabic_moyassar/70.json",
+          "bytes": 29316,
+          "sha256": "17ed5a40d8c7d9bfdfd62950c0f987b5f0a20006a6b71a57fd7539e4412dde2d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "dbf06f9e406c73675bc7e40f8be5a7faeada1af2ee66b817c2bad75395c71420"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 71,
+          "path": "/data/study/tafsir/arabic_moyassar/71.json",
+          "bytes": 28596,
+          "sha256": "dd85274320b1b21d1f7e1c6a8d28a3e54f97955061420e20b31b55a5bf944726",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "8cfc62d3a35ea93f0e3872f4bfae9bd92199f32792ac95ea20693b593f5c0dfe"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 72,
+          "path": "/data/study/tafsir/arabic_moyassar/72.json",
+          "bytes": 13982,
+          "sha256": "9f7cf08268778857cdbd35b0cf32811a7395d9951837743fe6ca640206bcf196",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "011beefade8948642c7a6d560edb451767d01226ec55035034a5c55fbdcee4dc"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 73,
+          "path": "/data/study/tafsir/arabic_moyassar/73.json",
+          "bytes": 8283,
+          "sha256": "f9a6fdf1cc1ea1593ecc70e62d9757efb6084b3232f6496b5e6c9ce1e24b0ec9",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "2c066540a84dce7c7de8a535d9c39cdc6bbc4429d56fd423094e7b89bbdde810"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 74,
+          "path": "/data/study/tafsir/arabic_moyassar/74.json",
+          "bytes": 37122,
+          "sha256": "470fe59ec737b2dc2de09fad7d3e424e617b6cc444e40c359e4205694384570e",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "5af3bdacee31877e6673668d46f2e8edb96225094391073da4542963d58b223c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 75,
+          "path": "/data/study/tafsir/arabic_moyassar/75.json",
+          "bytes": 17789,
+          "sha256": "04a5da52a771b2185578fddd7502a23f92fcd160062fcf3f3a78e2e3fc3457f3",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "92f5e00df884794fa029eac9d4bdc2b0383a66297e3fd77b8f812a3694ba9f8c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 76,
+          "path": "/data/study/tafsir/arabic_moyassar/76.json",
+          "bytes": 18280,
+          "sha256": "e04091456a00140ac932d6597fccdbbef2d411ea0a1a31cab8cc8306adf02ed4",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "a67442149a10ec00d7167f9bac519bbde464a7db8a371b28ac0d68a4922ca094"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 77,
+          "path": "/data/study/tafsir/arabic_moyassar/77.json",
+          "bytes": 26310,
+          "sha256": "ae151bbd410f38dc7612be1f6967680a3d156495604cb2b2fd58941c6bd64d1b",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "48189f123864c8d3d187dc4591dbe26dac700fd09851540fa3fd5c3b5a2be559"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 78,
+          "path": "/data/study/tafsir/arabic_moyassar/78.json",
+          "bytes": 15587,
+          "sha256": "455d938b92e1a503517b37cc6f9335c1914943755e8072aa89c3935c888ed5ad",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ce3720e7790b3e40baeaf90250941aec775b3445c2de567d8fbda24e9fe9f277"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 79,
+          "path": "/data/study/tafsir/arabic_moyassar/79.json",
+          "bytes": 22820,
+          "sha256": "5129da8124c2e99cbe3b2e3277eaea3ea9356ea288b9530e211d97d8dd278b6a",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e4740b5cd8d40d3580062d21df164b32a1f22abaff57e39d5d994c32bd9d35d3"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 80,
+          "path": "/data/study/tafsir/arabic_moyassar/80.json",
+          "bytes": 21227,
+          "sha256": "d00f043ed2f04515f54fda6757b48a78da5d801c95e37fc95cedb761354701a6",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ef7302b0288bbd675ae5baaedde3ad6d9fa401de29177250141025ceaffa520d"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 81,
+          "path": "/data/study/tafsir/arabic_moyassar/81.json",
+          "bytes": 24335,
+          "sha256": "d6f85dfbf684dcc29c642f0982a7ffc851573c6591fbd16279c56c5c1dbc6fa2",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "6b76144057e911e69de3aa152284f9e02475e7ef1ef2854267abcce02dc379ac"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 82,
+          "path": "/data/study/tafsir/arabic_moyassar/82.json",
+          "bytes": 7545,
+          "sha256": "ba43728a12c3f4225fb335e9005700a8fe85f126b18f4c98e3011e23f26d20a5",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "579d6d14ad77907c314589dbe31e21417307bd7b163188a860b8325bdf3df902"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 83,
+          "path": "/data/study/tafsir/arabic_moyassar/83.json",
+          "bytes": 22168,
+          "sha256": "e2d33ca4dd19b2a3fd3772e2a3daeb67fc7b146bc087f1d7ce8a916c87da3091",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "06c3aa00658c1310ce3e087f9c5b7e51c25b1154fab0cbc17389e32aebaad0d5"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 84,
+          "path": "/data/study/tafsir/arabic_moyassar/84.json",
+          "bytes": 13646,
+          "sha256": "e58603da0641071662d98d41853c947a01b5eeb1940d5d58a01234d181874531",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "f0dd3bd53595a133692a0880f9685b199a033be477bf4c66f739c8a63d7cd476"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 85,
+          "path": "/data/study/tafsir/arabic_moyassar/85.json",
+          "bytes": 18070,
+          "sha256": "2ec691283334ac8020ee936cac05263246ccd3ede2fabd8142b9dc3bfb64432c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "4ad66bb47942d1b0e4f27472d37bb64899bed56e5df95899824a1eff28b8129f"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 86,
+          "path": "/data/study/tafsir/arabic_moyassar/86.json",
+          "bytes": 7488,
+          "sha256": "b5329ae7f9c4be9f433f2a4293fc7363de446a04d69c4bbeaebb952b509dd7dd",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "df1e1f1d39613fe1578867482c12f70a4b19e23a8badc0039c6fad2d8a0ce1cc"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 87,
+          "path": "/data/study/tafsir/arabic_moyassar/87.json",
+          "bytes": 8155,
+          "sha256": "4e1229d17dff27d48715a434a54a63c67c63b5b7844111188f900424e56287da",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "7ad093b7963a104d4c7f77cdc9510d31ff4e8bcce097336e50888a6196825b4a"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 88,
+          "path": "/data/study/tafsir/arabic_moyassar/88.json",
+          "bytes": 10974,
+          "sha256": "901cb94268e52410a2a462408411870945b25c0577634485b4dfebf6e7d52355",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "04c2d41ac9ad57abb966f5ab6ebc05a2da60d2eda2fbe2934864ceb02978e223"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 89,
+          "path": "/data/study/tafsir/arabic_moyassar/89.json",
+          "bytes": 11227,
+          "sha256": "a5d064a0dc69cacc8a35648d012763c766f0c3d08a0f2bc688f0bc3674cc6383",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "bfdf54beddd9be97144ed786f5832318c5730df2039fbd993acfaaef84692657"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 90,
+          "path": "/data/study/tafsir/arabic_moyassar/90.json",
+          "bytes": 6063,
+          "sha256": "3163e4c2946ac32e24adc7d37e2ee9b1399211fcaf08154c5b7d374100e0dd97",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "e4db62eb4b9432762693400520ccca53548a7afcff192f70440454b7aa7c09ee"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 91,
+          "path": "/data/study/tafsir/arabic_moyassar/91.json",
+          "bytes": 11508,
+          "sha256": "0ed2e3a443d64f4a55fc171a3b214c73fd01d5d774e7fd2a957ec81f06b1f8a0",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ed14d71c3b176836663bff64ff285f4e775d00af0c9e63758c2eb1733cf4fbb2"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 92,
+          "path": "/data/study/tafsir/arabic_moyassar/92.json",
+          "bytes": 6758,
+          "sha256": "0a177a40a41803786d802d9a3d04a773fff51dc2b7e435b8f4306051932aab3b",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ddc5b95f62e0c471c02156facd9227d5d6e18366b8de418669f3f9df06061874"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 93,
+          "path": "/data/study/tafsir/arabic_moyassar/93.json",
+          "bytes": 4355,
+          "sha256": "4525e1207d95e394290a115fe76e38dc77d3e787960198cc73b9714823775009",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "f6943c5edc9b54955beee5dcbec86849e2f9681edf633c34f13f6d2221860309"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 94,
+          "path": "/data/study/tafsir/arabic_moyassar/94.json",
+          "bytes": 2006,
+          "sha256": "bc81fa8290238736e902173d9e544c85619315014cf9a66ef581aa22d3124045",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "a89b7c19eca50429886f38c937e525176550cf277e65da9a9299fed19c6cace2"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 95,
+          "path": "/data/study/tafsir/arabic_moyassar/95.json",
+          "bytes": 4744,
+          "sha256": "eb33ef9a87424bffee94f3eae745fce3cf3e4ccec0d25201685f640abe40771d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "49df488ca43c60f665b2f0d33c0da40988ec818d7da76f506cba87670a0cc7eb"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 96,
+          "path": "/data/study/tafsir/arabic_moyassar/96.json",
+          "bytes": 12095,
+          "sha256": "0c2dba34c4b07c6532fd20f69315a4979d5dbf468a821ab97ebddd16b57736e8",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "a99aa731c81bb3cf49e25d7dc4a4b40527fe86ea354fc527331574ec1f410626"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 97,
+          "path": "/data/study/tafsir/arabic_moyassar/97.json",
+          "bytes": 1272,
+          "sha256": "07fc896cb61b0e12d6aa91b9ff492a99351e7b7babc45b47e02a2ff58f17fb54",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "2c2f029205d3204af6347f1f706f40dbaa927fb5000a7346a00f3f8d576452cd"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 98,
+          "path": "/data/study/tafsir/arabic_moyassar/98.json",
+          "bytes": 2750,
+          "sha256": "ddaccd341431e246554b488a33507c06d2313519a25a382c84abc801977626be",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "ad0bba32866cccc332a223f370e60d7871e18bcfff6bce90ae26eba3798d6f6c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 99,
+          "path": "/data/study/tafsir/arabic_moyassar/99.json",
+          "bytes": 2252,
+          "sha256": "ba3050b55e701139828c59063c070aa1658f4e9e9de38a8b02959fc131e2193c",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "28cbba87976db6f80a6aa2c0872569508f563ed3cf0f07ddd6fe9341575eebb8"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 100,
+          "path": "/data/study/tafsir/arabic_moyassar/100.json",
+          "bytes": 2182,
+          "sha256": "922d561761cdfdccf5a7f8ff8ab9a5a6daeea89f369bb710f770e4ca309900c4",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "eff2e08031bba5599729b3669a759a4763a285364034102ae927ebb4f9fb6445"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 101,
+          "path": "/data/study/tafsir/arabic_moyassar/101.json",
+          "bytes": 1899,
+          "sha256": "c5fb20e15b01b8a6798c4ea528254d590694bef668e00726516d8d0d30f1f411",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "8fca679d034c9519e5605abbcc135499154740336da415ec5e7e5e1433337d5b"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 102,
+          "path": "/data/study/tafsir/arabic_moyassar/102.json",
+          "bytes": 2619,
+          "sha256": "17da05d1531ed9110f475f5d2aafc9f9a10c6f928be8d26cc58347f2605f7f80",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "f6e93ef68ee77df581a2bef33d1aa07f69e5d416952da83a63be5a40cd9ccabf"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 103,
+          "path": "/data/study/tafsir/arabic_moyassar/103.json",
+          "bytes": 1313,
+          "sha256": "b418262864ab4021ddb5a8f4dddb7702f6c820c4ccdeab6531a6dcd3f32633f5",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "106101b4951ffd3cfa12d32b5c068a134474214a85d29a8253953153cc3a3fe7"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 104,
+          "path": "/data/study/tafsir/arabic_moyassar/104.json",
+          "bytes": 1801,
+          "sha256": "7a840faeee82cb0a4dd2289b99732fa066157c90d577991d1de834993dea7b2e",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "59707b5fd3e4cd241bfc57b02bb44b57b1538cbe5428d575645fac60839fb32c"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 105,
+          "path": "/data/study/tafsir/arabic_moyassar/105.json",
+          "bytes": 1266,
+          "sha256": "b2da36fa5cdfb89d31c6b998610af24b5f7c060d417842e80a46de66057af747",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "89126b39d21f60e0ec2249e5799f9bdb1288c6f0253080503f78535c0aad4547"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 106,
+          "path": "/data/study/tafsir/arabic_moyassar/106.json",
+          "bytes": 1419,
+          "sha256": "63a63f20639c4f6de96d771bd923bc117b8f959e8146b0a4542a05d2bd836180",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "c2fde7ef5e0f2a87963ea14da9022e86c76a8797f0375d38453bae58789e5567"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 107,
+          "path": "/data/study/tafsir/arabic_moyassar/107.json",
+          "bytes": 1679,
+          "sha256": "44682b79e47e252e9d9a2ad860d75dda2a4bdefe9dbc34d150bbca006714c20d",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "df95e86b2fbec3412e1b944930a77a2b515af368af1380c58be940cebf5d0cbd"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 108,
+          "path": "/data/study/tafsir/arabic_moyassar/108.json",
+          "bytes": 1027,
+          "sha256": "a79841320d67fde3f36713ce3b0758e9586bebdfd4591e3c90bf62f9f0d1c6b7",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "afbe9e112b980c79f37377d59cac93eb4b23a9202553e3a5e3fffa28c610b7f8"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 109,
+          "path": "/data/study/tafsir/arabic_moyassar/109.json",
+          "bytes": 1428,
+          "sha256": "860ab141900fbc4ce60ffa096399d895f773db396d931c689c98d063f5925444",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "d98600a694e6aba351b7186d9050e39c10b092a599c1dafd18f73e82ddc81db6"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 110,
+          "path": "/data/study/tafsir/arabic_moyassar/110.json",
+          "bytes": 1048,
+          "sha256": "05e2bb54f7ce33483398262ca3da96fba217eba7427f703e37b0fe5e7f3348ea",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "1f1feb38da866606fec142299bcf208ba61373c24dae1da47642f230a70e65f6"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 111,
+          "path": "/data/study/tafsir/arabic_moyassar/111.json",
+          "bytes": 1432,
+          "sha256": "157007f778507aa6c4970d8345d3ac18f0f3774b59ee288141954cafb66c4eff",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "10a3223265a8736dc970b8ebd3701b98bf35dbd2ee057db5d8e119bd9d7287ce"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 112,
+          "path": "/data/study/tafsir/arabic_moyassar/112.json",
+          "bytes": 1175,
+          "sha256": "ea72396aff1a893bb65afb100eabd6bc2a1edf82abc7514c2ca960cf6917abe0",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "5ad425a1e6d3acc5e57cc4537bb3d7c6725cbe9515df22420d8be46a43c5b249"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 113,
+          "path": "/data/study/tafsir/arabic_moyassar/113.json",
+          "bytes": 1177,
+          "sha256": "c591c80c9ff728d4a0dce897aa98271d6abbc24e090f080969576099a954b0b7",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "98d92390b118dd73fa5c0379d338f03d59b25eae1d0788117822bdb75cef1978"
+        },
+        {
+          "resourceType": "tafsir",
+          "surah": 114,
+          "path": "/data/study/tafsir/arabic_moyassar/114.json",
+          "bytes": 1164,
+          "sha256": "b0fb2ed56cf1066cd6eceb799054f4305946d667b471baa557b8392866c1a2de",
+          "version": "1.0.1",
+          "sourceId": "arabic_moyassar",
+          "sourceSha256": "78bf0b429a77c219aadba17b51a44a3763cfe1fd1c79f7dbae1784dc3a7315f6"
+        }
+      ]
+    },
+    "corpus": {
+      "resourceType": "corpus",
+      "sourceId": "quranic-corpus-v0.4",
+      "version": "0.4",
+      "provider": "Quranic Arabic Corpus",
+      "author": "Kais Dukes",
+      "gitBlob": "b91cec6e95d5e0306550b4aedacc7380dc71152a",
+      "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46",
+      "coverageVerses": 6236,
+      "totalSegments": 128219,
+      "chapterCount": 114,
+      "maxChapterBytes": 1310720,
+      "chapters": [
+        {
+          "resourceType": "corpus",
+          "surah": 1,
+          "path": "/data/study/corpus/1.json",
+          "bytes": 7520,
+          "sha256": "4ed2236b2b56ea5c59a12a1bba4a4f1b7b06f596991a3b0b3d53463698fdc849",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 2,
+          "path": "/data/study/corpus/2.json",
+          "bytes": 920241,
+          "sha256": "30ea22304f1fe6c48d9d64ee19853112059703380192dfb1eecad99e9bfbd140",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 3,
+          "path": "/data/study/corpus/3.json",
+          "bytes": 520086,
+          "sha256": "5ebf7c0bde62ddaaa6a9873186914ce8660fbaf6b8a195fbe591a188a54041c4",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 4,
+          "path": "/data/study/corpus/4.json",
+          "bytes": 558409,
+          "sha256": "3e0cc587459fdc7b34b1a4c3c0c42931c2da7b980416bef81c5d7cf4e796a520",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 5,
+          "path": "/data/study/corpus/5.json",
+          "bytes": 423020,
+          "sha256": "a27a06a8f314b150406e99b02694219d80d62600d3468ec6bc42f593242e536e",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 6,
+          "path": "/data/study/corpus/6.json",
+          "bytes": 454447,
+          "sha256": "f1e917479035736cd55d70371c60ee62c552d9d7078051aaf95513a55e6d5fe4",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 7,
+          "path": "/data/study/corpus/7.json",
+          "bytes": 513443,
+          "sha256": "0169648e505a7bd339ab80311e42455b819ffefdc1d4138225746d16d6c2bc02",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 8,
+          "path": "/data/study/corpus/8.json",
+          "bytes": 188665,
+          "sha256": "368272426248f0d62cd5975d8df3b8bc4e3610e652f1eef1e7333d5c69ea20f0",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 9,
+          "path": "/data/study/corpus/9.json",
+          "bytes": 379462,
+          "sha256": "18cea34af652be99ddeb8c0acc153cce0425c2f6ea6c79993022a59957c6f28b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 10,
+          "path": "/data/study/corpus/10.json",
+          "bytes": 271539,
+          "sha256": "005168929825a2bf9ceaead875642d1f93288ab354a2c86d6c4d8dc3f6862b23",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 11,
+          "path": "/data/study/corpus/11.json",
+          "bytes": 283300,
+          "sha256": "838353cacc79fb804ec5979d56a10a3acf0b9369d7ce7d9e734133fa5103de82",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 12,
+          "path": "/data/study/corpus/12.json",
+          "bytes": 265103,
+          "sha256": "f31a4a398318e3645f8000b45c6a023396db630576a63a9fcdd1dc92a9b2ca09",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 13,
+          "path": "/data/study/corpus/13.json",
+          "bytes": 128084,
+          "sha256": "469b500c6acd1f89c3d62672e11867b3a238b0a836a186838c4a122bee22c833",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 14,
+          "path": "/data/study/corpus/14.json",
+          "bytes": 127981,
+          "sha256": "2da921fca7745b85fffd222e8ef1db5bfb5c2434a603bd9487d1d9e4399b1f51",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 15,
+          "path": "/data/study/corpus/15.json",
+          "bytes": 104951,
+          "sha256": "b12f8a05e959eb9a2a30985ae7a7c886736d717db1b5c1dc1df1f5df67e81dd0",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 16,
+          "path": "/data/study/corpus/16.json",
+          "bytes": 275600,
+          "sha256": "43793b5bb4e65b6aed4b9a6aed1d40234a496ea82042b1d563b61b3154012cbc",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 17,
+          "path": "/data/study/corpus/17.json",
+          "bytes": 235558,
+          "sha256": "3c7423db1f0ae00efab42d629c2c8eb55d584193ab43798a3b8b371b5af1e0a7",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 18,
+          "path": "/data/study/corpus/18.json",
+          "bytes": 235643,
+          "sha256": "1b3941053783db624e07a23759897f3d8605a3ffc1227087ce6cc7b4725eff80",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 19,
+          "path": "/data/study/corpus/19.json",
+          "bytes": 143525,
+          "sha256": "bd0645bd8c79bdf46847ad91ffa39c47686bfb81fc8cc0ca8757aed9de541907",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 20,
+          "path": "/data/study/corpus/20.json",
+          "bytes": 203788,
+          "sha256": "60514af04a480ec95feaeaec80022ab3fd72410b7b611bb819309d202e684148",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 21,
+          "path": "/data/study/corpus/21.json",
+          "bytes": 182831,
+          "sha256": "bb0842bd19776860b38fce4538878d78f67bd3900d7a76f4f5129a85d29f824a",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 22,
+          "path": "/data/study/corpus/22.json",
+          "bytes": 188150,
+          "sha256": "346b5edcab987730027657e2621e8b9d0d51cc2aba5f1d97a409ae06ad169fe6",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 23,
+          "path": "/data/study/corpus/23.json",
+          "bytes": 161491,
+          "sha256": "4fec254f1003ffda3c9f3dd45d0efa1ab47a515dd4b65cd0e3247a13a7b6b26f",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 24,
+          "path": "/data/study/corpus/24.json",
+          "bytes": 196076,
+          "sha256": "140b9bd34faccec5852639b36550de1f8825625e12267e1e82b19f47dc31519b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 25,
+          "path": "/data/study/corpus/25.json",
+          "bytes": 134091,
+          "sha256": "7ce088c28c6e8ce5454e51f1bda8f4a4ac6768f9ec5b12d79f7d28949929844d",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 26,
+          "path": "/data/study/corpus/26.json",
+          "bytes": 203913,
+          "sha256": "b59da0894deaae5eeb6516f6ea6d4ebf0086d288afd39859e68bdda939c1ed50",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 27,
+          "path": "/data/study/corpus/27.json",
+          "bytes": 173396,
+          "sha256": "dbe81f373046965d28f5b74d24a5586ed7e4dc33f5bfeef7bad6bc03cd7bf130",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 28,
+          "path": "/data/study/corpus/28.json",
+          "bytes": 213231,
+          "sha256": "4db9367ead805be3a29665a1db56d4a8680f94e1324d8f02642ded037b54f16a",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 29,
+          "path": "/data/study/corpus/29.json",
+          "bytes": 155072,
+          "sha256": "d70a199973f1e26f80c8481728fcb748533fe847d447a028038bd400ed9525b3",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 30,
+          "path": "/data/study/corpus/30.json",
+          "bytes": 123352,
+          "sha256": "d57927d2bbbf76416f12e63e0ed7425dbe2d3764bc19ac8ea021edb7c29d13cf",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 31,
+          "path": "/data/study/corpus/31.json",
+          "bytes": 79907,
+          "sha256": "5d13eac986df05b19a28876108ed0c9571299f7a60fe5e838fb0d9703e14d936",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 32,
+          "path": "/data/study/corpus/32.json",
+          "bytes": 58694,
+          "sha256": "84284032d8ac2eb79b6212185e83b6a2c848651297e1b82719db1ce5b4da94cc",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 33,
+          "path": "/data/study/corpus/33.json",
+          "bytes": 195658,
+          "sha256": "bbb96516b295f00e1de0df1d0ca63b17f37d0a476dbadab925a06ccc6db9e707",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 34,
+          "path": "/data/study/corpus/34.json",
+          "bytes": 129502,
+          "sha256": "2c19160fd22d2d9672d227b87e1637651f517cb460c6888e422f2175d214bc5b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 35,
+          "path": "/data/study/corpus/35.json",
+          "bytes": 115322,
+          "sha256": "ee17904ac85a7866d8054bc7baa0a249256a4429a16cceb5f85819c186d4e92b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 36,
+          "path": "/data/study/corpus/36.json",
+          "bytes": 111665,
+          "sha256": "82165db72df6845620fa0ee0ad00d2e0676e41f241be5db00de989f0706f2615",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 37,
+          "path": "/data/study/corpus/37.json",
+          "bytes": 139719,
+          "sha256": "5c94cdfc38fe8090579bc67d954e1589d345774cb2d3519e3fcdef5f75c5ef86",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 38,
+          "path": "/data/study/corpus/38.json",
+          "bytes": 112412,
+          "sha256": "966b94e49543786928fd7a7ec70fdf6286f5d7ff23a0eaee490055877aa38fd6",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 39,
+          "path": "/data/study/corpus/39.json",
+          "bytes": 171215,
+          "sha256": "8b3c552d5a69ad5d491a4d87be63a5944add236a712a6abacb2f347004d2c30b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 40,
+          "path": "/data/study/corpus/40.json",
+          "bytes": 181075,
+          "sha256": "67fbb8729fb6cbeb0048ae534eb4d580e2f54e4501e76c55bd235903736dc233",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 41,
+          "path": "/data/study/corpus/41.json",
+          "bytes": 123295,
+          "sha256": "4bcb2a4f6fb0e3250b8a1b303d5f837d69159c2cdc6828ea9dfc919c2226ec15",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 42,
+          "path": "/data/study/corpus/42.json",
+          "bytes": 125260,
+          "sha256": "1ed4049865ebedfd6409340cae0113249d7dfb3e384d25f1640090bc2d58906c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 43,
+          "path": "/data/study/corpus/43.json",
+          "bytes": 131503,
+          "sha256": "6f819860fdbba0a8cccbc946dd61458ff1815d7ed1b356e5772f2320299121d0",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 44,
+          "path": "/data/study/corpus/44.json",
+          "bytes": 54300,
+          "sha256": "af657c3130d7763b3ba0f46c8a041e4d2012e76e6d5d3035a1aa42fcea82b9c6",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 45,
+          "path": "/data/study/corpus/45.json",
+          "bytes": 75774,
+          "sha256": "7bcb9dc671d865ef13604642a31d9de74ffdc5203c7d9f6a18540dc03038c9e2",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 46,
+          "path": "/data/study/corpus/46.json",
+          "bytes": 96865,
+          "sha256": "2378ec82763721f1fa103f4faba9a806ea7b52b40b3d51a76fb86009194a3d90",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 47,
+          "path": "/data/study/corpus/47.json",
+          "bytes": 85739,
+          "sha256": "ab2a1dd439d915a4b79ace3d956e7dceda58c446528e8c0fc53c39b8f058d7e5",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 48,
+          "path": "/data/study/corpus/48.json",
+          "bytes": 86945,
+          "sha256": "b0f74362d3a11de0dd2c48b46648bc53be9e6e25e4f3bdc66470d3c39a726b38",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 49,
+          "path": "/data/study/corpus/49.json",
+          "bytes": 54187,
+          "sha256": "d9e6400611d6b0fe23ffde8461c3f55e976d3784886c6ffa5c311cd6fe42e5de",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 50,
+          "path": "/data/study/corpus/50.json",
+          "bytes": 57211,
+          "sha256": "1cd06e35c1ce46d7bba79adb8c458d001c7e780991264181524ad51962b8c0d7",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 51,
+          "path": "/data/study/corpus/51.json",
+          "bytes": 57612,
+          "sha256": "6f6b0898f025b4781848c5caac929e8c3579b6784deac1ad581a8aef8a2d5fe5",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 52,
+          "path": "/data/study/corpus/52.json",
+          "bytes": 49676,
+          "sha256": "1a19de04ef13c3222fd25246cfd022b50d16709e6b8289308e52bdbebe927212",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 53,
+          "path": "/data/study/corpus/53.json",
+          "bytes": 54118,
+          "sha256": "a67f5c1d0a6bad29acf3dc5421a0ba0f571f056b849961ea61e9463aeab33653",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 54,
+          "path": "/data/study/corpus/54.json",
+          "bytes": 55970,
+          "sha256": "cb2cc20247bc7ea5576522aaeb576f1274a3a47c0db123e62fbd0a9d16d6bfdd",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 55,
+          "path": "/data/study/corpus/55.json",
+          "bytes": 59571,
+          "sha256": "4b278ea47479fbb9bf89437afb8fb51d655c676ffba311739a18d59bae87dd29",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 56,
+          "path": "/data/study/corpus/56.json",
+          "bytes": 60599,
+          "sha256": "d79702632104fcd898b411a76ad796f32ad6874ba70950d8e6169595461d7cbd",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 57,
+          "path": "/data/study/corpus/57.json",
+          "bytes": 90775,
+          "sha256": "cb0052a464ae1d1dede6efa371f7b741a2fe3694462410489a316d0c4ffada77",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 58,
+          "path": "/data/study/corpus/58.json",
+          "bytes": 71801,
+          "sha256": "56181e4f0a1385d9241d77bccf518d2797c07748384c7d13cee361422db25f37",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 59,
+          "path": "/data/study/corpus/59.json",
+          "bytes": 69722,
+          "sha256": "98f44d26eb4e2cc9b5b4115594fad60da5c730a9d43c413133fe617854e5ba02",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 60,
+          "path": "/data/study/corpus/60.json",
+          "bytes": 57287,
+          "sha256": "096a2925bb895f7766423ee06e589d953332ba6421c36193e1798cdb2e9a95e3",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 61,
+          "path": "/data/study/corpus/61.json",
+          "bytes": 34685,
+          "sha256": "024eea2965e44d8a43e87162969563831da7a6e47d651eb237a5209244c76719",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 62,
+          "path": "/data/study/corpus/62.json",
+          "bytes": 29045,
+          "sha256": "713a7be3e15106cba7536d455021f0f491dfd1179da41e94d13ccd26ca3c99b8",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 63,
+          "path": "/data/study/corpus/63.json",
+          "bytes": 30413,
+          "sha256": "7ff4daf52f4aad8c6ebd921e8c183a3be031279d94e2e82252243f9dfa21c961",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 64,
+          "path": "/data/study/corpus/64.json",
+          "bytes": 41153,
+          "sha256": "c955f6ffe960a3643ca9620de27565cffcee451a2c8f9b024c4662dd342b3b76",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 65,
+          "path": "/data/study/corpus/65.json",
+          "bytes": 45053,
+          "sha256": "c5db311d56fc906a7b06a8e3a66d8d3cda80c3577cbd9c1fa5b04d42b533584c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 66,
+          "path": "/data/study/corpus/66.json",
+          "bytes": 39695,
+          "sha256": "b8d595ae0b8500c33258070ab4cffce0448b9046735a9b8b80a72fa7ae8b3bca",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 67,
+          "path": "/data/study/corpus/67.json",
+          "bytes": 50586,
+          "sha256": "ce9767860dae312b462505cb8640e7108570c85a86170ffd93140d1940f207a8",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 68,
+          "path": "/data/study/corpus/68.json",
+          "bytes": 48873,
+          "sha256": "e1edb466f0a10a6c528d20dd485550a8c947a798a6b87cd0651ba28f9d32ddfa",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 69,
+          "path": "/data/study/corpus/69.json",
+          "bytes": 42800,
+          "sha256": "9a3a212b7ec09778d78c7562dbf0d9a332bf820cc3b96420ee4a2c2512f224f9",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 70,
+          "path": "/data/study/corpus/70.json",
+          "bytes": 34801,
+          "sha256": "dbf0970018fc3d14651a10e97648d21fc33633e0a6a0adc6679369209d171b8c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 71,
+          "path": "/data/study/corpus/71.json",
+          "bytes": 37576,
+          "sha256": "bff5c422279258fe25f080beb0b0884d81a20834bc266b00d566befa248b0a2e",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 72,
+          "path": "/data/study/corpus/72.json",
+          "bytes": 44234,
+          "sha256": "18aec7d1f505b09b006799e40caccef0b6bacc5b3d37204eaec93aa98797482c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 73,
+          "path": "/data/study/corpus/73.json",
+          "bytes": 31745,
+          "sha256": "564a29e15b25edc447b50160e927c8c4afdaf5b307e44b3f4c1dc948ad6a33a4",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 74,
+          "path": "/data/study/corpus/74.json",
+          "bytes": 38785,
+          "sha256": "3b71fbec5a66bf5969fb2f0a1c8b2986c8a9f150a118bb0ff142d8fdf1cab44c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 75,
+          "path": "/data/study/corpus/75.json",
+          "bytes": 26511,
+          "sha256": "19ab48941db477cc7c04a52f460a22ed502d730b99f95e63d5d7e1fd01223a40",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 76,
+          "path": "/data/study/corpus/76.json",
+          "bytes": 38419,
+          "sha256": "e6e0959f261538ea6adf1bf8fde730d5cfe8aab3214f3dbea1b507cc4bc5b546",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 77,
+          "path": "/data/study/corpus/77.json",
+          "bytes": 31224,
+          "sha256": "92357d8904d175ea19b0a3b67bef19a23154bd7a4ac04ab7718956e97a0fba57",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 78,
+          "path": "/data/study/corpus/78.json",
+          "bytes": 29013,
+          "sha256": "0670e4854ee5628c02bbd6c9c310b57fee9489eaeaa46dfe49dcedb0e447de05",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 79,
+          "path": "/data/study/corpus/79.json",
+          "bytes": 30266,
+          "sha256": "e2a761eb5906378bbc1c551a788f1fad608168ead986bb66b36a7fac1bf75f5f",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 80,
+          "path": "/data/study/corpus/80.json",
+          "bytes": 22808,
+          "sha256": "64d21fb341996d1505dc1420bfc33029d268bfec6f11109bdb9836ee044340b0",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 81,
+          "path": "/data/study/corpus/81.json",
+          "bytes": 18020,
+          "sha256": "46f0f93d669c764991137f5178cd9d34aafa2f702c3c062cbf74e5fc4eb3988f",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 82,
+          "path": "/data/study/corpus/82.json",
+          "bytes": 14692,
+          "sha256": "c29dd2f9ebc9e6df6d7aed157ab4391763634f13f814f9237313c048ef317533",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 83,
+          "path": "/data/study/corpus/83.json",
+          "bytes": 27387,
+          "sha256": "1241091a6b093a9563a307f1779d10830f3410f30392f8c08e5da49637de7c25",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 84,
+          "path": "/data/study/corpus/84.json",
+          "bytes": 18972,
+          "sha256": "4e76a6e330d8db29e368962d017c80c77901a571072a08371ed0123fddd1a010",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 85,
+          "path": "/data/study/corpus/85.json",
+          "bytes": 18702,
+          "sha256": "b380ceeb304c31518d0dc527cd3049208dcb3c323de3e95ea65dd77e4b8febb6",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 86,
+          "path": "/data/study/corpus/86.json",
+          "bytes": 12365,
+          "sha256": "db60542ce2055e7099dc22836d778023e84661942de10919414adbea330e6973",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 87,
+          "path": "/data/study/corpus/87.json",
+          "bytes": 13569,
+          "sha256": "f28e468fa9aae442dc5f28bd9f52ef80e5d94aac275e17f38c893c38a7696244",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 88,
+          "path": "/data/study/corpus/88.json",
+          "bytes": 15413,
+          "sha256": "b0d6a9ccaa5ade9f5bd2b19e518e174bbad0445a1e5509ba920fc7e77170b499",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 89,
+          "path": "/data/study/corpus/89.json",
+          "bytes": 24122,
+          "sha256": "75e6a6eb22b9aec4af1e1b6125a4ff0b30fca512eb77e1571dd19aad7e8ebec3",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 90,
+          "path": "/data/study/corpus/90.json",
+          "bytes": 14669,
+          "sha256": "866909d1f40f4165fa24dd199fd39e6ffac4379fc023ec00704e472f92d74734",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 91,
+          "path": "/data/study/corpus/91.json",
+          "bytes": 12620,
+          "sha256": "1cd9450c67c09f09860ffb0197d8de5a0e2288b114ad2260823db369194020e1",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 92,
+          "path": "/data/study/corpus/92.json",
+          "bytes": 14809,
+          "sha256": "8213200c0ee64d7ed4f0253dc47d6f0f393220d93aeb1523019fa0b690abe1dc",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 93,
+          "path": "/data/study/corpus/93.json",
+          "bytes": 9870,
+          "sha256": "16ab817c562d3e16f7fda54f1d654af2241645ee3e2e1bbd154deb685492fa1f",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 94,
+          "path": "/data/study/corpus/94.json",
+          "bytes": 7335,
+          "sha256": "9420809b98d9fe4b3cafe980677f6a0e10f4dce2058364426a5e58533fdb1720",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 95,
+          "path": "/data/study/corpus/95.json",
+          "bytes": 8526,
+          "sha256": "065012e96f81449e7451bac5a63927b6d1c8ff439a942837e406cf268151b881",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 96,
+          "path": "/data/study/corpus/96.json",
+          "bytes": 13366,
+          "sha256": "1d52c7397997d79c6518e469692b05ec5389cb0d835bba2dc92d01312e5ca9c9",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 97,
+          "path": "/data/study/corpus/97.json",
+          "bytes": 7171,
+          "sha256": "fc1ee672de0dcb522e8105387d1276b6200394e4512fb90d4f3dff9efb8f13ac",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 98,
+          "path": "/data/study/corpus/98.json",
+          "bytes": 16130,
+          "sha256": "327344ec86524b9a33adde21273ab45943efe51e9c38c3acc24ede76d883dd09",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 99,
+          "path": "/data/study/corpus/99.json",
+          "bytes": 8337,
+          "sha256": "72455ec768449056212629141c3ca4ed8754befeed1e7fb6b5a27cafcf86dbbf",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 100,
+          "path": "/data/study/corpus/100.json",
+          "bytes": 9517,
+          "sha256": "628fd5a51d63822d5020836f9304c08a839ef590fdc55f6f31aa9de91030c924",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 101,
+          "path": "/data/study/corpus/101.json",
+          "bytes": 8525,
+          "sha256": "4dbfe47f40d92e90ed292630261c9235d2f68607822eedb252332721f7beefa5",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 102,
+          "path": "/data/study/corpus/102.json",
+          "bytes": 7261,
+          "sha256": "74b6f05760d99e7d6b194f79b4563f9738519db5e9811df95693881e78b2f048",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 103,
+          "path": "/data/study/corpus/103.json",
+          "bytes": 5740,
+          "sha256": "57b5dd3dc14b188c1792fb1072c3901898b7cc2f1433facce5bf309702e47749",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 104,
+          "path": "/data/study/corpus/104.json",
+          "bytes": 7650,
+          "sha256": "6b28a001bd26630d28588bb71b7527afc2290d0421e25b84f53f8b6cd5a58a28",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 105,
+          "path": "/data/study/corpus/105.json",
+          "bytes": 6480,
+          "sha256": "35b78eb29c200c65bf0e358617fbcbe5889bca52124c6ad50123e2fbb93e4e6c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 106,
+          "path": "/data/study/corpus/106.json",
+          "bytes": 5764,
+          "sha256": "39cf3535bba16df4f8af561dcf1512d0b2c2c6e97b2a5caae0c83c58ce8a744d",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 107,
+          "path": "/data/study/corpus/107.json",
+          "bytes": 6829,
+          "sha256": "9c2195315e59c8dff9ee58ec20c6ed698ac747a068c234bc2e6f5cfe5814efb0",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 108,
+          "path": "/data/study/corpus/108.json",
+          "bytes": 4901,
+          "sha256": "5a10f334d1549e3f1012e3581f4e2ca9df856d3d8aa26eb1fc9100a31c3c2c30",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 109,
+          "path": "/data/study/corpus/109.json",
+          "bytes": 6513,
+          "sha256": "dfd899c13d5ff9a8c5591317aa00c74b9856a23ab7e127794adfacee68dc04fd",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 110,
+          "path": "/data/study/corpus/110.json",
+          "bytes": 5963,
+          "sha256": "dc051fecc2c8dbe93a1b699aff6a008a2f11c146120779e84a5ecf0fc9d9f905",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 111,
+          "path": "/data/study/corpus/111.json",
+          "bytes": 6087,
+          "sha256": "a217d9127dfd90281b37ef627346dc9003e8f754d17299c6703536cc972f2ace",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 112,
+          "path": "/data/study/corpus/112.json",
+          "bytes": 4929,
+          "sha256": "58f58544954ddec7dec6b238099c07eba230d2b9739cfbf85b0ba0002cdb9e5c",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 113,
+          "path": "/data/study/corpus/113.json",
+          "bytes": 5853,
+          "sha256": "53ad74e9f2136ac4600b262896b76622479dd1d351b7be05e2b5aae9d71c3b0b",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        },
+        {
+          "resourceType": "corpus",
+          "surah": 114,
+          "path": "/data/study/corpus/114.json",
+          "bytes": 5839,
+          "sha256": "bae193386c45f88406e12e8142bad4cae84a1c9d6fbafeef98067b8751a17f50",
+          "version": "0.4",
+          "sourceId": "quranic-corpus-v0.4",
+          "sourceSha256": "a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46"
+        }
+      ]
+    }
+  }
+}

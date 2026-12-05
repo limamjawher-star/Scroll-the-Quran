@@ -1,5 +1,10 @@
 import type { QuranContentAdapter } from '../quran/types';
 import type { AyatiLocalSnapshot } from '../storage/types';
+import {
+  clearDeletionTombstone,
+  pruneEmptyDeletions,
+  recordDeletionTombstone,
+} from '../storage/tombstones';
 import { getLocalDateKey } from './journey';
 
 export const PLAN_IDS=['short-7','quran-30','quran-60','quran-90'] as const;
@@ -48,7 +53,9 @@ export function dueReviews(library:LibraryState,date=new Date()){
 export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranContentAdapter,action:LibraryAction,date=new Date()):AyatiLocalSnapshot{
  const library=snapshot.library??emptyLibrary();
  const today=getLocalDateKey(date);
+ const nowIso=date.toISOString();
  let next=library;
+ let nextDeletions=pruneEmptyDeletions(snapshot.deletions);
  if(action.type==='open-session'||action.type==='complete-session'){
   const sessions=planSessions(adapter,action.id);
   const current=library.plans.find(p=>p.id===action.id)??{id:action.id,completed:0,opened:null};
@@ -59,6 +66,7 @@ export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranCont
  }else if(action.type==='add-review'){
   if(!adapter.getAyahById(action.ayahId)||library.reviews.some(r=>r.ayahId===action.ayahId))return snapshot;
   next={...library,reviews:[...library.reviews,{ayahId:action.ayahId,due:today,stage:0,reviews:0}]};
+  nextDeletions=clearDeletionTombstone(nextDeletions,'reviews',action.ayahId);
  }else if(action.type==='rate-review'){
   const card=library.reviews.find(r=>r.ayahId===action.ayahId);
   if(!card||card.due>today||card.reviews!==action.expectedReviews||!['again','hard','good'].includes(action.grade))return snapshot;
@@ -67,19 +75,26 @@ export function applyLibraryAction(snapshot:AyatiLocalSnapshot,adapter:QuranCont
   const due=new Date(date);due.setDate(due.getDate()+days);
   next={...library,reviews:library.reviews.map(r=>r.ayahId===card.ayahId?{...card,stage,due:getLocalDateKey(due),reviews:card.reviews+1}:r)};
  }else if(action.type==='remove-review'){
+  if(!library.reviews.some(r=>r.ayahId===action.ayahId))return snapshot;
   next={...library,reviews:library.reviews.filter(r=>r.ayahId!==action.ayahId)};
+  nextDeletions=recordDeletionTombstone(nextDeletions,'reviews',action.ayahId,nowIso);
  }else if(action.type==='create-collection'||action.type==='rename-collection'){
   const name=nameOf(action.name);
   if(!name||library.collections.some(c=>c.id!==action.id&&c.name.toLocaleLowerCase()===name.toLocaleLowerCase()))return snapshot;
   if(action.type==='create-collection'){
    if(library.collections.length>=50||!/^custom-[a-zA-Z0-9-]{1,80}$/.test(action.id)||library.collections.some(c=>c.id===action.id))return snapshot;
    next={...library,collections:[...library.collections,{id:action.id,name,ayahIds:[]}]};
+   nextDeletions=clearDeletionTombstone(nextDeletions,'collections',action.id);
   }else next={...library,collections:library.collections.map(c=>c.id===action.id?{...c,name}:c)};
  }else if(action.type==='remove-collection'){
+  if(!library.collections.some(c=>c.id===action.id))return snapshot;
   next={...library,collections:library.collections.filter(c=>c.id!==action.id)};
+  nextDeletions=recordDeletionTombstone(nextDeletions,'collections',action.id,nowIso);
  }else if(action.type==='toggle-member'){
   if(!adapter.getAyahById(action.ayahId)||!snapshot.bookmarks.some(b=>b.ayahId===action.ayahId))return snapshot;
   next={...library,collections:library.collections.map(c=>c.id===action.id?{...c,ayahIds:c.ayahIds.includes(action.ayahId)?c.ayahIds.filter(id=>id!==action.ayahId):[...c.ayahIds,action.ayahId]}:c)};
  }
- return {...snapshot,library:next};
+ const out:AyatiLocalSnapshot={...snapshot,library:next};
+ if(nextDeletions)out.deletions=nextDeletions;else delete out.deletions;
+ return out;
 }

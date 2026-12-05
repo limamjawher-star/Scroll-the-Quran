@@ -193,6 +193,7 @@ function buildPlaceholderAyahs(): AyahRecord[] {
           fr: `[Espace réservé · ${surah.transliteration} ${id}] La traduction française vérifiée issue d’une édition QuranEnc sous licence s’affichera intégralement ici en Phase 2.`,
         },
         translationSourceId: 'ayati-phase1-placeholder',
+        translationFootnotes: { en: '', fr: '' },
         themes: surah.themes,
         tafsir: {
           sourceId: 'quran-foundation-api-v4',
@@ -213,7 +214,7 @@ function buildPlaceholderAyahs(): AyahRecord[] {
         relatedAyahIds: Array.from(new Set([nextAyahId, prevOrCrossId])).filter(
           (ref) => ref !== id
         ),
-        audioDurationSeconds: 12 + (ayahNumber % 4) * 3,
+        audioDurationSeconds: 0,
         verificationStatus: 'placeholder',
         placeholderNotice: {
           en: 'Development Placeholder · Awaiting Verified Tanzil & QuranEnc Source',
@@ -284,6 +285,7 @@ const PHASE_1_READING_PLANS: ReadingPlanDefinition[] = [
 export class Phase1PlaceholderQuranAdapter implements QuranContentAdapter {
   readonly adapterId = 'ayati-phase1-placeholder-v1';
   readonly verificationStatus = 'placeholder' as const;
+  readonly arabicEdition = 'phase1-placeholder';
 
   private readonly ayahs: AyahRecord[];
   private readonly ayahMap: Map<string, AyahRecord>;
@@ -299,8 +301,16 @@ export class Phase1PlaceholderQuranAdapter implements QuranContentAdapter {
     return CONTENT_SOURCE_REGISTRY;
   }
 
+  getTranslationEditions() {
+    return [];
+  }
+
   listSurahs(): SurahMetadata[] {
     return PHASE_1_SURAHS;
+  }
+
+  listJuzs() {
+    return [{ index: 1, surahNumber: 1, ayahNumber: 1, reference: '1:1' }];
   }
 
   getSurah(surahNumber: number): SurahMetadata | undefined {
@@ -317,6 +327,18 @@ export class Phase1PlaceholderQuranAdapter implements QuranContentAdapter {
 
   getAllAyahs(): AyahRecord[] {
     return this.ayahs;
+  }
+
+  getNextAyahId(ayahId: string): string | null {
+    const idx = this.ayahs.findIndex((a) => a.id === ayahId);
+    if (idx < 0 || idx >= this.ayahs.length - 1) return null;
+    return this.ayahs[idx + 1].id;
+  }
+
+  getPreviousAyahId(ayahId: string): string | null {
+    const idx = this.ayahs.findIndex((a) => a.id === ayahId);
+    if (idx <= 0) return null;
+    return this.ayahs[idx - 1].id;
   }
 
   searchAyahs(query: string, theme: DiscoveryThemeId | 'all' = 'all'): AyahRecord[] {
@@ -351,7 +373,36 @@ export class Phase1PlaceholderQuranAdapter implements QuranContentAdapter {
     });
   }
 
+  searchQuran(query: string, limit = 50) {
+    return this.searchAyahs(query)
+      .slice(0, limit)
+      .map((ayah) => ({
+        ayah,
+        matchKind: 'english-translation' as const,
+      }));
+  }
+
   listReadingPlans(): ReadingPlanDefinition[] {
     return PHASE_1_READING_PLANS;
+  }
+
+  isFullCorpusLoaded(): boolean {
+    return true;
+  }
+
+  isTranslationLoaded(): boolean {
+    return false;
+  }
+
+  async ensureCorpusLoaded(): Promise<void> {
+    // No-op for synchronous Phase 1 placeholder scaffold
+  }
+
+  async ensureTranslationLoaded(): Promise<void> {
+    // No-op for synchronous Phase 1 placeholder scaffold
+  }
+
+  subscribe(): () => void {
+    return () => {};
   }
 }

@@ -47,11 +47,20 @@ export function AppShell() {
     activeSection,
     setActiveSection,
     t,
+    locale,
     resolvedTheme,
     setTheme,
     todayReadCount,
     snapshot,
+    persistenceError,
   } = useAyati();
+
+  const persistenceWarning =
+    locale === 'ar'
+      ? 'تعذر على التخزين المحلي حفظ آخر تغيير. صدّر نسخة احتياطية قبل الإغلاق.'
+      : locale === 'fr'
+        ? 'Le stockage local n’a pas pu enregistrer votre dernière modification. Exportez une sauvegarde avant de fermer.'
+        : 'Local storage could not save your latest change. Export a backup before closing.';
 
   const toggleQuickTheme = () => {
     setTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
@@ -161,7 +170,36 @@ export function AppShell() {
 
       {/* Main Content Stage */}
       <main className="min-w-0 flex-1">
-        {activeSection!=='read'&&<div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E2DCCB] bg-[#F7F4EB]/95 px-5 backdrop-blur-md dark:border-[#303A34] dark:bg-[#161A18]/95 md:hidden"><button type="button" onClick={()=>setActiveSection('read')} className="flex min-h-11 items-center gap-2 font-semibold"><BrandMark size="md"/>{t.brand.name}</button>{activeSection!=='settings'&&<button type="button" aria-label={t.nav.settings} onClick={()=>setActiveSection('settings')} className="grid h-11 w-11 place-items-center rounded-xl"><Settings className="h-5 w-5"/></button>}</div>}
+        {persistenceError && (
+          <div
+            role="alert"
+            className="border-b border-[#8B3A3A]/30 bg-[#8B3A3A]/10 px-4 py-2.5 text-center text-xs font-medium text-[#7A2F2F] dark:border-[#E08A8A]/30 dark:bg-[#8B3A3A]/20 dark:text-[#F2C6C6]"
+          >
+            {persistenceWarning}
+          </div>
+        )}
+        {activeSection !== 'read' && (
+          <div className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E2DCCB]/80 bg-[#F7F4EB]/95 px-4 backdrop-blur-md dark:border-[#2B3430]/90 dark:bg-[#161A18]/95 md:hidden">
+            <button
+              type="button"
+              onClick={() => setActiveSection('read')}
+              className="flex min-h-11 items-center gap-2.5 rounded-xl px-1.5 text-sm font-semibold tracking-tight text-[#102C26] transition-colors hover:bg-[#EFECE1]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#F7F4EB] dark:hover:bg-[#1E2421] dark:focus-visible:ring-[#D6B981]"
+            >
+              <BrandMark size="sm" />
+              <span>{t.brand.name}</span>
+            </button>
+            {activeSection !== 'settings' && (
+              <button
+                type="button"
+                aria-label={t.nav.settings}
+                onClick={() => setActiveSection('settings')}
+                className="grid h-11 w-11 place-items-center rounded-xl text-[#4D5E58] transition-colors hover:bg-[#EFECE1] hover:text-[#102C26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:text-[#9AA8A2] dark:hover:bg-[#1E2421] dark:hover:text-[#F7F4EB] dark:focus-visible:ring-[#D6B981]"
+              >
+                <Settings className="h-5 w-5" />
+              </button>
+            )}
+          </div>
+        )}
         {activeSection === 'read' && <ImmersiveReader />}
         {activeSection === 'discover' && <DiscoverView />}
         {activeSection === 'journey' && <JourneyView />}
@@ -174,7 +212,7 @@ export function AppShell() {
         aria-label="Mobile navigation"
         className="ayati-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-[#E4DEC9] bg-[#F7F4EB]/95 backdrop-blur-md dark:border-[#242C28] dark:bg-[#161A18]/95 md:hidden"
       >
-        <div className="grid h-[68px] grid-cols-4 items-center px-2">
+        <div className="grid h-[60px] grid-cols-4 items-center px-2">
           {PRIMARY_DESTINATIONS.map((dest) => {
             const Icon = dest.icon;
             const isActive = activeSection === dest.id;
@@ -191,8 +229,10 @@ export function AppShell() {
                     : 'text-[#667871] hover:text-[#102C26] dark:text-[#8A9993] dark:hover:text-[#F2EFE6]'
                 )}
               >
-                <span className="ayati-nav-icon grid h-8 w-12 place-items-center rounded-xl transition-colors"><Icon className="h-5 w-5" /></span>
-                <span className="whitespace-nowrap">{t.nav[dest.labelKey]}</span>
+                <span className="ayati-nav-icon grid h-7 w-11 place-items-center rounded-xl transition-colors">
+                  <Icon className="h-[19px] w-[19px]" />
+                </span>
+                <span className="whitespace-nowrap leading-none">{t.nav[dest.labelKey]}</span>
               </button>
             );
           })}

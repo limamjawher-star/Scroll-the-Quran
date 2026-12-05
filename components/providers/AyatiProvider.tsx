@@ -10,6 +10,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { applyLibraryAction, type LibraryAction } from '@/lib/domain/library';
 import { dictionaries } from '@/lib/i18n/dictionaries';
 import { getDirection } from '@/lib/i18n/helpers';
 import type { Dictionary, Direction, Locale } from '@/lib/i18n/types';
@@ -45,6 +46,7 @@ export type StudyTabId = 'tafsir' | 'words' | 'context' | 'reflect';
 
 interface AyatiContextValue {
   hydrated: boolean;
+  libraryAction: (action: LibraryAction) => void;
   adapter: QuranContentAdapter;
   snapshot: AyatiLocalSnapshot;
   locale: Locale;
@@ -313,6 +315,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
           return {
             ...prev,
             bookmarks: prev.bookmarks.filter((b) => b.ayahId !== ayah.id),
+            library: prev.library ? {...prev.library,collections:prev.library.collections.map(c=>({...c,ayahIds:c.ayahIds.filter(id=>id!==ayah.id)}))}:undefined,
           };
         }
         return {
@@ -424,6 +427,8 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const libraryAction=useCallback((action:LibraryAction)=>{if(!hasHydratedRef.current)return;const now=new Date();setSnapshot(prev=>applyLibraryAction(prev,adapter,action,now));},[adapter]);
+
   const exportLocalDataJson = useCallback(() => {
     return JSON.stringify(snapshot, null, 2);
   }, [snapshot]);
@@ -457,6 +462,7 @@ export function AyatiProvider({ children }: { children: React.ReactNode }) {
 
   const value: AyatiContextValue = {
     hydrated,
+    libraryAction,
     adapter,
     snapshot,
     locale,

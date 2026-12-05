@@ -11,7 +11,7 @@ import {
   Settings,
   Sun,
 } from 'lucide-react';
-import { useAyati, type AppSection } from '@/components/providers/AyatiProvider';
+import { useReaderAyati, type AppSection } from '@/components/providers/AyatiProvider';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { ImmersiveReader } from '@/components/reader/ImmersiveReader';
 import { DeepStudySheet } from '@/components/reader/DeepStudyPanel';
@@ -53,7 +53,9 @@ export function AppShell() {
     todayReadCount,
     snapshot,
     persistenceError,
-  } = useAyati();
+    contentStatus,
+    dismissContentError,
+  } = useReaderAyati();
 
   const persistenceWarning =
     locale === 'ar'
@@ -170,6 +172,10 @@ export function AppShell() {
 
       {/* Main Content Stage */}
       <main className="min-w-0 flex-1">
+        {contentStatus!=='idle'&&<div data-testid="chapter-content-status" role={contentStatus==='error'?'alert':'status'} className="flex items-center justify-center gap-3 border-b border-[#D8D1BE] px-4 py-2 text-center text-xs dark:border-[#303A34]">
+          {contentStatus==='loading'?(locale==='ar'?'جارٍ التحقق من المحتوى…':locale==='fr'?'Vérification du contenu…':'Verifying Quran content…'):(locale==='ar'?'تعذر تحميل المحتوى. حاول اختيار الوجهة مرة أخرى.':locale==='fr'?'Impossible de charger le contenu. Sélectionnez à nouveau la destination.':'Content could not be loaded. Choose the destination again to retry.')}
+          <button type="button" onClick={dismissContentError} className="min-h-11 rounded-lg border px-3">{t.settings.cancel}</button>
+        </div>}
         {persistenceError && (
           <div
             role="alert"

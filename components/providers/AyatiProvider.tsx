@@ -258,18 +258,20 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
       }
     });
 
-    // Register lightweight PWA service worker in production builds
-    if (
-      process.env.NODE_ENV === 'production' &&
-      'serviceWorker' in navigator
-    ) {
-      navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => undefined);
-    }
-
     return () => {
       active = false;
     };
   }, [initialAdapter,chapterSession]);
+
+  // Chapter mode must not trigger the full offline pack in the background.
+  // Existing installed workers are left alone; normal registration resumes
+  // when the complete adapter is explicitly requested.
+  const completeContent=!isChapterContent(adapter);
+  useEffect(()=>{
+    if(completeContent&&process.env.NODE_ENV==='production'&&'serviceWorker' in navigator){
+      navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>undefined);
+    }
+  },[completeContent]);
 
   const locale = snapshot.preferences.locale;
   const direction = getDirection(locale);

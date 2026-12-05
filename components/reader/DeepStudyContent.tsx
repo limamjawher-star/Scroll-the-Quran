@@ -32,12 +32,14 @@ export function DeepStudyContent() {
     deleteReflection,
   } = useAyati();
 
-  const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAllAyahs()[0];
+  const ayah = adapter.getAyahById(studyAyahId) ?? adapter.getAyahsBySurah(1)[0];
   const surah = adapter.getSurah(ayah.surahNumber);
   const existingReflection = getReflectionForAyah(ayah.id);
-  const corpus=adapter.getAllAyahs();
-  const index=corpus.findIndex(a=>a.id===ayah.id);
-  const adjacent={previous:corpus[index-1],next:corpus[index+1]};
+  const previousSurah=adapter.getSurah(ayah.surahNumber-1);
+  const adjacent={
+    previous:ayah.ayahNumber>1?adapter.getAyahById(ayah.surahNumber+':'+(ayah.ayahNumber-1)):previousSurah?adapter.getAyahById(previousSurah.number+':'+previousSurah.totalAyahCount):undefined,
+    next:adapter.getAyahById(ayah.surahNumber+':'+(ayah.ayahNumber+1))??adapter.getAyahById((ayah.surahNumber+1)+':1'),
+  };
   const labels={
     en:{previous:'Previous study verse',next:'Next study verse',context:'Quran location',surah:'Surah',page:'Mushaf page',place:'Surah classification',contextNote:'These are published structural metadata, not a verse-specific account of revelation.',historical:'Historical context requires a verified source and is not yet available.',tafsir:'Published Arabic commentary',external:'Read the scholarly commentary at its publisher. Embedded editions remain unavailable until provenance is verified.',read:'Open in reader'},
     fr:{previous:'Verset précédent à étudier',next:'Verset suivant à étudier',context:'Repères coraniques',surah:'Sourate',page:'Page du Mushaf',place:'Classification de la sourate',contextNote:'Métadonnées structurelles publiées, et non récit de la révélation du verset.',historical:'Le contexte historique nécessite une source vérifiée et reste indisponible.',tafsir:'Commentaire arabe publié',external:'Consultez le commentaire chez son éditeur. Les éditions intégrées attendent la vérification de leur provenance.',read:'Ouvrir dans le lecteur'},

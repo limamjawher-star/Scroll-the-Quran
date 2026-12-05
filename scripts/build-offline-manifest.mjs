@@ -23,7 +23,7 @@ for(const file of files){
   const name='/_next/static/'+relative(staticDir,file).split(sep).join('/');
   // Public pages are online-only; dynamic route segment names contain brackets.
   // Do not put their route-specific chunks into the private reader's offline pack.
-  if(/^\/_next\/static\/chunks\/app\/(?:quran|about|social-card)(?:\/|$)/.test(name))continue;
+  if(/^\/_next\/static\/chunks\/app\/(?:quran|about|social-card|pricing)(?:\/|$)/.test(name))continue;
   if(!/^\/_next\/static\/[a-zA-Z0-9_./-]+$/.test(name))throw Error('Unexpected offline compiled asset: '+name);
   assets.push(name);
   hash.update(name).update(readFileSync(file));

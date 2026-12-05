@@ -280,6 +280,7 @@ export function SettingsView() {
       </section>
 
       <section className="ayati-surface rounded-3xl p-5 space-y-3"><h2 className="text-sm font-semibold">{locale==='ar'?'آياتي على الويب':locale==='fr'?'AYATI sur le web':'AYATI on the web'}</h2><div className="flex flex-wrap gap-4 text-sm"><a className="underline" href="/about">{locale==='ar'?'حول آياتي':locale==='fr'?'À propos':'About AYATI'}</a><a className="underline" href="/quran">{locale==='ar'?'فهرس القرآن':locale==='fr'?'Index du Coran':'Quran directory'}</a></div></section>
+      <section className="ayati-surface rounded-3xl p-5 space-y-2"><h2 className="text-sm font-semibold">{locale==='ar'?'عضوية آياتي':locale==='fr'?'Abonnement AYATI':'AYATI membership'}</h2><p className="text-xs">{locale==='ar'?'القراءة المجانية متاحة. الاشتراك المدفوع غير مفعّل.':locale==='fr'?'Lecture gratuite. Abonnement payant non activé.':'Free reading is available. Paid membership is not active.'}</p><a href="/pricing" className="inline-block py-2 text-sm underline">{locale==='ar'?'عرض الخطط':locale==='fr'?'Voir les offres':'View membership plans'}</a></section>
       <RestoreBackupPanel />
       <CloudBackupPanel />
       {/* Privacy, Local Storage & Sync Blueprint */}

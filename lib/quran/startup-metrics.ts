@@ -13,6 +13,7 @@ export interface AyatiStartupMetrics {
   adapterInitMs?: number;
   totalPackLoadMs?: number;
   snapshotHydrationMs?: number;
+  earlyPassagePaintOpportunityMs?: number;
   firstAyahVisibleMs?: number;
   controlsInteractiveMs?: number;
 }
@@ -81,6 +82,14 @@ export function recordSnapshotHydration(snapshotHydrationMs: number): void {
   const store = ensureStore();
   store.snapshotHydrationMs = roundMs(snapshotHydrationMs);
   safePerfMark('ayati:snapshot:hydrated');
+}
+
+export function recordEarlyPassageVisible(): void {
+  const store = ensureStore();
+  if (store.earlyPassagePaintOpportunityMs === undefined) {
+    store.earlyPassagePaintOpportunityMs = roundMs(safePerfNow());
+    safePerfMark('ayati:early-passage:paint-opportunity');
+  }
 }
 
 export function recordFirstAyahVisible(): void {

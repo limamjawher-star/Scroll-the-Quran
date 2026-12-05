@@ -36,6 +36,8 @@ jobs:
           python3 scripts/content/verify-muyassar.py
           node scripts/build-reader-packs.mjs
           node scripts/build-study-manifest.mjs --check
+          node scripts/build-reader-chapters.mjs
+          node scripts/build-reader-chapters.mjs --check
           git diff --exit-code -- data/quran/generated lib/quran/reader-pack-manifest.json lib/quran/study-pack-manifest.json
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund

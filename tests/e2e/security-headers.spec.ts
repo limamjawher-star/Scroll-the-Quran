@@ -38,7 +38,8 @@ test('representative routes emit enforced HTTP security headers without breaking
     expect(csp).toContain("base-uri 'self'");
     expect(csp).toContain("frame-src 'none'");
     expect(csp).not.toContain("'unsafe-eval'");
-    expect(csp).toContain("media-src 'none'");
+    const media = csp.split(';').map(s=>s.trim()).find(s=>s.startsWith('media-src '));
+    expect(media).toBe(process.env.NEXT_PUBLIC_RECITATION_PREVIEW==='true' ? "media-src 'self' https://cdn.islamic.network" : "media-src 'none'");
     expect(csp).toContain("connect-src 'self';");
   }
 

@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import dynamic from 'next/dynamic';
 import {AyatiProvider} from './AyatiProvider';
 import {AppShell} from '@/components/layout/AppShell';
 import {BrandMark} from '@/components/ui/BrandMark';
@@ -8,11 +9,15 @@ import {recordBootstrapStart} from '@/lib/quran/startup-metrics';
 import type {QuranContentAdapter} from '@/lib/quran/types';
 import type {Locale} from '@/lib/i18n/types';
 
+const ProgressiveStartup=dynamic(()=>import('./ProgressiveStartup').then(m=>m.ProgressiveStartup),{ssr:false,loading:()=> <main className="flex min-h-dvh items-center justify-center text-sm"><p role="status">AYATI</p></main>});
+
 export function ReaderBootstrap(){
+ const [progressive,setProgressive]=useState(false);
  const [state,setState]=useState<{adapter?:QuranContentAdapter;failed?:boolean}>({});
  const [attempt,setAttempt]=useState(0);
  const [locale,setLocale]=useState<Locale>('en');
  useEffect(()=>{
+  if(new URLSearchParams(location.search).get('progressive')==='1'){setProgressive(true);return;}
   recordBootstrapStart();
   const controller=new AbortController();
   const timer=window.setTimeout(()=>controller.abort(),60000);
@@ -32,6 +37,7 @@ export function ReaderBootstrap(){
   fr:{loading:'Préparation du lecteur…',description:'Vérification du texte arabe et des traductions publiées.',error:'Impossible de vérifier ou télécharger les données. Aucun contenu incomplet n’est affiché.',retry:'Réessayer'},
   ar:{loading:'جارٍ تجهيز قارئ القرآن…',description:'التحقق من النص العربي والترجمات المنشورة.',error:'تعذر التحقق من المحتوى أو تنزيله. لن يُعرض محتوى ناقص.',retry:'حاول مرة أخرى'},
  }[locale];
+ if(progressive)return <ProgressiveStartup/>;
  if(state.adapter)return <AyatiProvider adapter={state.adapter}><AppShell/></AyatiProvider>;
  return <main className="flex min-h-dvh items-center justify-center bg-[#F7F4EB] px-6 text-[#102C26] dark:bg-[#161A18] dark:text-[#F2EFE6]" lang={locale} dir={locale==='ar'?'rtl':'ltr'}>
   <div className="w-full max-w-sm space-y-5 text-center">

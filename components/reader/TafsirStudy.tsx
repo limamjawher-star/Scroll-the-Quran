@@ -1,5 +1,6 @@
 'use client';
 import availability from '@/lib/quran/study-availability.json';
+import manifest from '@/data/quran/manifests/arabic_moyassar.manifest.json';
 import { useEffect, useState } from 'react';
 import { useAyati } from '@/components/providers/AyatiProvider';
 import type { AyahRecord } from '@/lib/quran/types';
@@ -11,7 +12,7 @@ function validate(data:unknown,ayah:AyahRecord):RecordData{
   const value=data as {surah?:unknown;source?:{key?:unknown;provider?:unknown;edition?:{version?:unknown;publisher?:unknown};sha256?:unknown};records?:Record<string,{translation?:unknown;footnotes?:unknown}>};
   const source=value.source;
   const row=value.records?.[ayah.id];
-  if(value.surah!==ayah.surahNumber||source?.key!=='arabic_moyassar'||source.provider!=='QuranEnc.com'||source.edition?.version!=='1.0.1'||source.edition.publisher!=='King Fahd Complex for Printing the Holy Quran in Madinah'||typeof source.sha256!=='string'||!/^[a-f0-9]{64}$/.test(source.sha256)||typeof row?.translation!=='string'||!row.translation.trim()||(row.footnotes!==null&&typeof row.footnotes!=='string'))throw Error('Invalid commentary provenance or reference');
+  if(value.surah!==ayah.surahNumber||source?.key!=='arabic_moyassar'||source.provider!=='QuranEnc.com'||source.edition?.version!=='1.0.1'||source.edition.publisher!=='King Fahd Complex for Printing the Holy Quran in Madinah'||typeof source.sha256!=='string'||source.sha256!==manifest.chapters[ayah.surahNumber-1]?.sha256||typeof row?.translation!=='string'||!row.translation.trim()||(row.footnotes!==null&&typeof row.footnotes!=='string'))throw Error('Invalid commentary provenance or reference');
   return {translation:row.translation,footnotes:row.footnotes,version:source.edition.version,sha256:source.sha256};
 }
 export function TafsirStudy({ayah}:{ayah:AyahRecord}){

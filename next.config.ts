@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers(){return [{source:'/data/reader/:pack',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]}];},
   output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, {dev}) => {

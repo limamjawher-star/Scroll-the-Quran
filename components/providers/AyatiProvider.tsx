@@ -131,7 +131,9 @@ export function AyatiProvider({ children, adapter }: { children: React.ReactNode
           }
         : loaded;
 
-      const position = adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAyahsBySurah(1)[0];
+      const requested=params.get('ayah');
+      const shared=requested&&/^[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(requested)?adapter.getAyahById(requested):undefined;
+      const position = shared ?? adapter.getAyahById(nextLoaded.progress.lastAyahId) ?? adapter.getAyahsBySurah(1)[0];
       setSnapshot({ ...nextLoaded, progress: { ...nextLoaded.progress, lastSurahNumber: position.surahNumber, lastAyahNumber: position.ayahNumber, lastAyahId: position.id } });
       setActiveSurahNumber(position.surahNumber);
       setActiveAyahNumber(position.ayahNumber);

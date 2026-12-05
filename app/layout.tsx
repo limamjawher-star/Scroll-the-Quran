@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   description:
     'Mobile-first Quran reading, study, and daily habit-building application with immersive vertical ayah scrolling, authentic Arabic typography, multilingual support, and private reflections.',
   applicationName: 'AYATI',
+  robots: { index: false, follow: false },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',

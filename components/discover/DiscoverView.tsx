@@ -9,13 +9,17 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { QuranSourceCredit, VerseTranslation } from '@/components/reader/VerseTranslation';
+import {referenceDiscovery} from '@/lib/domain/reference-discovery';
+import {useVerifiedVerses} from '@/hooks/use-verified-verses';
+import {useCompleteSearch} from '@/hooks/use-complete-search';
+import {VerifiedContentStatus} from '@/components/ui/VerifiedContentStatus';
 import { cn } from '@/lib/utils';
 import { SourceStudyAssistant } from './SourceStudyAssistant';
 import {
   discoverAyahs,
-  readingSuggestions,
+  referenceSuggestions,
   TOPICS,
   type TopicId,
   type SearchLanguage,
@@ -31,19 +35,23 @@ export function DiscoverView() {
     openDeepStudy,
     isBookmarked,
     toggleBookmark,
-  } = useAyati();
+  } = useReaderAyati();
 
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const [topic, setTopic] = useState<TopicId | undefined>();
   const [language, setLanguage] = useState<SearchLanguage>('all');
   const deferredQuery = useDeferredValue(query);
-  const results = useMemo(
-    () => discoverAyahs(adapter, deferredQuery, language, topic),
-    [adapter, deferredQuery, language, topic]
-  );
-  const pageCount = Math.max(1, Math.ceil(results.length / 18));
-  const currentPage = Math.min(page, pageCount - 1);
+  const referenceIds=useMemo(()=>referenceDiscovery(adapter,deferredQuery,topic),[adapter,deferredQuery,topic]);
+  const search=useCompleteSearch(referenceIds===undefined);
+  const results=useMemo(()=>referenceIds===undefined&&search.adapter?discoverAyahs(search.adapter,deferredQuery,language,topic):undefined,[referenceIds,search.adapter,deferredQuery,language,topic]);
+  const total=referenceIds?.length??results?.length;
+  const pageCount=Math.max(1,Math.ceil((total??0)/18));
+  const currentPage=Math.min(page,pageCount-1);
+  const pageIds=referenceIds?.slice(currentPage*18,(currentPage+1)*18)??[];
+  const verified=useVerifiedVerses(pageIds);
+  const pageRecords=referenceIds!==undefined?(verified.records?pageIds.map(id=>verified.records!.get(id)!):undefined):results?.slice(currentPage*18,(currentPage+1)*18);
+  const ready=total!==undefined&&pageRecords!==undefined;
   const searchLabel =
     locale === 'ar'
       ? 'ابحث بنص أو سورة أو 2:255'
@@ -55,7 +63,7 @@ export function DiscoverView() {
   const previousLabel =
     locale === 'ar' ? 'السابق' : locale === 'fr' ? 'Précédent' : 'Previous';
   const suggestions = useMemo(
-    () => readingSuggestions(adapter, snapshot),
+    () => referenceSuggestions(adapter, snapshot),
     [adapter, snapshot]
   );
   const labels = {
@@ -258,12 +266,12 @@ export function DiscoverView() {
       <div className="mt-7">
         <p className="text-xs font-medium text-[#5A6C65] dark:text-[#96A49E]">
           <span aria-live="polite" className="tabular-nums font-semibold text-[#102C26] dark:text-[#F7F4EB]">
-            {results.length}
+            {total??'—'}
           </span>{' '}
           {t.discover.resultsCount}
         </p>
 
-        {results.length === 0 ? (
+        {!ready?<div className="mt-4"><VerifiedContentStatus error={referenceIds===undefined?search.error:verified.error} retry={referenceIds===undefined?search.retry:verified.retry}/></div>:total === 0 ? (
           <div className="mt-4 ayati-surface rounded-3xl px-6 py-12 text-center">
             <Search
               className="mx-auto h-6 w-6 text-[#8A9993]"
@@ -287,7 +295,7 @@ export function DiscoverView() {
           </div>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {results.slice(currentPage * 18, (currentPage + 1) * 18).map((ayah) => {
+            {pageRecords?.map((ayah) => {
               const surah = adapter.getSurah(ayah.surahNumber);
               const saved = isBookmarked(ayah.id);
 
@@ -369,7 +377,7 @@ export function DiscoverView() {
           </div>
         )}
 
-        {pageCount > 1 && (
+        {ready&&pageCount > 1 && (
           <nav
             aria-label={t.discover.title}
             className="mt-6 flex items-center justify-between gap-3 text-sm"

@@ -10,7 +10,7 @@ type ChapterEntry=Pack&{language:string;surah:number;start:number;ayahCount:numb
 type ArabicRecord=typeof import('../../data/quran/generated/tanzil-arabic-v1.1.json')['ayahs'][number];
 type TranslationRecord=typeof import('../../data/quran/generated/english_rwwad.json')['records'][number];
 export type ReaderChapter<L extends ChapterLanguage>={schemaVersion:1;language:L;surah:number;sourceId:string;canonicalSha256:string;records:(L extends 'ar'?ArabicRecord:TranslationRecord)[]};
-export type CanonicalReaderMetadata=CanonicalMetadata&Pick<typeof import('../../data/quran/generated/tanzil-arabic-v1.1.json'),'surahs'|'juz'|'pages'|'sajdas'|'metadataSource'> & {sources:Record<ChapterLanguage,{sourceId:string;canonicalSha256:string;source:unknown}>};
+export type CanonicalReaderMetadata=Omit<CanonicalMetadata,'surahs'>&Pick<typeof import('../../data/quran/generated/tanzil-arabic-v1.1.json'),'surahs'|'juz'|'pages'|'sajdas'|'metadataSource'> & {sources:Record<ChapterLanguage,{sourceId:string;canonicalSha256:string;source:unknown}>};
 export type ChapterLoaderOptions={signal?:AbortSignal;fetchImpl?:typeof fetch;subtle?:SubtleCrypto|null};
 const fail=(code:ChapterErrorCode,message:string):never=>{throw new ChapterLoadError(code,message);};
 const shaPattern=/^[a-f0-9]{64}$/;

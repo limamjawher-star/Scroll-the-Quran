@@ -3,7 +3,7 @@
 import availability from '@/lib/quran/study-availability.json';
 import { useCallback, useEffect, useState } from 'react';
 import { RotateCw, ShieldCheck } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import {
   loadVerifiedStudyResource,
   StudyLoadError,
@@ -29,7 +29,7 @@ const retryBtnClass =
   'inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D8D1BE] px-3.5 text-xs font-semibold text-[#102C26] transition-colors hover:bg-[#EFECE1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#286652] dark:border-[#3B4841] dark:text-[#F2EFE6] dark:hover:bg-[#1E2421] dark:focus-visible:ring-[#D6B981]';
 
 export function TafsirStudy({ ayah }: { ayah: AyahRecord }) {
-  const { adapter, locale } = useAyati();
+  const { adapter, locale } = useReaderAyati();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<TafsirState>(() => ({
     ayahId: ayah.id,

@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import { getLocalDateKey } from '@/lib/domain/journey';
 import { cn } from '@/lib/utils';
 import { ReadingPlans } from './ReadingPlans';
-import { goalSuggestion, readingSuggestions } from '@/lib/domain/discovery';
+import { goalSuggestion, referenceSuggestions } from '@/lib/domain/discovery';
 
 const GOAL_OPTIONS = [3, 5, 10, 20] as const;
 
@@ -21,7 +21,7 @@ export function JourneyView() {
     currentStreak,
     updatePreferences,
     selectSurah,
-  } = useAyati();
+  } = useReaderAyati();
 
   const goalReached = todayReadCount >= snapshot.preferences.dailyAyahGoal;
   const weekly = Array.from({ length: 7 }, (_, i) => {
@@ -46,7 +46,7 @@ export function JourneyView() {
     snapshot.progress,
     snapshot.preferences.dailyAyahGoal
   );
-  const daily = readingSuggestions(adapter, snapshot);
+  const daily = referenceSuggestions(adapter, snapshot);
   const labels = {
     en: {
       today: 'Your next reading',

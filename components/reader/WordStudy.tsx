@@ -3,7 +3,7 @@
 import availability from '@/lib/quran/study-availability.json';
 import { useCallback, useEffect, useState } from 'react';
 import { ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import {
   loadVerifiedStudyResource,
   StudyLoadError,
@@ -50,7 +50,7 @@ type CorpusState =
   | { ayahId: string; status: 'offline' | 'network' | 'integrity' | 'unavailable' };
 
 export function WordStudy({ ayah }: { ayah: AyahRecord }) {
-  const { adapter, locale } = useAyati();
+  const { adapter, locale } = useReaderAyati();
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<CorpusState>(() => ({
     ayahId: ayah.id,

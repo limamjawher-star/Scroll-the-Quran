@@ -1,3 +1,4 @@
+import {referenceCatalog,type ReferenceSource,type CanonicalReference} from '../quran/reference-catalog';
 import type { QuranContentAdapter, AyahRecord } from '../quran/types';
 import type { AyatiLocalSnapshot, ReadingProgress } from '../storage/types';
 import { getLocalDateKey } from './journey';
@@ -52,4 +53,19 @@ export function readingSuggestions(adapter:QuranContentAdapter,snapshot:AyatiLoc
  }
  const bookmark=snapshot.bookmarks.find(b=>adapter.getAyahById(b.ayahId));
  return {current,remaining,sequence,bookmark:bookmark?adapter.getAyahById(bookmark.ayahId):undefined,finished: !start};
+}
+
+export function referenceSuggestions(source:ReferenceSource,snapshot:AyatiLocalSnapshot,date=new Date()){
+ const refs=referenceCatalog(source);
+ const current=refs.getReference(snapshot.progress.lastAyahId)??refs.getReference('1:1')!;
+ const today=new Set(snapshot.progress.dailyHistory[getLocalDateKey(date)]??[]);
+ const goal=Math.max(1,Math.min(20,snapshot.preferences.dailyAyahGoal||5));
+ const remaining=Math.max(0,goal-today.size);
+ const next=(a:CanonicalReference)=>refs.getReference(a.surahNumber+':'+(a.ayahNumber+1))??refs.getReference((a.surahNumber+1)+':1');
+ let start:CanonicalReference|undefined=current;
+ while(start&&today.has(start.id))start=next(start);
+ const sequence:CanonicalReference[]=[];
+ for(let a=start;a&&sequence.length<remaining;a=next(a)){if(today.has(a.id))break;sequence.push(a);}
+ const bookmark=snapshot.bookmarks.find(b=>refs.getReference(b.ayahId));
+ return {current,remaining,sequence,bookmark:bookmark?refs.getReference(bookmark.ayahId):undefined,finished:!start};
 }

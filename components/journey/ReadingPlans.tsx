@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useAyati } from '@/components/providers/AyatiProvider';
+import { useReaderAyati } from '@/components/providers/AyatiProvider';
 import {
   PLAN_IDS,
   planSessions,
@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 
 export function ReadingPlans() {
   const { adapter, snapshot, locale, libraryAction, jumpToAyah, hydrated } =
-    useAyati();
+    useReaderAyati();
   const library = snapshot.library ?? emptyLibrary();
   const [selected, setSelected] = useState<PlanId>('quran-30');
   const sessions = useMemo(

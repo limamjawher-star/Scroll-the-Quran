@@ -54,6 +54,8 @@ interface AyatiContextValue {
   persistenceError: boolean;
   libraryAction: (action: LibraryAction) => void;
   adapter: ReaderContent;
+  studyContent: ReaderContent;
+  repository?: ChapterSession['repository'];
   contentStatus: 'idle'|'loading'|'error';
   requestCompleteContent: (ready:()=>void)=>void;
   dismissContentError: ()=>void;
@@ -103,6 +105,7 @@ const AyatiContext = createContext<AyatiContextValue | null>(null);
 
 export function AyatiProvider({ children, adapter: initialAdapter, chapterSession }: { children: React.ReactNode; adapter: ReaderContent; chapterSession?:ChapterSession }) {
   const [adapter,setAdapter]=useState<ReaderContent>(initialAdapter);
+  const [studyContent,setStudyContent]=useState<ReaderContent>();
   const [contentStatus,setContentStatus]=useState<'idle'|'loading'|'error'>('idle');
   const pendingContent=useRef<AbortController|null>(null);
   const cancelContent=useCallback(()=>{
@@ -111,7 +114,7 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
     setContentStatus('idle');
   },[]);
   useEffect(()=>()=>{pendingContent.current?.abort();pendingContent.current=null;},[]);
-  const runContentRequest=useCallback((load:(signal:AbortSignal)=>Promise<ReaderContent>,ready:()=>void)=>{
+  const runContentRequest=useCallback((load:(signal:AbortSignal)=>Promise<ReaderContent>,ready:()=>void,install:(content:ReaderContent)=>void=setAdapter)=>{
     pendingContent.current?.abort();
     const controller=new AbortController();
     pendingContent.current=controller;
@@ -122,7 +125,7 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
     void load(controller.signal).then(next=>{
       if(pendingContent.current!==controller||controller.signal.aborted)return;
       pendingContent.current=null;
-      setAdapter(next);
+      install(next);
       setContentStatus('idle');
       ready();
     }).catch(()=>{
@@ -176,7 +179,7 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
 
   const setActiveSection = useCallback((section: AppSection) => {
     const ready=()=>{setStudyOpen(false);setActiveSectionState(section);};
-    if(section==='read'){cancelContent();ready();}else requestCompleteContent(ready);
+    if(section==='settings'){requestCompleteContent(ready);}else{cancelContent();ready();}
   }, [cancelContent,requestCompleteContent]);
 
   const systemPrefersDark = useSyncExternalStore(
@@ -355,16 +358,16 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
       setActiveSurahNumber(surahNumber);
       setActiveAyahNumber(ayahNumber);
       setStudyAyahId(id);
+      setStudyContent(undefined);
       setActiveSectionState('read');
       setStudyOpen(openStudy);
       void commitSnapshot(prev=>({...prev,progress:recordAyahRead(prev.progress,surahNumber,ayahNumber)}));
     };
-    if(openStudy&&isChapterContent(adapter)){requestCompleteContent(ready);return;}
     if(adapter.getAyahById(id)){cancelContent();ready();return;}
     if(chapterSession&&isChapterContent(adapter)){
       runContentRequest(signal=>loadChapterReaderContent(chapterSession.repository,surahNumber,signal),ready);
     }
-  },[adapter,references,chapterSession,commitSnapshot,cancelContent,requestCompleteContent,runContentRequest]);
+  },[adapter,references,chapterSession,commitSnapshot,cancelContent,runContentRequest]);
 
   const selectSurah=useCallback((surahNumber:number,ayahNumber=1)=>navigateTo(surahNumber,ayahNumber),[navigateTo]);
 
@@ -375,12 +378,17 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
 
   const openDeepStudy=useCallback((ayahId:string,tab:StudyTabId='tafsir')=>{
     if(!references.getReference(ayahId))return;
-    requestCompleteContent(()=>{setStudyAyahId(ayahId);setStudyTab(tab);setStudyOpen(true);});
-  },[references,requestCompleteContent]);
+    const ready=()=>{setStudyAyahId(ayahId);setStudyTab(tab);setStudyOpen(true);};
+    if(adapter.getAyahById(ayahId)){cancelContent();setStudyContent(undefined);ready();return;}
+    if(studyContent?.getAyahById(ayahId)){cancelContent();ready();return;}
+    if(chapterSession){
+      runContentRequest(signal=>loadChapterReaderContent(chapterSession.repository,Number(ayahId.split(':')[0]),signal),ready,setStudyContent);
+    }
+  },[adapter,references,studyContent,chapterSession,cancelContent,runContentRequest]);
 
   const closeDeepStudy = useCallback(() => {
-    setStudyOpen(false);
-  }, []);
+    cancelContent();setStudyOpen(false);setStudyContent(undefined);
+  }, [cancelContent]);
 
   const openOnboarding = useCallback(() => {
     setOnboardingOpen(true);
@@ -645,6 +653,8 @@ export function AyatiProvider({ children, adapter: initialAdapter, chapterSessio
     persistenceError,
     libraryAction,
     adapter,
+    studyContent:studyContent??adapter,
+    repository:chapterSession?.repository,
     contentStatus,
     requestCompleteContent,
     dismissContentError:cancelContent,

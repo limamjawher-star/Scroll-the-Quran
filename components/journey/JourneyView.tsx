@@ -46,7 +46,7 @@ export function JourneyView() {
     snapshot.progress,
     snapshot.preferences.dailyAyahGoal
   );
-  const daily = readingSuggestions(adapter, snapshot);
+  const daily = referenceSuggestions(adapter, snapshot);
   const labels = {
     en: {
       today: 'Your next reading',

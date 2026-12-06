@@ -4,7 +4,7 @@ import manifest from '../../lib/quran/reader-chapter-manifest.json';
 const cacheName='ayati-chapters-v1-'+manifest.metadata.sha256;
 const status=(page:Page)=>page.getByTestId('offline-chapter-status');
 async function settings(page:Page){
- await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Settings',exact:true}).filter({visible:true}).click({timeout:15000});
  await expect(page.getByTestId('offline-readiness')).toHaveAttribute('data-state','ready',{timeout:45000});
 }
 test('explicit downloads permit verified chapter reload offline, detect damaged files and preserve the complete offline reader',async({page,context})=>{

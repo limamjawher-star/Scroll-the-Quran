@@ -32,16 +32,20 @@ async function loadPack<T>(
  });
  return parsed;
 }
-export async function loadReaderAdapter(signal:AbortSignal){
+export async function loadVerifiedReaderPacks(signal:AbortSignal):Promise<ReaderPacks>{
  if(!globalThis.crypto?.subtle)throw Error('Secure context required to verify reader content');
- const totalStart=safePerfNow();
  const [arabic,english,french]=await Promise.all([
   loadPack<ReaderPacks['arabic']>('arabic',manifest.packs.arabic,signal),
   loadPack<ReaderPacks['english']>('english',manifest.packs.english,signal),
   loadPack<ReaderPacks['french']>('french',manifest.packs.french,signal),
  ]);
+ return {arabic,english,french};
+}
+export async function loadReaderAdapter(signal:AbortSignal){
+ const totalStart=safePerfNow();
+ const packs=await loadVerifiedReaderPacks(signal);
  const adapterStart=safePerfNow();
- const adapter=new RuntimeQuranContentAdapter({arabic,english,french});
+ const adapter=new RuntimeQuranContentAdapter(packs);
  const adapterEnd=safePerfNow();
  recordAdapterTiming(adapterEnd-adapterStart,adapterEnd-totalStart);
  return adapter;

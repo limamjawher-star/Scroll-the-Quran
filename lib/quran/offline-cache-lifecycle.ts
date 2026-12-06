@@ -1,11 +1,11 @@
 /** Serialize writes across tabs when Web Locks is available; otherwise per tab. */
 let tail:Promise<unknown>=Promise.resolve();
-export function withChapterCacheMutation<T>(work:()=>Promise<T>,signal?:AbortSignal):Promise<T>{
+export async function withChapterCacheMutation<T>(work:()=>Promise<T>,signal?:AbortSignal):Promise<T>{
  const run=async()=>{
   if(signal?.aborted)throw new DOMException('Cancelled','AbortError');
   return work();
  };
- if(typeof navigator!=='undefined'&&navigator.locks)return navigator.locks.request('ayati-offline-chapter-mutation',{mode:'exclusive',signal},run);
+ if(typeof navigator!=='undefined'&&navigator.locks)return await navigator.locks.request('ayati-offline-chapter-mutation',{mode:'exclusive',signal},run);
  const next=tail.then(run,run);
  tail=next.catch(()=>undefined);
  return next;

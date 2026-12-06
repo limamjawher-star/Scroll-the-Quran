@@ -14,6 +14,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { PWAInstallControl } from '@/components/pwa/PWAInstallControl';
 import { RestoreBackupPanel } from './RestoreBackupPanel';
 import { CloudBackupPanel } from './CloudBackupPanel';
+import { OfflineChapterDownloads } from '@/components/pwa/OfflineChapterDownloads';
 import { OfflineReadiness } from '@/components/pwa/OfflineReadiness';
 import type { Locale } from '@/lib/i18n/types';
 import type { ArabicFontScale, ThemePreference } from '@/lib/storage/types';
@@ -299,6 +300,7 @@ export function SettingsView() {
           </h2>
           <PWAInstallControl t={t} />
           <OfflineReadiness />
+          <OfflineChapterDownloads />
         </div>
       </section>
 

@@ -1,4 +1,5 @@
 import manifest from './reader-chapter-manifest.json';
+import {cachedChapterResponse} from './chapter-cache-access';
 import type {CanonicalMetadata} from './chapter-metadata';
 export type ChapterLanguage='ar'|'en'|'fr';
 export type ChapterErrorCode='reference'|'network'|'http'|'integrity'|'crypto'|'cancelled';
@@ -11,7 +12,7 @@ type ArabicRecord=typeof import('../../data/quran/generated/tanzil-arabic-v1.1.j
 type TranslationRecord=typeof import('../../data/quran/generated/english_rwwad.json')['records'][number];
 export type ReaderChapter<L extends ChapterLanguage>={schemaVersion:1;language:L;surah:number;sourceId:string;canonicalSha256:string;records:(L extends 'ar'?ArabicRecord:TranslationRecord)[]};
 export type CanonicalReaderMetadata=Omit<CanonicalMetadata,'surahs'>&Pick<typeof import('../../data/quran/generated/tanzil-arabic-v1.1.json'),'surahs'|'juz'|'pages'|'sajdas'|'metadataSource'> & {sources:Record<ChapterLanguage,{sourceId:string;canonicalSha256:string;source:unknown}>};
-export type ChapterLoaderOptions={signal?:AbortSignal;fetchImpl?:typeof fetch;subtle?:SubtleCrypto|null};
+export type ChapterLoaderOptions={signal?:AbortSignal;fetchImpl?:typeof fetch;subtle?:SubtleCrypto|null;onVerifiedBytes?:(path:string,bytes:Uint8Array<ArrayBuffer>)=>void};
 const fail=(code:ChapterErrorCode,message:string):never=>{throw new ChapterLoadError(code,message);};
 const shaPattern=/^[a-f0-9]{64}$/;
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -54,7 +55,22 @@ export async function verifyReaderResource(entry:Pack,prefix:string,options:Chap
  cancelled(options);
  const actual=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
  if(actual!==entry.sha256)return fail('integrity','Reader resource checksum mismatch');
- try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return fail('integrity','Invalid reader resource encoding');}
+ let data:unknown;
+ try{data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return fail('integrity','Invalid reader resource encoding');}
+ options.onVerifiedBytes?.(entry.path,bytes);
+ return data;
+}
+/** Only default browser loads consult the optional cache. Injected test/download
+ * fetchers retain their exact behavior. Every cached byte is reverified. */
+async function readReaderResource(entry:Pack,prefix:string,options:ChapterLoaderOptions){
+ if(!options.fetchImpl){
+  try{
+   cancelled(options);
+   const hit=await cachedChapterResponse(entry.path);
+   if(hit)return await verifyReaderResource(entry,prefix,{...options,fetchImpl:async()=>hit});
+  }catch{cancelled(options);/* Missing or damaged cache: use verified network path. */}
+ }
+ return verifyReaderResource(entry,prefix,options);
 }
 export function validateChapterPayload<L extends ChapterLanguage>(data:unknown,entry:ChapterEntry,language:L):ReaderChapter<L>{
  if(!object(data)||data.schemaVersion!==1||data.language!==language||data.surah!==entry.surah||data.sourceId!==entry.sourceId||data.canonicalSha256!==entry.canonicalSha256||!Array.isArray(data.records)||data.records.length!==entry.ayahCount)return fail('integrity','Chapter identity or coverage mismatch');
@@ -70,10 +86,10 @@ export async function loadReaderChapter<L extends ChapterLanguage>(language:L,su
  if(!['ar','en','fr'].includes(language)||!Number.isInteger(surah)||surah<1||surah>114)return fail('reference','Invalid chapter request');
  const entry=manifest.chapters[language][surah-1];
  if(!entry||entry.surah!==surah||entry.language!==language)return fail('integrity','Missing trusted chapter entry');
- return validateChapterPayload(await verifyReaderResource(entry,'chapters/'+language+'/'+surah,options),entry,language);
+ return validateChapterPayload(await readReaderResource(entry,'chapters/'+language+'/'+surah,options),entry,language);
 }
 export async function loadCanonicalMetadata(options:ChapterLoaderOptions={}):Promise<CanonicalReaderMetadata>{
- const data=await verifyReaderResource(manifest.metadata,'metadata',options);
+ const data=await readReaderResource(manifest.metadata,'metadata',options);
  if(!object(data)||data.schemaVersion!==1||data.coverage!==6236||!Array.isArray(data.surahs)||data.surahs.length!==114||!object(data.partitions)||!object(data.sources))return fail('integrity','Invalid canonical metadata');
  let start=0;
  for(const [i,s] of data.surahs.entries()){

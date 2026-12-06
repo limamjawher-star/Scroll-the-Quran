@@ -1,4 +1,5 @@
 import {CHAPTER_CACHE_NAME,chapterEntries,isOwnedChapterCache,supportsChapterCache} from './chapter-cache-access';
+import {withChapterCacheMutation} from './offline-cache-lifecycle';
 import {loadCanonicalMetadata,loadReaderChapter,type ChapterLoaderOptions} from './load-reader-chapter';
 
 const check=(signal:AbortSignal)=>{if(signal.aborted)throw new DOMException('Cancelled','AbortError');};
@@ -14,6 +15,7 @@ async function verifySelection(surah:number,options:ChapterLoaderOptions,onProgr
 /** User-initiated download. Verify all four payloads before writing any. */
 export async function downloadOfflineChapter(surah:number,signal:AbortSignal,onProgress?:(completed:number)=>void){
  requireCache();check(signal);
+ return withChapterCacheMutation(async()=>{
  const entries=chapterEntries(surah);
  const verified=new Map<string,Uint8Array<ArrayBuffer>>();
  await verifySelection(surah,{
@@ -32,6 +34,7 @@ export async function downloadOfflineChapter(surah:number,signal:AbortSignal,onP
  }
  check(signal);
  if(!await checkOfflineChapter(surah,signal))throw Error('Offline chapter verification failed');
+ },signal);
 }
 
 /** Readiness is verified bytes and schema, not a stored completion flag. */
@@ -49,13 +52,17 @@ export async function checkOfflineChapter(surah:number,signal:AbortSignal):Promi
 }
 export async function removeOfflineChapter(surah:number){
  requireCache();
+ return withChapterCacheMutation(async()=>{
  const entries=chapterEntries(surah);
  if(!await caches.has(CHAPTER_CACHE_NAME))return;
  const cache=await caches.open(CHAPTER_CACHE_NAME);
  // Shared metadata is retained for other downloaded chapters.
  for(const entry of entries.slice(1))await cache.delete(entry.path);
+ });
 }
 export async function clearOfflineChapters(){
  requireCache();
+ return withChapterCacheMutation(async()=>{
  for(const name of await caches.keys())if(isOwnedChapterCache(name))await caches.delete(name);
+ });
 }

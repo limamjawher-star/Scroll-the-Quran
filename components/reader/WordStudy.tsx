@@ -65,7 +65,7 @@ export function WordStudy({ ayah }: { ayah: AyahRecord }) {
       loading: 'Verifying and loading source annotations…',
       missing: 'Local annotations are unavailable. Open the original linguistic source below.',
       offline:
-        'You appear to be offline. Reconnect and retry, or open the original linguistic source below.',
+        'Linguistic study files are not downloaded for offline use. Reconnect and retry or visit the source when online.',
       network:
         'Unable to load linguistic annotations right now. Retry verification or open the original source below.',
       integrity:
@@ -114,7 +114,7 @@ export function WordStudy({ ayah }: { ayah: AyahRecord }) {
       title: 'التحليل الصرفي كلمة بكلمة',
       loading: 'جارٍ التحقق من التحليل اللغوي وتحميله…',
       missing: 'التحليل المحلي غير متاح. افتح المصدر الأصلي أدناه.',
-      offline: 'يبدو أنك غير متصل بالإنترنت. أعد المحاولة عند الاتصال أو افتح المصدر الأصلي أدناه.',
+      offline: 'ملفات الدراسة اللغوية غير متاحة للتنزيل دون اتصال. أعد المحاولة أو زر المصدر عند الاتصال.',
       network: 'تعذر تحميل التحليل اللغوي حالياً. أعد المحاولة أو افتح المصدر الأصلي أدناه.',
       integrity:
         'تعذر التحقق من سلامة ملف التحليل اللغوي، ولذلك لم تُعرض بيانات غير موثقة. أعد المحاولة أو افتح المصدر الأصلي أدناه.',

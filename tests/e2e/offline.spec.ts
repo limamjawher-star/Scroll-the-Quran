@@ -31,6 +31,17 @@ test('complete offline cache permits disconnected reload, Quran navigation and p
   await page.reload({waitUntil:'domcontentloaded'});
   await expect(page.getByRole('button',{name:'Select Surah',exact:true})).toContainText('2:255');
   await expect(card.getByRole('button',{name:'Saved 2:255',exact:true}).filter({visible:true})).toBeVisible();
+  // Chapter mode is experimental and is not part of the complete offline pack.
+  // An offline deep link must recover through the existing verified full reader.
+  await page.goto('/?chapters=1&progressive=1&autostart=1&ayah=2:255',{waitUntil:'domcontentloaded'});
+  await expect(page.getByTestId('chapter-bootstrap-status')).toHaveAttribute('role','alert',{timeout:45000});
+  await expect(page.locator('article[data-ayah-id]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Open full reader',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Select Surah',exact:true})).toContainText('2:255');
+  await expect(card.locator('[lang="ar"]')).toHaveText(arabic.ayahs[ordinal].arabicText);
+  await expect(card.getByRole('button',{name:'Saved 2:255',exact:true}).filter({visible:true})).toBeVisible();
+  expect(new URL(page.url()).searchParams.has('chapters')).toBe(false);
+  expect(new URL(page.url()).searchParams.has('progressive')).toBe(false);
   await page.getByRole('button',{name:'Settings',exact:true}).click();
   await expect(page.getByTestId('offline-readiness')).toHaveAttribute('data-state','ready');
   const cached=await page.evaluate(async()=>{

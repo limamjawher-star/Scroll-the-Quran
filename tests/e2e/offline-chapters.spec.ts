@@ -32,6 +32,9 @@ test('explicit downloads permit verified chapter reload offline, detect damaged 
  await expect(card.locator('[lang="ar"]')).toHaveText(arabic.ayahs[7].arabicText);
  await card.getByRole('button',{name:'Save Ayah 2:1',exact:true}).filter({visible:true}).click();
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').bookmarks?.some((b:{ayahId:string})=>b.ayahId==='2:1'))).toBe(true);
+ // Remove the original explicit 1:7 link so reload tests persisted progress.
+ await page.goto('/?chapters=1&autostart=1',{waitUntil:'domcontentloaded'});
+ await expect(picker).toContainText('2:1');
  await page.reload({waitUntil:'domcontentloaded'});
  await expect(picker).toContainText('2:1');
  await expect(card.getByRole('button',{name:'Saved 2:1',exact:true}).filter({visible:true})).toBeVisible();

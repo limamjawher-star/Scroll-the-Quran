@@ -45,7 +45,7 @@ export function TafsirStudy({ ayah }: { ayah: AyahRecord }) {
       loading: 'Verifying and loading published commentary…',
       missing: 'Embedded commentary is unavailable. Read directly at the publisher below.',
       offline:
-        'You appear to be offline. Reconnect and retry, or read directly at the publisher below.',
+        'Published commentary is not downloaded for offline use. Reconnect and retry or visit the publisher when online.',
       network:
         'Unable to load the commentary right now. Retry verification or read directly at the publisher below.',
       integrity:
@@ -80,7 +80,7 @@ export function TafsirStudy({ ayah }: { ayah: AyahRecord }) {
       title: 'التفسير العربي المنشور',
       loading: 'جارٍ التحقق من التفسير المنشور وتحميله…',
       missing: 'التفسير المدمج غير متاح. اقرأ من الناشر مباشرة أدناه.',
-      offline: 'يبدو أنك غير متصل بالإنترنت. أعد المحاولة عند الاتصال أو اقرأ من الناشر أدناه.',
+      offline: 'التفسير المنشور غير متاح للتنزيل دون اتصال. أعد المحاولة أو زر موقع الناشر عند الاتصال.',
       network: 'تعذر تحميل التفسير حالياً. أعد المحاولة أو اقرأ من الناشر أدناه.',
       integrity:
         'تعذر التحقق من سلامة ملف التفسير، ولذلك لم يُعرض محتوى غير موثق. أعد المحاولة أو اقرأ من الناشر أدناه.',

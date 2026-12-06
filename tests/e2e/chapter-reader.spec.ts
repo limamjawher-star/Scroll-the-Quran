@@ -75,3 +75,20 @@ test('latest chapter navigation wins over an earlier delayed request',async({pag
  await expect(card(page,'2:255')).toHaveCount(0);
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ayati_local_snapshot_v1')||'{}').progress?.lastAyahId)).toBe('112:1');
 });
+
+test('corrupt initial chapter fails closed and full-reader fallback preserves direct reference',async({page})=>{
+ await page.route('**/data/reader/chapters/ar/2-*.json',async route=>{
+  const response=await route.fetch();const body=await response.body();body[0]^=1;
+  await route.fulfill({response,body});
+ });
+ await page.goto('/?chapters=1&progressive=1&autostart=1&ayah=2:255');
+ await expect(page.getByTestId('chapter-bootstrap-status')).toHaveAttribute('role','alert');
+ await expect(page.locator('article[data-ayah-id]')).toHaveCount(0);
+ await page.getByRole('button',{name:'Open full reader',exact:true}).click();
+ await expect(selector(page)).toContainText('2:255');
+ await expect(card(page,'2:255').locator('[lang="ar"]')).toHaveText(arabic.ayahs.find(a=>a.id==='2:255')!.arabicText);
+ const url=new URL(page.url());
+ expect(url.searchParams.has('chapters')).toBe(false);
+ expect(url.searchParams.has('progressive')).toBe(false);
+ expect(url.searchParams.get('ayah')).toBe('2:255');
+});

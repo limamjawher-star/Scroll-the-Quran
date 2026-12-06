@@ -6,5 +6,6 @@ const values=[...line.matchAll(/([0-9.]+)\s*(kB|MB|B)\b/g)];
 if(values.length<2)throw Error('First-load JavaScript metric not found: '+line);
 const [,value,unit]=values.at(-1);
 const kb=Number(value)*(unit==='MB'?1000:unit==='B'?.001:1);
-if(!Number.isFinite(kb)||kb>600)throw Error('First-load JS exceeds 600 kB: '+kb);
+const budgetKb=230;
+if(!Number.isFinite(kb)||kb<=0||kb>budgetKb)throw Error('First-load JS exceeds budget of '+budgetKb+' kB or is invalid: '+kb);
 console.log('First-load JavaScript: '+kb+' kB; previous baseline 1430 kB; reduction '+((1-kb/1430)*100).toFixed(1)+'% (build estimate only)');

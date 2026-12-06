@@ -1,6 +1,8 @@
 # AYATI — Feature Status Matrix
 
-Last updated: **Phase 12F** (implementation current through **Phase 12F**)
+Last independently certified: **Phase 12G.2C.3** (PR #27, 122 content/unit and 42 browser tests).
+
+**Performance:** The opt-in chapter reader (`/?chapters=1`) passed paired mobile-emulation benchmarks: 1.354 s median interactive versus 2.580 s full mode, 21,734 versus 1,258,478 reader-resource transfer bytes at 1:1. The root build estimate is 200 kB. Chapter mode supports verified chapter navigation, independent study, paginated library/discovery and metadata-based Journey. Complete lexical/topic search, Settings and recitation still require complete datasets; the established full reader remains the default and the certified offline path. See `PHASE_12G3_PERFORMANCE_CERTIFICATION.md` for limitations and pending long-chapter/offline-fallback certification.
 
 This matrix strictly separates verified capabilities from preview, disabled, infrastructure-blocked, and planned functionality.
 

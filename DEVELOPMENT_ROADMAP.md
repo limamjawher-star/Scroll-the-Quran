@@ -20,11 +20,14 @@
 - **Dependencies:** Phase 12F.
 - **Scope:** Isolated local production verification builds (`.next-verify` via `AYATI_NEXT_DIST_DIR`, `build:isolated`, `start:isolated`), bounded `performance.mark` startup instrumentation, 3-run Pixel 7 throttled mobile baseline (`3,813 ms` median first ayah visible, `1.26 MB` compressed / `5.27 MB` uncompressed upfront packs), and progressive chapter-loading architecture specification (`PHASE_12G1_PERFORMANCE_ARCHITECTURE.md`).
 
-### Phase 12G.2 — Cold-Start Performance Optimization *(Next)*
-- **Dependencies:** Phase 12G.1.
-- **Scope:** Implement `metadata` (`26.7 KB` raw / `5.2 KB` gz) + SHA-256 verified per-surah chapter loading for the active surah and selected translation, refactor `parseRestoreFile`/`planSessions` to use canonical metadata, and lazy-load full search packs cleanly.
-- **Release Blockers:** `5.27 MB` (`1.26 MB` compressed) synchronous startup gate on cold mobile connections.
-- **Completion Criteria:** Initial content payload `< 500 KB` for typical sessions, preserved SHA-256 & offline completeness, and measured reduction in `firstAyahVisibleMs` on the Pixel 7 benchmark.
+### Phase 12G.2 — Progressive Quran content loading *(Certified, opt-in)*
+- PRs #22–27: 342 independently verified chapter packs, canonical metadata, progressive preview and startup bridge, interactive chapter-scoped immersive reader, independent Deep Study and Saved, metadata-based Journey, bounded Discovery browsing and complete lexical/topic search.
+- Latest certified baseline: 122 content/unit tests, 42 browser tests, 200 kB first-load JS. No source-content or storage-schema changes.
+
+### Phase 12G.3 — Performance certification and default-reader readiness *(Implementation under verification)*
+- Certified same-build 1:1 measurements: 2.580 s → 1.354 s interactive, 1,258,478 → 21,734 reader-resource transfer bytes. See PHASE_12G3_PERFORMANCE_CERTIFICATION.md.
+- Extend paired benchmarking to 2:255, enforce 230 kB root first-load build budget and certify explicit online/offline recovery.
+- Keep chapter mode opt-in until Phase 12H offline coverage and beta/device certification. Complete search remains exhaustive, not a partial index.
 
 ### Phase 12H — Advanced Offline Functionality
 - **Dependencies:** Phase 12G.
